@@ -2,6 +2,14 @@
 
 Counterfile helps a billing clerk turn a synthetic insurance denial into a first-level appeal with a source for each statement. Built for [Homingo Hack Days C1](https://hackathon.homingo.co.in/problem-statements#c1).
 
+## Who it is for and when the task is finished
+
+- **User.** A clinic or outsourced billing clerk who has no specialist appeals training.
+- **One task.** Review a denied claim for the fictional Northwind Health payer and prepare a first-level appeal packet for a human reviewer.
+- **Done.** For an eligible sample, the reviewer can trace the denial reason, appeal deadline and letter statements to their sources, identify missing attachments, and copy or print after confirming review. Expired windows and confirmed inactive coverage produce a reason and next action without an appeal letter. Conflicting or unreadable records go to review.
+
+The usability target is a review-ready packet in ten minutes. The human study will measure it.
+
 ![The Counterfile workspace with the controlling payer rule beside a draft appeal](docs/counterfile-preview.png)
 
 ## Try a case
@@ -72,7 +80,7 @@ flowchart LR
 
 The [report](evals/report.md) includes denominators, confusion matrix and scoring method. [Per-case results](evals/results.json) and [run history](evals/history/README.md) document baseline and final results. Source checks are mechanical. Human semantic review, live-provider performance, time savings and payment recovery remain unmeasured. The dataset shares a fixture generator.
 
-## Data and tools
+## Data, AI tools, models and libraries
 
 Northwind Health, its policies and all claim records are fictional. The official brief linked no claim dataset. The corpus paraphrases selected public [X12 CARC](https://x12.org/codes/claim-adjustment-reason-codes) and [X12 RARC](https://x12.org/codes/remittance-advice-remark-codes) entries. The 60-day appeal window applies to the fictional policy.
 
