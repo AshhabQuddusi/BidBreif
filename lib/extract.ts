@@ -1,0 +1,67 @@
+import { fieldLabels, type CaseInput, type Field, type FieldKey, type Fields } from "./types";
+import { isoDate } from "./rules";
+
+const datePattern = /\b(?:\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4}|[A-Za-z]{3,9}\s+\d{1,2},?\s+\d{4})\b/i;
+const labels: Record<Exclude<FieldKey, "denialCodes">, RegExp> = {
+  claimId: /\b(?:claim\s*(?:id|ref(?:erence)?|no\.?|number|#)|claim\s*[:=#]|reference\s*[:=#]|file\s*ref)\s*[:=#|\s-]*/i,
+  payer: /\b(?:payer|carrier|insurer|plan name)\s*[:=|]\s*/i,
+  serviceDate: /\b(?:date of service|service date|service on|DOS|serviced)\b\s*[:=|\s]*/i,
+  procedureCode: /\b(?:procedure(?:\s+code)?|CPT(?:\s+code)?|HCPCS)\s*[:=|\s]*/i,
+  diagnosisCode: /\b(?:diagnosis(?:\s+code)?|ICD-?10(?:-CM)?|DX)\s*[:=|\s]*/i,
+  billedAmount: /\b(?:billed(?:\s+(?:amount|charge|total))?|amount billed|charges?|total billed|submitted amount)\s*[:=|\s]*/i,
+  denialDate: /\b(?:denial date|date of denial|date denied|denied on|denied|notice date|decision date|issued on|issued)\b\s*[:=|\s]*/i,
+  appealDeadline: /\b(?:appeal (?:by|deadline|due)|appeals? due(?: by)?|filing deadline|last day to appeal|respond by)\s*[:=|\s]*/i,
+};
+
+type Hit = {value: Field["value"]; quote: string; document: Field["document"]};
+const dateFields = new Set<FieldKey>(["serviceDate","denialDate","appealDeadline"]);
+function readValue(key: Exclude<FieldKey, "denialCodes">, rest: string): Field["value"] {
+  if (dateFields.has(key)) {
+    const match = rest.match(datePattern);
+    return match && match.index! < 6 ? isoDate(match[0]) : null;
+  }
+  if (key === "billedAmount") {
+    const match = rest.match(/^(?:USD\s*)?\$?\s*(\d[\d,]*(?:\.\d{1,2})?)(?![\d.])/i);
+    return match ? Number(match[1].replace(/,/g, "")) : null;
+  }
+  if (key === "procedureCode") return rest.match(/^(\d{5}|[A-Z]\d{4}|\d{4}[A-Z])\b/i)?.[1].toUpperCase() ?? null;
+  if (key === "diagnosisCode") return rest.match(/^([A-TV-Z]\d[A-Z0-9](?:\.[A-Z0-9]{1,4})?)(?=\s|[,;|]|$)/i)?.[1].toUpperCase() ?? null;
+  if (key === "claimId") return rest.match(/^([A-Z0-9]+(?:-[A-Z0-9]+)+|[A-Z]*\d{4,})\b/i)?.[1].toUpperCase() ?? null;
+  return rest.split(/[|;]/)[0].trim() || null;
+}
+
+export function extractFields(input: CaseInput): Fields {
+  const docs = [["Denial notice", input.denialText], ["Claim form", input.claimText]] as const;
+  const result = {} as Fields;
+  for (const key of Object.keys(fieldLabels) as FieldKey[]) {
+    const hits: Hit[] = [];
+    for (const [document, text] of docs) {
+      for (const raw of text.split(/\r?\n/)) {
+        const quote = raw.trim();
+        if (!quote) continue;
+        if (key === "denialCodes") {
+          if (!/\b(?:CARC|RARC|reason|adjustment|remark|denial code|(?:CO|OA|PR|PI)[- ]\d)/i.test(quote)) continue;
+          const codes = Array.from(quote.matchAll(/\b(?:(?:CO|OA|PR|PI|CR)[- ]+|(?:CARC|RARC|reason code|denial code)\s*[:=#-]?\s*)(\d{1,3}|M[A-Z]?\d{1,4}|N\d{1,4})\b|\b((?:M[A-Z]?|N)\d{1,4})\b/gi), m=>(m[1] ?? m[2]).toUpperCase());
+          if (codes.length) hits.push({value: codes, quote, document});
+          continue;
+        }
+        const label = labels[key].exec(quote);
+        const value = label ? readValue(key, quote.slice(label.index + label[0].length)) : null;
+        if (value !== null) hits.push({value, quote, document});
+        else if (!label && key === "payer" && /^(?:northwind health)(?:$|[\s|—–-]+(?:remittance|notice|claims|benefits|appeals|explanation))/i.test(quote)) {
+          hits.push({value:"Northwind Health", quote, document});
+        }
+      }
+    }
+    const first = hits[0];
+    if (key === "denialCodes" && first) {
+      const set = [...new Set(hits.flatMap(hit => hit.value as string[]))];
+      const sameDoc = hits.filter(hit => hit.document === first.document);
+      result[key] = { value:set, confidence:"high", document:first.document, quote:[...new Set(sameDoc.map(hit => hit.quote))].join("\n") };
+    } else {
+      const conflict = first && hits.some(hit => hit.value !== first.value);
+      result[key] = { value: conflict ? null : first?.value ?? null, confidence: first && !conflict ? "high" : "low", quote: first?.quote ?? "", document: first?.document ?? "Denial notice" };
+    }
+  }
+  return result;
+}
