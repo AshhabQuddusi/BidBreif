@@ -1,0 +1,37 @@
+[
+  {
+    "id": "DEMO-001",
+    "title": "Prior authorization",
+    "asOf": "2026-11-21",
+    "denialText": "SYNTHETIC TRAINING PACKET\nEXPLANATION OF BENEFITS\nPayer: Northwind Health\nClaim ID: SYN-DEMO-001\nDenial date: 2026-11-09\nCARC: CO-197\nThe authorization could not be matched to the service line.",
+    "claimText": "SYNTHETIC CLAIM SUMMARY\nClaim ID: SYN-DEMO-001\nDate of service: 2026-10-17\nCPT: 97110\nICD-10: M25.561\nBilled amount: $1,998.73\n\nPacket inventory\nAttached: Service order"
+  },
+  {
+    "id": "DEMO-002",
+    "title": "Medical necessity",
+    "asOf": "2026-11-21",
+    "denialText": "SYNTHETIC TRAINING PACKET / MAILROOM COPY\nNotice date: 11/10/2026\nClaim ref: SYN-DEMO-002\nPayer: Northwind Health\nADJUSTMENT DETAIL\nCARC: CO-50\nRARC: M60\nThe medical review file lacks support for this service.",
+    "claimText": "SYNTHETIC / LINE ITEM\nClaim ref: SYN-DEMO-002\nBilled amount: $2,017.46\nProcedure code: 99213\nDiagnosis code: Z09\nService date: 10/17/2026\n\nPacket inventory\nAttached: Clinician statement\nAttached: Visit note"
+  },
+  {
+    "id": "DEMO-003",
+    "title": "Expired filing appeal",
+    "asOf": "2026-11-21",
+    "denialText": "[synthetic remittance extract]\nPayer: Northwind Health\nClaim ID: SYN-DEMO-003\nAdjustment detail follows\nCARC: CO-29\nThe first accepted filing appeared outside the plan window.\nDenial date: 2026-08-01",
+    "claimText": "SIMULATED CLAIM / billing office\nClaim ID: SYN-DEMO-003\nDOS: 2026-04-11\nCharge: $2,036.19\nICD-10: M25.562\nCPT: 73721\n\nPacket inventory\nAttached: Acceptance report\nAttached: Submission log"
+  },
+  {
+    "id": "DEMO-004",
+    "title": "Duplicate service",
+    "asOf": "2026-11-21",
+    "denialText": "ROUTING COPY  |  benefit determination  |  synthetic\nPayer: Northwind Health\nClaim ref: SYN-DEMO-004\nREASON FOR ADJUSTMENT\nCARC: OA-18\nThe disputed line appears to repeat an earlier submission.\nNotice date: 11/12/2026",
+    "claimText": "Synthetic billing ledger (transcribed)\nClaim ref: SYN-DEMO-004\nDOS: 10/17/2026\nCPT: 71046\nCharge: $2,054.92\nDiagnosis code: R05.9\n\nPacket inventory\nAttached: Encounter log"
+  },
+  {
+    "id": "DEMO-005",
+    "title": "Coding discrepancy",
+    "asOf": "2026-11-21",
+    "denialText": "SYNTHETIC TRAINING PACKET / MAILROOM COPY\nNotice date: 11/13/2026\nClaim ref: SYN-DEMO-005\nPayer: Northwind Health\nADJUSTMENT DETAIL\nCARC: CO-16\nRARC: M51\nThe procedure field needs review.",
+    "claimText": "SYNTHETIC / LINE ITEM\nClaim ref: SYN-DEMO-005\nBilled amount: $2,073.65\nProcedure code: 72148\nDiagnosis code: M54.50\nService date: 10/17/2026\n\nPacket inventory\nAttached: Coding worksheet\nAttached: Service note"
+  }
+]

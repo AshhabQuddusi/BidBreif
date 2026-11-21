@@ -1,0 +1,9 @@
+SYNTHETIC CLAIM SUMMARY
+Claim ID: SYN-DEMO-001
+Date of service: 2026-10-17
+CPT: 97110
+ICD-10: M25.561
+Billed amount: $1,998.73
+
+Packet inventory
+Attached: Service order
