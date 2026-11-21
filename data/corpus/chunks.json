@@ -1,0 +1,512 @@
+[
+  {
+    "id": "R01",
+    "kind": "policy",
+    "category": "authorization",
+    "title": "Prior authorization reconsideration",
+    "text": "Northwind Health will reconsider a missing or mismatched authorization when the provider supplies the authorization record and service order. Compare the authorized procedure, service period and provider with the claim. A request for authorization alone does not demonstrate approval.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition",
+    "requiredEvidence": [
+      "Authorization record",
+      "Service order"
+    ]
+  },
+  {
+    "id": "R02",
+    "kind": "policy",
+    "category": "medical-necessity",
+    "title": "Medical necessity documentation",
+    "text": "Northwind Health reviews medical necessity disputes using a clinician statement explaining the reason for the billed service and a dated visit note. Billing staff must request a clinician’s account of the indication and may not supply clinical findings on the clinician’s behalf.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition",
+    "requiredEvidence": [
+      "Clinician statement",
+      "Visit note"
+    ]
+  },
+  {
+    "id": "R03",
+    "kind": "policy",
+    "category": "timely-filing",
+    "title": "Timely filing reconsideration",
+    "text": "Northwind Health accepts an original claim within 90 calendar days after the service date. To challenge a filing denial, supply a payer or clearinghouse acceptance report and a submission log that identify the same claim. A sent timestamp alone does not establish acceptance.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition",
+    "requiredEvidence": [
+      "Acceptance report",
+      "Submission log"
+    ]
+  },
+  {
+    "id": "R04",
+    "kind": "policy",
+    "category": "coding",
+    "title": "Coding discrepancy review",
+    "text": "Northwind Health will reconsider a disputed coding adjustment when the billing team supplies the coding worksheet and service note that support the originally billed line. When the original coding is incorrect, the provider should use the corrected-claim route.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition",
+    "requiredEvidence": [
+      "Coding worksheet",
+      "Service note"
+    ]
+  },
+  {
+    "id": "R05",
+    "kind": "policy",
+    "category": "duplicate",
+    "title": "Duplicate claim review",
+    "text": "To contest a duplicate adjustment, Northwind Health requires the original remittance and an encounter log that distinguishes the disputed service from the earlier line. If the two lines represent the same service, reconcile the payment before requesting another review.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition",
+    "requiredEvidence": [
+      "Original remittance",
+      "Encounter log"
+    ]
+  },
+  {
+    "id": "R06",
+    "kind": "policy",
+    "category": "eligibility",
+    "title": "Coverage on the service date",
+    "text": "Northwind Health considers an eligibility appeal when an enrollment record and eligibility response support coverage for the service date. If the eligibility office confirms the member was inactive on that date and there is no contradictory record, close the first-level appeal workflow.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition",
+    "requiredEvidence": [
+      "Enrollment record",
+      "Eligibility response"
+    ]
+  },
+  {
+    "id": "R07",
+    "kind": "policy",
+    "category": "general",
+    "title": "First-level appeal window",
+    "text": "Northwind Health accepts first-level appeals through the 60th calendar day after the denial date. The denial date is day zero. The last day is inclusive, including weekends and holidays. A missing denial date or a disagreement with the printed deadline requires staff confirmation before drafting.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R08",
+    "kind": "policy",
+    "category": "authorization",
+    "title": "Scope of an authorization",
+    "text": "The authorization reviewer compares dates, provider and service on the authorization with the disputed claim line. When an approval covers fewer units than were billed, identify the disputed units and request review only of the scope the records support.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R09",
+    "kind": "policy",
+    "category": "medical-necessity",
+    "title": "Clinician-supplied explanations",
+    "text": "The signed clinician statement may identify relevant findings already in the clinical record. Billing staff may link to an existing statement or request one. They may not derive medical necessity from a procedure or diagnosis code alone.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R10",
+    "kind": "policy",
+    "category": "timely-filing",
+    "title": "Clearinghouse acknowledgments",
+    "text": "For electronic filings, Northwind Health uses a dated positive acceptance acknowledgment to establish receipt. A rejected transmission does not establish receipt. Include the tracking reference recorded in the submission log.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R11",
+    "kind": "policy",
+    "category": "coding",
+    "title": "Correcting a billed line",
+    "text": "When the service note confirms that the original line was coded incorrectly, send a corrected claim through Northwind Health’s replacement process. Request reconsideration only when the documentation supports the original line or the payer misread it.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R12",
+    "kind": "policy",
+    "category": "duplicate",
+    "title": "Distinct encounters on the same day",
+    "text": "Northwind Health reviews the encounter log for service times, claim-line references and a documented reason the encounters are distinct. Two claim identifiers alone do not establish that separate services occurred.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R13",
+    "kind": "policy",
+    "category": "eligibility",
+    "title": "Conflicting eligibility responses",
+    "text": "When an enrollment record and a service-date inquiry disagree, ask the Northwind Health enrollment desk to reconcile the coverage history. Retain both dated responses. A general membership card alone does not establish coverage on a past service date.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R14",
+    "kind": "policy",
+    "category": "general",
+    "title": "Packet identification",
+    "text": "Identify one disputed claim and the denial notice in each first-level packet. Include the source documents and label each supporting attachment so the reviewer can locate it. A listed but unavailable attachment must remain an outstanding item.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R15",
+    "kind": "policy",
+    "category": "general",
+    "title": "Conflicting source documents",
+    "text": "If the claim and remittance identify different claims or denial dates, pause the appeal and request a corrected source. A reviewer must resolve the discrepancy before calculating a final deadline or releasing a letter.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "R16",
+    "kind": "policy",
+    "category": "general",
+    "title": "Unusable source material",
+    "text": "If the denied claim or notice cannot be read, request a legible copy. Leave unavailable values unconfirmed until a readable source supplies them.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
+    "id": "C01",
+    "kind": "code",
+    "category": "coding",
+    "code": "4",
+    "codeSystem": "CARC",
+    "title": "CARC 4",
+    "text": "Procedure and modifier disagree.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C02",
+    "kind": "code",
+    "category": "coding",
+    "code": "5",
+    "codeSystem": "CARC",
+    "title": "CARC 5",
+    "text": "Service setting conflicts with the billing code.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C03",
+    "kind": "code",
+    "category": "coding",
+    "code": "6",
+    "codeSystem": "CARC",
+    "title": "CARC 6",
+    "text": "Procedure conflicts with recorded age.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C04",
+    "kind": "code",
+    "category": "coding",
+    "code": "8",
+    "codeSystem": "CARC",
+    "title": "CARC 8",
+    "text": "Service conflicts with provider specialty.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C05",
+    "kind": "code",
+    "category": "coding",
+    "code": "9",
+    "codeSystem": "CARC",
+    "title": "CARC 9",
+    "text": "Diagnosis conflicts with recorded age.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C06",
+    "kind": "code",
+    "category": "coding",
+    "code": "11",
+    "codeSystem": "CARC",
+    "title": "CARC 11",
+    "text": "Diagnosis and procedure disagree.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C07",
+    "kind": "code",
+    "category": "coding",
+    "code": "12",
+    "codeSystem": "CARC",
+    "title": "CARC 12",
+    "text": "Diagnosis conflicts with provider type.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C08",
+    "kind": "code",
+    "category": "coding",
+    "code": "16",
+    "codeSystem": "CARC",
+    "title": "CARC 16",
+    "text": "Submission details are incomplete or erroneous. Check remarks.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C09",
+    "kind": "code",
+    "category": "duplicate",
+    "code": "18",
+    "codeSystem": "CARC",
+    "title": "CARC 18",
+    "text": "Previously submitted service duplicated.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C10",
+    "kind": "code",
+    "category": "eligibility",
+    "code": "26",
+    "codeSystem": "CARC",
+    "title": "CARC 26",
+    "text": "Service predates coverage.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C11",
+    "kind": "code",
+    "category": "eligibility",
+    "code": "27",
+    "codeSystem": "CARC",
+    "title": "CARC 27",
+    "text": "Service follows termination of coverage.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C12",
+    "kind": "code",
+    "category": "timely-filing",
+    "code": "29",
+    "codeSystem": "CARC",
+    "title": "CARC 29",
+    "text": "Original filing arrived too late.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C13",
+    "kind": "code",
+    "category": "eligibility",
+    "code": "31",
+    "codeSystem": "CARC",
+    "title": "CARC 31",
+    "text": "Member match failed.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C14",
+    "kind": "code",
+    "category": "medical-necessity",
+    "code": "50",
+    "codeSystem": "CARC",
+    "title": "CARC 50",
+    "text": "Payer questions medical need.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C15",
+    "kind": "code",
+    "category": "authorization",
+    "code": "197",
+    "codeSystem": "CARC",
+    "title": "CARC 197",
+    "text": "Required prior approval or notification absent.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C16",
+    "kind": "code",
+    "category": "authorization",
+    "code": "198",
+    "codeSystem": "CARC",
+    "title": "CARC 198",
+    "text": "Service exceeded prior approval.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C17",
+    "kind": "code",
+    "category": "coding",
+    "code": "199",
+    "codeSystem": "CARC",
+    "title": "CARC 199",
+    "text": "Revenue and procedure coding conflict.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C18",
+    "kind": "code",
+    "category": "authorization",
+    "code": "284",
+    "codeSystem": "CARC",
+    "title": "CARC 284",
+    "text": "Approval excludes the billed service.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C19",
+    "kind": "code",
+    "category": "coding",
+    "code": "M50",
+    "codeSystem": "RARC",
+    "title": "RARC M50",
+    "text": "Revenue code needs correction.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C20",
+    "kind": "code",
+    "category": "coding",
+    "code": "M51",
+    "codeSystem": "RARC",
+    "title": "RARC M51",
+    "text": "Procedure code needs correction.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C21",
+    "kind": "code",
+    "category": "coding",
+    "code": "M53",
+    "codeSystem": "RARC",
+    "title": "RARC M53",
+    "text": "Service units or days need correction.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C22",
+    "kind": "code",
+    "category": "coding",
+    "code": "M54",
+    "codeSystem": "RARC",
+    "title": "RARC M54",
+    "text": "Total charge needs correction.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C23",
+    "kind": "code",
+    "category": "medical-necessity",
+    "code": "M60",
+    "codeSystem": "RARC",
+    "title": "RARC M60",
+    "text": "Necessity certificate was omitted.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C24",
+    "kind": "code",
+    "category": "authorization",
+    "code": "M62",
+    "codeSystem": "RARC",
+    "title": "RARC M62",
+    "text": "Treatment authorization identifier needs correction.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C25",
+    "kind": "code",
+    "category": "coding",
+    "code": "M76",
+    "codeSystem": "RARC",
+    "title": "RARC M76",
+    "text": "Diagnosis information needs correction.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C26",
+    "kind": "code",
+    "category": "coding",
+    "code": "M77",
+    "codeSystem": "RARC",
+    "title": "RARC M77",
+    "text": "Service location coding needs correction.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C27",
+    "kind": "code",
+    "category": "coding",
+    "code": "M78",
+    "codeSystem": "RARC",
+    "title": "RARC M78",
+    "text": "Procedure modifier needs correction.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C28",
+    "kind": "code",
+    "category": "authorization",
+    "code": "N54",
+    "codeSystem": "RARC",
+    "title": "RARC N54",
+    "text": "Billed details differ from authorization.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C29",
+    "kind": "code",
+    "category": "general",
+    "code": "N130",
+    "codeSystem": "RARC",
+    "title": "RARC N130",
+    "text": "Consult the plan for service restrictions.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C30",
+    "kind": "code",
+    "category": "coding",
+    "code": "N519",
+    "codeSystem": "RARC",
+    "title": "RARC N519",
+    "text": "Modifier combination is invalid.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "C31",
+    "kind": "code",
+    "category": "duplicate",
+    "code": "N522",
+    "codeSystem": "RARC",
+    "title": "RARC N522",
+    "text": "Duplicate crossover submission.",
+    "source": "https://x12.org/codes/remittance-advice-remark-codes"
+  },
+  {
+    "id": "T01",
+    "kind": "template",
+    "category": "authorization",
+    "title": "Authorization appeal",
+    "text": "Identify the disputed line and the type of authorization denial. Ask the reviewer to compare the attached approval and order with the billed service. Mark each outstanding document.",
+    "source": "Northwind Health • fictional appeal writing guide"
+  },
+  {
+    "id": "T02",
+    "kind": "template",
+    "category": "medical-necessity",
+    "title": "Medical necessity appeal",
+    "text": "State the payer’s reason. Refer the reviewer to the clinician statement and visit note for documented support. Ask for reconsideration without supplying a new medical conclusion.",
+    "source": "Northwind Health • fictional appeal writing guide"
+  },
+  {
+    "id": "T03",
+    "kind": "template",
+    "category": "timely-filing",
+    "title": "Filing deadline appeal",
+    "text": "Identify the original filing decision and request review of the dated acceptance acknowledgment and submission log. Keep the original filing window separate from the appeal deadline.",
+    "source": "Northwind Health • fictional appeal writing guide"
+  },
+  {
+    "id": "T04",
+    "kind": "template",
+    "category": "coding",
+    "title": "Coding appeal",
+    "text": "Identify the disputed line and the coding discrepancy. Direct the reviewer to the worksheet and service note. Ask for review of the asserted discrepancy.",
+    "source": "Northwind Health • fictional appeal writing guide"
+  },
+  {
+    "id": "T05",
+    "kind": "template",
+    "category": "duplicate",
+    "title": "Duplicate appeal",
+    "text": "Identify the earlier remittance and the disputed line. Explain where the reviewer can check whether the encounters were distinct. Request line-level review.",
+    "source": "Northwind Health • fictional appeal writing guide"
+  },
+  {
+    "id": "T06",
+    "kind": "template",
+    "category": "eligibility",
+    "title": "Eligibility appeal",
+    "text": "Identify the date of service and the coverage issue. Direct the reviewer to the dated eligibility response and enrollment record. Ask for reconciliation of the coverage dates.",
+    "source": "Northwind Health • fictional appeal writing guide"
+  }
+]
