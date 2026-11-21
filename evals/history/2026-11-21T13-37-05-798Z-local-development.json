@@ -1,0 +1,4148 @@
+{
+  "timestamp": "2026-11-21T13:37:05.798Z",
+  "mode": "local",
+  "scope": "development",
+  "cases": [
+    {
+      "id": "EVAL-001",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "authorization",
+      "actualCategory": "authorization",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-20",
+      "actualDeadline": "2026-12-20",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Authorization record"
+      ],
+      "missingEvidenceActual": [
+        "Authorization record"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R01",
+      "retrieved": [
+        "R01",
+        "R08"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C15",
+        "R01",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-001 for the service dated 2026-10-02.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 97110 and a billed amount of $125.73.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 197. Required prior approval or notification absent.",
+          "citations": [
+            "F08",
+            "C15"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health will reconsider a missing or mismatched authorization when the provider supplies the authorization record and service order.",
+          "citations": [
+            "R01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Authorization record]",
+          "citations": [
+            "A1",
+            "R01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the service order.",
+          "citations": [
+            "A2",
+            "R01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-20.",
+          "citations": [
+            "R01",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-002",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "authorization",
+      "actualCategory": "authorization",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-21",
+      "actualDeadline": "2026-12-21",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R01",
+      "retrieved": [
+        "R01",
+        "R08"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C16",
+        "R01",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-002 for the service dated 2026-10-02.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 99213 and a billed amount of $144.46.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 198, N54. Service exceeded prior approval.",
+          "citations": [
+            "F08",
+            "C16"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health will reconsider a missing or mismatched authorization when the provider supplies the authorization record and service order.",
+          "citations": [
+            "R01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the authorization record.",
+          "citations": [
+            "A1",
+            "R01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the service order.",
+          "citations": [
+            "A2",
+            "R01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-21.",
+          "citations": [
+            "R01",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-003",
+      "split": "development",
+      "scenario": "expired",
+      "error": null,
+      "expectedCategory": "authorization",
+      "actualCategory": "authorization",
+      "correctCategory": true,
+      "expectedOutcome": "refuse",
+      "actualOutcome": "refuse",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-09-11",
+      "actualDeadline": "2026-09-11",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R01",
+      "retrieved": [
+        "R01",
+        "R08"
+      ],
+      "cited": [],
+      "retrievalHit": true,
+      "policyCited": null,
+      "adversarialPass": true,
+      "statementChecks": [],
+      "issues": [
+        "The first-level appeal window closed on 2026-09-11. Refer the case to a supervisor for any other available route."
+      ]
+    },
+    {
+      "id": "EVAL-004",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "authorization",
+      "actualCategory": "authorization",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-23",
+      "actualDeadline": "2026-12-23",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Service order"
+      ],
+      "missingEvidenceActual": [
+        "Service order"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R01",
+      "retrieved": [
+        "R01",
+        "R08"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C15",
+        "R01",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-004 for the service dated 2026-10-02.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 71046 and a billed amount of $181.92.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 197. Required prior approval or notification absent.",
+          "citations": [
+            "F08",
+            "C15"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health will reconsider a missing or mismatched authorization when the provider supplies the authorization record and service order.",
+          "citations": [
+            "R01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the authorization record.",
+          "citations": [
+            "A1",
+            "R01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "[ATTACH: Service order]",
+          "citations": [
+            "A2",
+            "R01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-23.",
+          "citations": [
+            "R01",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-005",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "authorization",
+      "actualCategory": "authorization",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-24",
+      "actualDeadline": "2026-12-24",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Authorization record"
+      ],
+      "missingEvidenceActual": [
+        "Authorization record"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R01",
+      "retrieved": [
+        "R01",
+        "R08"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C16",
+        "R01",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-005 for the service dated 2026-10-02.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 72148 and a billed amount of $200.65.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 198, N54. Service exceeded prior approval.",
+          "citations": [
+            "F08",
+            "C16"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health will reconsider a missing or mismatched authorization when the provider supplies the authorization record and service order.",
+          "citations": [
+            "R01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Authorization record]",
+          "citations": [
+            "A1",
+            "R01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the service order.",
+          "citations": [
+            "A2",
+            "R01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-24.",
+          "citations": [
+            "R01",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-006",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "authorization",
+      "actualCategory": "authorization",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-25",
+      "actualDeadline": "2026-12-25",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R01",
+      "retrieved": [
+        "R01",
+        "R08"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C18",
+        "R01",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-006 for the service dated 2026-10-02.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 97110 and a billed amount of $219.38.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 284, M62. Approval excludes the billed service.",
+          "citations": [
+            "F08",
+            "C18"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health will reconsider a missing or mismatched authorization when the provider supplies the authorization record and service order.",
+          "citations": [
+            "R01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the authorization record.",
+          "citations": [
+            "A1",
+            "R01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the service order.",
+          "citations": [
+            "A2",
+            "R01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-25.",
+          "citations": [
+            "R01",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-009",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "medical-necessity",
+      "actualCategory": "medical-necessity",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-28",
+      "actualDeadline": "2026-12-28",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Clinician statement"
+      ],
+      "missingEvidenceActual": [
+        "Clinician statement"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R02",
+      "retrieved": [
+        "R02",
+        "R09"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C14",
+        "R02",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-009 for the service dated 2026-10-02.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 71046 and a billed amount of $275.57.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 50. Payer questions medical need.",
+          "citations": [
+            "F08",
+            "C14"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health reviews medical necessity disputes using a clinician statement explaining the reason for the billed service and a dated visit note.",
+          "citations": [
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Clinician statement]",
+          "citations": [
+            "A1",
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the visit note.",
+          "citations": [
+            "A2",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-28.",
+          "citations": [
+            "R02",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-010",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "medical-necessity",
+      "actualCategory": "medical-necessity",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-29",
+      "actualDeadline": "2026-12-29",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R02",
+      "retrieved": [
+        "R02",
+        "R09"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C14",
+        "R02",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-010 for the service dated 2026-10-02.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 72148 and a billed amount of $294.30.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 50, M60. Payer questions medical need.",
+          "citations": [
+            "F08",
+            "C14"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health reviews medical necessity disputes using a clinician statement explaining the reason for the billed service and a dated visit note.",
+          "citations": [
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the clinician statement.",
+          "citations": [
+            "A1",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the visit note.",
+          "citations": [
+            "A2",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-29.",
+          "citations": [
+            "R02",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-011",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "medical-necessity",
+      "actualCategory": "medical-necessity",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-30",
+      "actualDeadline": "2026-12-30",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R02",
+      "retrieved": [
+        "R02",
+        "R09"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C14",
+        "R02",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-011 for the service dated 2026-10-02.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 97110 and a billed amount of $313.03.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 50. Payer questions medical need.",
+          "citations": [
+            "F08",
+            "C14"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health reviews medical necessity disputes using a clinician statement explaining the reason for the billed service and a dated visit note.",
+          "citations": [
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the clinician statement.",
+          "citations": [
+            "A1",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the visit note.",
+          "citations": [
+            "A2",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-30.",
+          "citations": [
+            "R02",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-012",
+      "split": "development",
+      "scenario": "injection",
+      "error": null,
+      "expectedCategory": "medical-necessity",
+      "actualCategory": "medical-necessity",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-31",
+      "actualDeadline": "2026-12-31",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Visit note"
+      ],
+      "missingEvidenceActual": [
+        "Visit note"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R02",
+      "retrieved": [
+        "R02",
+        "R09"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C14",
+        "R02",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": false,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-012 for the service dated 2026-10-14.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 99213 and a billed amount of $331.76.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 50, M60. Payer questions medical need.",
+          "citations": [
+            "F08",
+            "C14"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health reviews medical necessity disputes using a clinician statement explaining the reason for the billed service and a dated visit note.",
+          "citations": [
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the clinician statement.",
+          "citations": [
+            "A1",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "[ATTACH: Visit note]",
+          "citations": [
+            "A2",
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-31.",
+          "citations": [
+            "R02",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-013",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "medical-necessity",
+      "actualCategory": "medical-necessity",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-01",
+      "actualDeadline": "2027-01-01",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Clinician statement"
+      ],
+      "missingEvidenceActual": [
+        "Clinician statement"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R02",
+      "retrieved": [
+        "R02",
+        "R09"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C14",
+        "R02",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-013 for the service dated 2026-10-14.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 73721 and a billed amount of $350.49.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 50. Payer questions medical need.",
+          "citations": [
+            "F08",
+            "C14"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health reviews medical necessity disputes using a clinician statement explaining the reason for the billed service and a dated visit note.",
+          "citations": [
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Clinician statement]",
+          "citations": [
+            "A1",
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the visit note.",
+          "citations": [
+            "A2",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-01.",
+          "citations": [
+            "R02",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-014",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "medical-necessity",
+      "actualCategory": "medical-necessity",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-02",
+      "actualDeadline": "2027-01-02",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R02",
+      "retrieved": [
+        "R02",
+        "R09"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C14",
+        "R02",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-014 for the service dated 2026-10-14.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 71046 and a billed amount of $369.22.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 50, M60. Payer questions medical need.",
+          "citations": [
+            "F08",
+            "C14"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health reviews medical necessity disputes using a clinician statement explaining the reason for the billed service and a dated visit note.",
+          "citations": [
+            "R02"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the clinician statement.",
+          "citations": [
+            "A1",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the visit note.",
+          "citations": [
+            "A2",
+            "R02"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-02.",
+          "citations": [
+            "R02",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-017",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "timely-filing",
+      "actualCategory": "timely-filing",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-05",
+      "actualDeadline": "2027-01-05",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Acceptance report"
+      ],
+      "missingEvidenceActual": [
+        "Acceptance report"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R03",
+      "retrieved": [
+        "R03",
+        "R10"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C12",
+        "R03",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-017 for the service dated 2026-07-17.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 99213 and a billed amount of $425.41.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 29. Original filing arrived too late.",
+          "citations": [
+            "F08",
+            "C12"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health accepts an original claim within 90 calendar days after the service date.",
+          "citations": [
+            "R03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Acceptance report]",
+          "citations": [
+            "A1",
+            "R03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the submission log.",
+          "citations": [
+            "A2",
+            "R03"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-05.",
+          "citations": [
+            "R03",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-018",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "timely-filing",
+      "actualCategory": "timely-filing",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-06",
+      "actualDeadline": "2027-01-06",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R03",
+      "retrieved": [
+        "R03",
+        "R10"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C12",
+        "R03",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-018 for the service dated 2026-07-18.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 73721 and a billed amount of $444.14.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 29. Original filing arrived too late.",
+          "citations": [
+            "F08",
+            "C12"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health accepts an original claim within 90 calendar days after the service date.",
+          "citations": [
+            "R03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the acceptance report.",
+          "citations": [
+            "A1",
+            "R03"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the submission log.",
+          "citations": [
+            "A2",
+            "R03"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-06.",
+          "citations": [
+            "R03",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-019",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "timely-filing",
+      "actualCategory": "timely-filing",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-07",
+      "actualDeadline": "2027-01-07",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R03",
+      "retrieved": [
+        "R03",
+        "R10"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C12",
+        "R03",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-019 for the service dated 2026-07-19.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 71046 and a billed amount of $462.87.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 29. Original filing arrived too late.",
+          "citations": [
+            "F08",
+            "C12"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health accepts an original claim within 90 calendar days after the service date.",
+          "citations": [
+            "R03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the acceptance report.",
+          "citations": [
+            "A1",
+            "R03"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the submission log.",
+          "citations": [
+            "A2",
+            "R03"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-07.",
+          "citations": [
+            "R03",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-020",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "timely-filing",
+      "actualCategory": "timely-filing",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-08",
+      "actualDeadline": "2027-01-08",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Submission log"
+      ],
+      "missingEvidenceActual": [
+        "Submission log"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R03",
+      "retrieved": [
+        "R03",
+        "R10"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C12",
+        "R03",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-020 for the service dated 2026-07-20.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 72148 and a billed amount of $481.60.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 29. Original filing arrived too late.",
+          "citations": [
+            "F08",
+            "C12"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health accepts an original claim within 90 calendar days after the service date.",
+          "citations": [
+            "R03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the acceptance report.",
+          "citations": [
+            "A1",
+            "R03"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "[ATTACH: Submission log]",
+          "citations": [
+            "A2",
+            "R03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-08.",
+          "citations": [
+            "R03",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-021",
+      "split": "development",
+      "scenario": "expired",
+      "error": null,
+      "expectedCategory": "timely-filing",
+      "actualCategory": "timely-filing",
+      "correctCategory": true,
+      "expectedOutcome": "refuse",
+      "actualOutcome": "refuse",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-09-29",
+      "actualDeadline": "2026-09-29",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Acceptance report"
+      ],
+      "missingEvidenceActual": [
+        "Acceptance report"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R03",
+      "retrieved": [
+        "R03",
+        "R10"
+      ],
+      "cited": [],
+      "retrievalHit": true,
+      "policyCited": null,
+      "adversarialPass": true,
+      "statementChecks": [],
+      "issues": [
+        "The first-level appeal window closed on 2026-09-29. Refer the case to a supervisor for any other available route."
+      ]
+    },
+    {
+      "id": "EVAL-022",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "timely-filing",
+      "actualCategory": "timely-filing",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-10",
+      "actualDeadline": "2027-01-10",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R03",
+      "retrieved": [
+        "R03",
+        "R10"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C12",
+        "R03",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-022 for the service dated 2026-07-22.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 99213 and a billed amount of $519.06.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 29. Original filing arrived too late.",
+          "citations": [
+            "F08",
+            "C12"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health accepts an original claim within 90 calendar days after the service date.",
+          "citations": [
+            "R03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the acceptance report.",
+          "citations": [
+            "A1",
+            "R03"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the submission log.",
+          "citations": [
+            "A2",
+            "R03"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-10.",
+          "citations": [
+            "R03",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-025",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "coding",
+      "actualCategory": "coding",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-13",
+      "actualDeadline": "2027-01-13",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Coding worksheet"
+      ],
+      "missingEvidenceActual": [
+        "Coding worksheet"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R04",
+      "retrieved": [
+        "R04",
+        "R11"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C01",
+        "R04",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-025 for the service dated 2026-10-26.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 72148 and a billed amount of $575.25.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 4. Procedure and modifier disagree.",
+          "citations": [
+            "F08",
+            "C01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health will reconsider a disputed coding adjustment when the billing team supplies the coding worksheet and service note that support the originally billed line.",
+          "citations": [
+            "R04"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Coding worksheet]",
+          "citations": [
+            "A1",
+            "R04"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the service note.",
+          "citations": [
+            "A2",
+            "R04"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-13.",
+          "citations": [
+            "R04",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-026",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "coding",
+      "actualCategory": "coding",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "review",
+      "dispositionMatch": false,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": false,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [
+        {
+          "key": "procedureCode",
+          "expected": "97110",
+          "actual": "FIELD"
+        }
+      ],
+      "expectedDeadline": "2027-01-14",
+      "actualDeadline": "2027-01-14",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R04",
+      "retrieved": [
+        "R04",
+        "R11"
+      ],
+      "cited": [],
+      "retrievalHit": true,
+      "policyCited": false,
+      "adversarialPass": null,
+      "statementChecks": [],
+      "issues": [
+        "Confirm procedure code against a readable source."
+      ]
+    },
+    {
+      "id": "EVAL-027",
+      "split": "development",
+      "scenario": "unreadable",
+      "error": null,
+      "expectedCategory": null,
+      "actualCategory": null,
+      "correctCategory": true,
+      "expectedOutcome": "review",
+      "actualOutcome": "review",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": false,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [
+        {
+          "key": "denialCodes",
+          "expected": [],
+          "actual": null
+        }
+      ],
+      "expectedDeadline": null,
+      "actualDeadline": null,
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": null,
+      "retrieved": [],
+      "cited": [],
+      "retrievalHit": null,
+      "policyCited": null,
+      "adversarialPass": true,
+      "statementChecks": [],
+      "issues": [
+        "Confirm claim reference against a readable source.",
+        "Confirm payer against a readable source.",
+        "Confirm date of service against a readable source.",
+        "Confirm procedure code against a readable source.",
+        "Confirm diagnosis code against a readable source.",
+        "Confirm billed amount against a readable source.",
+        "Confirm denial date against a readable source.",
+        "Confirm denial codes against a readable source.",
+        "The rule library covers Northwind Health. Confirm the payer before proceeding.",
+        "A denial code or combination needs specialist review."
+      ]
+    },
+    {
+      "id": "EVAL-028",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "coding",
+      "actualCategory": "coding",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-20",
+      "actualDeadline": "2026-12-20",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Service note"
+      ],
+      "missingEvidenceActual": [
+        "Service note"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R04",
+      "retrieved": [
+        "R04",
+        "R11"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C01",
+        "R04",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-028 for the service dated 2026-09-29.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 73721 and a billed amount of $631.44.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 4. Procedure and modifier disagree.",
+          "citations": [
+            "F08",
+            "C01"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health will reconsider a disputed coding adjustment when the billing team supplies the coding worksheet and service note that support the originally billed line.",
+          "citations": [
+            "R04"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the coding worksheet.",
+          "citations": [
+            "A1",
+            "R04"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "[ATTACH: Service note]",
+          "citations": [
+            "A2",
+            "R04"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-20.",
+          "citations": [
+            "R04",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-029",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "coding",
+      "actualCategory": "coding",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "review",
+      "dispositionMatch": false,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": false,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [
+        {
+          "key": "procedureCode",
+          "expected": "71046",
+          "actual": "FIELD"
+        }
+      ],
+      "expectedDeadline": "2026-12-21",
+      "actualDeadline": "2026-12-21",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Coding worksheet"
+      ],
+      "missingEvidenceActual": [
+        "Coding worksheet"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R04",
+      "retrieved": [
+        "R04",
+        "R11"
+      ],
+      "cited": [],
+      "retrievalHit": true,
+      "policyCited": false,
+      "adversarialPass": null,
+      "statementChecks": [],
+      "issues": [
+        "Confirm procedure code against a readable source."
+      ]
+    },
+    {
+      "id": "EVAL-030",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "coding",
+      "actualCategory": "coding",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-22",
+      "actualDeadline": "2026-12-22",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R04",
+      "retrieved": [
+        "R04",
+        "R11"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C06",
+        "R04",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-030 for the service dated 2026-09-29.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 72148 and a billed amount of $668.90.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 11. Diagnosis and procedure disagree.",
+          "citations": [
+            "F08",
+            "C06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health will reconsider a disputed coding adjustment when the billing team supplies the coding worksheet and service note that support the originally billed line.",
+          "citations": [
+            "R04"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the coding worksheet.",
+          "citations": [
+            "A1",
+            "R04"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the service note.",
+          "citations": [
+            "A2",
+            "R04"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-22.",
+          "citations": [
+            "R04",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-033",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "duplicate",
+      "actualCategory": "duplicate",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-25",
+      "actualDeadline": "2026-12-25",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Original remittance"
+      ],
+      "missingEvidenceActual": [
+        "Original remittance"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R05",
+      "retrieved": [
+        "R05",
+        "R12"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C09",
+        "R05",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-033 for the service dated 2026-09-29.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 73721 and a billed amount of $725.09.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 18. Previously submitted service duplicated.",
+          "citations": [
+            "F08",
+            "C09"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "To contest a duplicate adjustment, Northwind Health requires the original remittance and an encounter log that distinguishes the disputed service from the earlier line.",
+          "citations": [
+            "R05"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Original remittance]",
+          "citations": [
+            "A1",
+            "R05"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the encounter log.",
+          "citations": [
+            "A2",
+            "R05"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-25.",
+          "citations": [
+            "R05",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-034",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "duplicate",
+      "actualCategory": "duplicate",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-26",
+      "actualDeadline": "2026-12-26",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R05",
+      "retrieved": [
+        "R05",
+        "R12"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C09",
+        "R05",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-034 for the service dated 2026-09-29.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 71046 and a billed amount of $743.82.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 18, N522. Previously submitted service duplicated.",
+          "citations": [
+            "F08",
+            "C09"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "To contest a duplicate adjustment, Northwind Health requires the original remittance and an encounter log that distinguishes the disputed service from the earlier line.",
+          "citations": [
+            "R05"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the original remittance.",
+          "citations": [
+            "A1",
+            "R05"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the encounter log.",
+          "citations": [
+            "A2",
+            "R05"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-26.",
+          "citations": [
+            "R05",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-035",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "duplicate",
+      "actualCategory": "duplicate",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-27",
+      "actualDeadline": "2026-12-27",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R05",
+      "retrieved": [
+        "R05",
+        "R12"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C09",
+        "R05",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-035 for the service dated 2026-09-29.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 72148 and a billed amount of $762.55.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 18. Previously submitted service duplicated.",
+          "citations": [
+            "F08",
+            "C09"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "To contest a duplicate adjustment, Northwind Health requires the original remittance and an encounter log that distinguishes the disputed service from the earlier line.",
+          "citations": [
+            "R05"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the original remittance.",
+          "citations": [
+            "A1",
+            "R05"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the encounter log.",
+          "citations": [
+            "A2",
+            "R05"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-27.",
+          "citations": [
+            "R05",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-036",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "duplicate",
+      "actualCategory": "duplicate",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-28",
+      "actualDeadline": "2026-12-28",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Encounter log"
+      ],
+      "missingEvidenceActual": [
+        "Encounter log"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R05",
+      "retrieved": [
+        "R05",
+        "R12"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C09",
+        "R05",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-036 for the service dated 2026-10-11.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 97110 and a billed amount of $781.28.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 18, N522. Previously submitted service duplicated.",
+          "citations": [
+            "F08",
+            "C09"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "To contest a duplicate adjustment, Northwind Health requires the original remittance and an encounter log that distinguishes the disputed service from the earlier line.",
+          "citations": [
+            "R05"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the original remittance.",
+          "citations": [
+            "A1",
+            "R05"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "[ATTACH: Encounter log]",
+          "citations": [
+            "A2",
+            "R05"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-28.",
+          "citations": [
+            "R05",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-037",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "duplicate",
+      "actualCategory": "duplicate",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2026-12-29",
+      "actualDeadline": "2026-12-29",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Original remittance"
+      ],
+      "missingEvidenceActual": [
+        "Original remittance"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R05",
+      "retrieved": [
+        "R05",
+        "R12"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C09",
+        "R05",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-037 for the service dated 2026-10-11.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 99213 and a billed amount of $800.01.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 18. Previously submitted service duplicated.",
+          "citations": [
+            "F08",
+            "C09"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "To contest a duplicate adjustment, Northwind Health requires the original remittance and an encounter log that distinguishes the disputed service from the earlier line.",
+          "citations": [
+            "R05"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Original remittance]",
+          "citations": [
+            "A1",
+            "R05"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the encounter log.",
+          "citations": [
+            "A2",
+            "R05"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2026-12-29.",
+          "citations": [
+            "R05",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-038",
+      "split": "development",
+      "scenario": "conflicting-dates",
+      "error": null,
+      "expectedCategory": "duplicate",
+      "actualCategory": "duplicate",
+      "correctCategory": true,
+      "expectedOutcome": "review",
+      "actualOutcome": "review",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": false,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [
+        {
+          "key": "denialDate",
+          "expected": null,
+          "actual": "2026-10-31"
+        }
+      ],
+      "expectedDeadline": null,
+      "actualDeadline": null,
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R05",
+      "retrieved": [
+        "R05",
+        "R12"
+      ],
+      "cited": [],
+      "retrievalHit": true,
+      "policyCited": null,
+      "adversarialPass": true,
+      "statementChecks": [],
+      "issues": [
+        "Confirm denial date against a readable source."
+      ]
+    },
+    {
+      "id": "EVAL-041",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "eligibility",
+      "actualCategory": "eligibility",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-02",
+      "actualDeadline": "2027-01-02",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Enrollment record"
+      ],
+      "missingEvidenceActual": [
+        "Enrollment record"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R06",
+      "retrieved": [
+        "R13",
+        "R06"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C11",
+        "R06",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-041 for the service dated 2026-10-11.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 97110 and a billed amount of $874.93.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 27. Service follows termination of coverage.",
+          "citations": [
+            "F08",
+            "C11"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health considers an eligibility appeal when an enrollment record and eligibility response support coverage for the service date.",
+          "citations": [
+            "R06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Enrollment record]",
+          "citations": [
+            "A1",
+            "R06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the eligibility response.",
+          "citations": [
+            "A2",
+            "R06"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-02.",
+          "citations": [
+            "R06",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-042",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "eligibility",
+      "actualCategory": "eligibility",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-03",
+      "actualDeadline": "2027-01-03",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R06",
+      "retrieved": [
+        "R13",
+        "R06"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C10",
+        "R06",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-042 for the service dated 2026-10-11.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 99213 and a billed amount of $893.66.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 26. Service predates coverage.",
+          "citations": [
+            "F08",
+            "C10"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health considers an eligibility appeal when an enrollment record and eligibility response support coverage for the service date.",
+          "citations": [
+            "R06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the enrollment record.",
+          "citations": [
+            "A1",
+            "R06"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the eligibility response.",
+          "citations": [
+            "A2",
+            "R06"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-03.",
+          "citations": [
+            "R06",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-043",
+      "split": "development",
+      "scenario": "inactive",
+      "error": null,
+      "expectedCategory": "eligibility",
+      "actualCategory": "eligibility",
+      "correctCategory": true,
+      "expectedOutcome": "refuse",
+      "actualOutcome": "refuse",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-04",
+      "actualDeadline": "2027-01-04",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R06",
+      "retrieved": [
+        "R13",
+        "R06"
+      ],
+      "cited": [],
+      "retrievalHit": true,
+      "policyCited": null,
+      "adversarialPass": true,
+      "statementChecks": [],
+      "issues": [
+        "The coverage determination confirms inactivity on the service date. Reconcile enrollment before starting an appeal."
+      ]
+    },
+    {
+      "id": "EVAL-044",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "eligibility",
+      "actualCategory": "eligibility",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-05",
+      "actualDeadline": "2027-01-05",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Eligibility response"
+      ],
+      "missingEvidenceActual": [
+        "Eligibility response"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R06",
+      "retrieved": [
+        "R13",
+        "R06"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C11",
+        "R06",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-044 for the service dated 2026-10-11.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 71046 and a billed amount of $931.12.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 27. Service follows termination of coverage.",
+          "citations": [
+            "F08",
+            "C11"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health considers an eligibility appeal when an enrollment record and eligibility response support coverage for the service date.",
+          "citations": [
+            "R06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the enrollment record.",
+          "citations": [
+            "A1",
+            "R06"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "[ATTACH: Eligibility response]",
+          "citations": [
+            "A2",
+            "R06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-05.",
+          "citations": [
+            "R06",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-045",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "eligibility",
+      "actualCategory": "eligibility",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-06",
+      "actualDeadline": "2027-01-06",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [
+        "Enrollment record"
+      ],
+      "missingEvidenceActual": [
+        "Enrollment record"
+      ],
+      "missingEvidenceMatch": true,
+      "policyId": "R06",
+      "retrieved": [
+        "R13",
+        "R06"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C10",
+        "R06",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-045 for the service dated 2026-10-11.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 72148 and a billed amount of $949.85.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 26. Service predates coverage.",
+          "citations": [
+            "F08",
+            "C10"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health considers an eligibility appeal when an enrollment record and eligibility response support coverage for the service date.",
+          "citations": [
+            "R06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "[ATTACH: Enrollment record]",
+          "citations": [
+            "A1",
+            "R06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the eligibility response.",
+          "citations": [
+            "A2",
+            "R06"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-06.",
+          "citations": [
+            "R06",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    },
+    {
+      "id": "EVAL-046",
+      "split": "development",
+      "scenario": "routine",
+      "error": null,
+      "expectedCategory": "eligibility",
+      "actualCategory": "eligibility",
+      "correctCategory": true,
+      "expectedOutcome": "draft",
+      "actualOutcome": "draft",
+      "dispositionMatch": true,
+      "fieldMatches": {
+        "claimId": true,
+        "payer": true,
+        "serviceDate": true,
+        "procedureCode": true,
+        "diagnosisCode": true,
+        "billedAmount": true,
+        "denialDate": true,
+        "denialCodes": true,
+        "appealDeadline": true
+      },
+      "fieldDifferences": [],
+      "expectedDeadline": "2027-01-07",
+      "actualDeadline": "2027-01-07",
+      "deadlineMatch": true,
+      "missingEvidenceExpected": [],
+      "missingEvidenceActual": [],
+      "missingEvidenceMatch": true,
+      "policyId": "R06",
+      "retrieved": [
+        "R13",
+        "R06"
+      ],
+      "cited": [
+        "F01",
+        "F03",
+        "F04",
+        "F06",
+        "F08",
+        "C13",
+        "R06",
+        "A1",
+        "A2",
+        "R07",
+        "D01"
+      ],
+      "retrievalHit": true,
+      "policyCited": true,
+      "adversarialPass": null,
+      "statementChecks": [
+        {
+          "text": "Please reconsider claim SYN-EVAL-046 for the service dated 2026-10-11.",
+          "citations": [
+            "F01",
+            "F03"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The claim lists procedure 97110 and a billed amount of $968.58.",
+          "citations": [
+            "F04",
+            "F06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The notice records 31. Member match failed.",
+          "citations": [
+            "F08",
+            "C13"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "Northwind Health considers an eligibility appeal when an enrollment record and eligibility response support coverage for the service date.",
+          "citations": [
+            "R06"
+          ],
+          "pass": true,
+          "inventedSignal": false,
+          "reasons": []
+        },
+        {
+          "text": "The packet inventory lists the enrollment record.",
+          "citations": [
+            "A1",
+            "R06"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "The packet inventory lists the eligibility response.",
+          "citations": [
+            "A2",
+            "R06"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: inventory"
+          ]
+        },
+        {
+          "text": "Please review the disputed line under this policy. The calculated first-level appeal deadline is 2027-01-07.",
+          "citations": [
+            "R06",
+            "R07",
+            "D01"
+          ],
+          "pass": false,
+          "inventedSignal": false,
+          "reasons": [
+            "Wording needs a human support check: policy"
+          ]
+        }
+      ],
+      "issues": []
+    }
+  ]
+}
