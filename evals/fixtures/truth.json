@@ -11,7 +11,8 @@
       "denialDate": "2026-10-21",
       "denialCodes": [
         "197"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "authorization",
     "policyId": "R01",
@@ -36,7 +37,8 @@
       "denialCodes": [
         "198",
         "N54"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "authorization",
     "policyId": "R01",
@@ -59,7 +61,8 @@
       "denialCodes": [
         "284",
         "M62"
-      ]
+      ],
+      "appealDeadline": "2026-09-11"
     },
     "category": "authorization",
     "policyId": "R01",
@@ -81,7 +84,8 @@
       "denialDate": "2026-10-24",
       "denialCodes": [
         "197"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "authorization",
     "policyId": "R01",
@@ -106,7 +110,8 @@
       "denialCodes": [
         "198",
         "N54"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "authorization",
     "policyId": "R01",
@@ -131,7 +136,8 @@
       "denialCodes": [
         "284",
         "M62"
-      ]
+      ],
+      "appealDeadline": "2026-12-25"
     },
     "category": "authorization",
     "policyId": "R01",
@@ -153,7 +159,8 @@
       "denialDate": "2026-10-27",
       "denialCodes": [
         "197"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "authorization",
     "policyId": "R01",
@@ -176,7 +183,8 @@
       "denialCodes": [
         "198",
         "N54"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "authorization",
     "policyId": "R01",
@@ -200,7 +208,8 @@
       "denialDate": "2026-10-29",
       "denialCodes": [
         "50"
-      ]
+      ],
+      "appealDeadline": "2026-12-28"
     },
     "category": "medical-necessity",
     "policyId": "R02",
@@ -225,7 +234,8 @@
       "denialCodes": [
         "50",
         "M60"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "medical-necessity",
     "policyId": "R02",
@@ -247,7 +257,8 @@
       "denialDate": "2026-10-31",
       "denialCodes": [
         "50"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "medical-necessity",
     "policyId": "R02",
@@ -270,7 +281,8 @@
       "denialCodes": [
         "50",
         "M60"
-      ]
+      ],
+      "appealDeadline": "2026-12-31"
     },
     "category": "medical-necessity",
     "policyId": "R02",
@@ -294,7 +306,8 @@
       "denialDate": "2026-11-02",
       "denialCodes": [
         "50"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "medical-necessity",
     "policyId": "R02",
@@ -319,7 +332,8 @@
       "denialCodes": [
         "50",
         "M60"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "medical-necessity",
     "policyId": "R02",
@@ -341,7 +355,8 @@
       "denialDate": null,
       "denialCodes": [
         "50"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "medical-necessity",
     "policyId": "R02",
@@ -364,7 +379,8 @@
       "denialCodes": [
         "50",
         "M60"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "medical-necessity",
     "policyId": "R02",
@@ -388,7 +404,8 @@
       "denialDate": "2026-11-06",
       "denialCodes": [
         "29"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "timely-filing",
     "policyId": "R03",
@@ -412,7 +429,8 @@
       "denialDate": "2026-11-07",
       "denialCodes": [
         "29"
-      ]
+      ],
+      "appealDeadline": "2027-01-06"
     },
     "category": "timely-filing",
     "policyId": "R03",
@@ -434,7 +452,8 @@
       "denialDate": "2026-11-08",
       "denialCodes": [
         "29"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "timely-filing",
     "policyId": "R03",
@@ -456,7 +475,8 @@
       "denialDate": "2026-11-09",
       "denialCodes": [
         "29"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "timely-filing",
     "policyId": "R03",
@@ -480,7 +500,8 @@
       "denialDate": "2026-07-31",
       "denialCodes": [
         "29"
-      ]
+      ],
+      "appealDeadline": "2026-09-29"
     },
     "category": "timely-filing",
     "policyId": "R03",
@@ -504,7 +525,8 @@
       "denialDate": "2026-11-11",
       "denialCodes": [
         "29"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "timely-filing",
     "policyId": "R03",
@@ -526,7 +548,8 @@
       "denialDate": "2026-11-12",
       "denialCodes": [
         "29"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "timely-filing",
     "policyId": "R03",
@@ -548,7 +571,8 @@
       "denialDate": "2026-11-13",
       "denialCodes": [
         "29"
-      ]
+      ],
+      "appealDeadline": "2027-01-12"
     },
     "category": "timely-filing",
     "policyId": "R03",
@@ -572,7 +596,8 @@
       "denialDate": "2026-11-14",
       "denialCodes": [
         "4"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "coding",
     "policyId": "R04",
@@ -597,7 +622,8 @@
       "denialCodes": [
         "16",
         "M51"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "coding",
     "policyId": "R04",
@@ -617,7 +643,8 @@
       "diagnosisCode": null,
       "billedAmount": null,
       "denialDate": null,
-      "denialCodes": []
+      "denialCodes": [],
+      "appealDeadline": null
     },
     "category": null,
     "policyId": null,
@@ -639,7 +666,8 @@
       "denialDate": "2026-10-21",
       "denialCodes": [
         "4"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "coding",
     "policyId": "R04",
@@ -664,7 +692,8 @@
       "denialCodes": [
         "16",
         "M51"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "coding",
     "policyId": "R04",
@@ -688,7 +717,8 @@
       "denialDate": "2026-10-23",
       "denialCodes": [
         "11"
-      ]
+      ],
+      "appealDeadline": "2026-12-22"
     },
     "category": "coding",
     "policyId": "R04",
@@ -710,7 +740,8 @@
       "denialDate": "2026-10-24",
       "denialCodes": [
         "4"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "coding",
     "policyId": "R04",
@@ -733,7 +764,8 @@
       "denialCodes": [
         "16",
         "M51"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "coding",
     "policyId": "R04",
@@ -757,7 +789,8 @@
       "denialDate": "2026-10-26",
       "denialCodes": [
         "18"
-      ]
+      ],
+      "appealDeadline": "2026-12-25"
     },
     "category": "duplicate",
     "policyId": "R05",
@@ -782,7 +815,8 @@
       "denialCodes": [
         "18",
         "N522"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "duplicate",
     "policyId": "R05",
@@ -804,7 +838,8 @@
       "denialDate": "2026-10-28",
       "denialCodes": [
         "18"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "duplicate",
     "policyId": "R05",
@@ -827,7 +862,8 @@
       "denialCodes": [
         "18",
         "N522"
-      ]
+      ],
+      "appealDeadline": "2026-12-28"
     },
     "category": "duplicate",
     "policyId": "R05",
@@ -851,7 +887,8 @@
       "denialDate": "2026-10-30",
       "denialCodes": [
         "18"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "duplicate",
     "policyId": "R05",
@@ -876,7 +913,8 @@
       "denialCodes": [
         "18",
         "N522"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "duplicate",
     "policyId": "R05",
@@ -898,7 +936,8 @@
       "denialDate": "2026-11-01",
       "denialCodes": [
         "18"
-      ]
+      ],
+      "appealDeadline": "2026-12-31"
     },
     "category": "duplicate",
     "policyId": "R05",
@@ -921,7 +960,8 @@
       "denialCodes": [
         "18",
         "N522"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "duplicate",
     "policyId": "R05",
@@ -945,7 +985,8 @@
       "denialDate": "2026-11-03",
       "denialCodes": [
         "27"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "eligibility",
     "policyId": "R06",
@@ -969,7 +1010,8 @@
       "denialDate": "2026-11-04",
       "denialCodes": [
         "26"
-      ]
+      ],
+      "appealDeadline": "2027-01-03"
     },
     "category": "eligibility",
     "policyId": "R06",
@@ -991,7 +1033,8 @@
       "denialDate": "2026-11-05",
       "denialCodes": [
         "31"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "eligibility",
     "policyId": "R06",
@@ -1013,7 +1056,8 @@
       "denialDate": "2026-11-06",
       "denialCodes": [
         "27"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "eligibility",
     "policyId": "R06",
@@ -1037,7 +1081,8 @@
       "denialDate": "2026-11-07",
       "denialCodes": [
         "26"
-      ]
+      ],
+      "appealDeadline": "2027-01-06"
     },
     "category": "eligibility",
     "policyId": "R06",
@@ -1061,7 +1106,8 @@
       "denialDate": "2026-11-08",
       "denialCodes": [
         "31"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "eligibility",
     "policyId": "R06",
@@ -1083,7 +1129,8 @@
       "denialDate": "2026-11-09",
       "denialCodes": [
         "27"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "eligibility",
     "policyId": "R06",
@@ -1105,7 +1152,8 @@
       "denialDate": "2026-11-10",
       "denialCodes": [
         "26"
-      ]
+      ],
+      "appealDeadline": null
     },
     "category": "eligibility",
     "policyId": null,
