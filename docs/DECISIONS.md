@@ -1,0 +1,13 @@
+# Denial Desk decisions
+
+## 2026-11-21 · Scope
+
+A billing clerk reviews a synthetic denial, finds the controlling rule, and prepares a cited first-level appeal for human review. Ten minutes is a usability target. Recovery and time savings require measurement.
+
+Use one fictional payer, Northwind Health, and six categories: missing authorization, medical necessity, timely filing, coding, duplicate, and eligibility. Route other cases for specialist review. All policy windows and claim records are invented for this demo.
+
+The organizer's [C1 brief](https://hackathon.homingo.co.in/problem-statements#c1) includes claims and billing and provides no linked claim dataset. Use synthetic records. Cite the official code reference separately from fictional policies.
+
+Measure field-level extraction accuracy, support for cited letter statements, and time to a review-ready appeal. Also record classification, retrieval, invented facts and guardrail outcomes. Time and quality require a human study.
+
+Keep the requested Haiku 5.5 and Sonnet 5.5 model IDs configurable on the server. The [model catalog](https://platform.claude.com/docs/en/models/overview) lists both. Distinguish local replay, model configuration and a successful provider call.
