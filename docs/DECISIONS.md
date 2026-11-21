@@ -11,3 +11,11 @@ The organizer's [C1 brief](https://hackathon.homingo.co.in/problem-statements#c1
 Measure field-level extraction accuracy, support for cited letter statements, and time to a review-ready appeal. Also record classification, retrieval, invented facts and guardrail outcomes. Time and quality require a human study.
 
 Keep the requested Haiku 5.5 and Sonnet 5.5 model IDs configurable on the server. The [model catalog](https://platform.claude.com/docs/en/models/overview) lists both. Distinguish local replay, model configuration and a successful provider call.
+
+## 2026-11-22 · Build and evaluation
+
+Renamed the product Counterfile and used a paper, ink and vermilion design with a typeset draft and adjacent source reader.
+
+Advanced local implementation once the skeleton built. The judge path uses deterministic analysis so the casebook works without provider credentials. Haiku uses forced extraction. Sonnet uses automatic tools and structured output.
+
+The development run found a prose token interpreted as a procedure code and one of two conflicting dates incorrectly recorded. The corrected pipeline completed all 48 synthetic packets, including 12 held out. Local results and mock model tests measure different behavior.

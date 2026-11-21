@@ -1,9 +1,87 @@
 # Counterfile
 
-A billing clerk turns a synthetic claim denial into a first-level appeal with a source for each statement. Built for Homingo Hack Days C1.
+Counterfile helps a billing clerk turn a synthetic insurance denial into a first-level appeal with a source for each statement. Built for [Homingo Hack Days C1](https://hackathon.homingo.co.in/problem-statements#c1).
 
-## Local setup
+![The Counterfile workspace with the controlling payer rule beside a draft appeal](docs/counterfile-preview.png)
 
-Use Node.js 22.12 or later and pnpm. Run `pnpm install`, then `pnpm dev`. Open the local address printed by Next.js. Use `pnpm test` for the checks and `pnpm build` for a production build. Optional server-side model credentials are documented in `.env.example`.
+## Try a case
 
-The payer and cases are fictional. This project uses the user-supplied roadmap and Codex-assisted implementation.
+1. Open **Review sample case**. The brief explains the prior authorization denial, calculates the deadline and shows what evidence is missing.
+2. Open the letter and select **[R01]** to inspect the payer rule. Review the appeal, fill in a reviewer name and confirm to enable copying and PDF printing.
+3. Try **Expired filing appeal** to see the case closed with an explanation and a referral to a supervisor.
+
+**Your documents** accepts synthetic TXT, PDF, PNG and JPEG. [Sample files](public/samples) are included. Samples use a fixed review date. A new case uses the current UTC date.
+
+## Run locally
+
+Use Node.js 24 and pnpm 11. From the repository root:
+
+~~~sh
+pnpm install --frozen-lockfile
+pnpm dev
+~~~
+
+Open the local URL printed by Next.js. Local rules run without an API key. Build and dev commands copy the PDF and OCR workers and language data into the local public directory.
+
+~~~sh
+pnpm test
+pnpm typecheck
+pnpm build
+pnpm eval
+pnpm eval:report
+~~~
+
+See the [release and demo guide](docs/DEMO.md) for Anthropic setup, Vercel and the submission checklist.
+
+The [pitch deck](docs/Counterfile-pitch.pdf) includes the workflow, evaluation and proposed pilot.
+
+## How analysis works
+
+~~~mermaid
+flowchart LR
+  U[Denial and claim] --> X[Extract and validate fields]
+  X --> T[Decode codes and retrieve policy]
+  T --> D[Calculate deadline and compare evidence]
+  D -->|Expired, inactive, or unresolved| H[Stop or refer for review]
+  D -->|Can proceed| L[Draft with source references]
+  L --> V[Verify and revise]
+  V --> R[Reviewer confirms and exports draft]
+~~~
+
+- **Intake.** PDF.js reads PDF text. Tesseract reads scans in the browser. The app blocks common phone and SSN patterns. Use fictional records only.
+- **Local rules.** The parser retains source lines. Code lookup and MiniSearch identify the denial category and applicable policy. Calendar arithmetic calculates the inclusive appeal deadline. A grounded template builds the letter and checklist.
+- **Live AI.** Haiku extracts typed fields with exact quotes. Sonnet calls the policy, code and deadline tools, then drafts with citations. A separate Sonnet request checks every indexed statement. Code checks references, values and missing attachment placeholders. One repair attempt precedes escalation to a reviewer.
+- **Review and export.** The draft connects each paragraph to its sources. The edit check accepts existing verified statements and complete cited source sentences. Human confirmation gates copying and printing. Counterfile never submits an appeal.
+
+## Evaluation
+
+48 generated packets cover six categories for one fictional payer. We used 36 development cases and kept 12 in a separate split until the parser fixes were ready.
+
+| Metric | Local result |
+|---|---:|
+| Exact field matches | 432/432 |
+| Correct denial category when known | 47/47 |
+| Applicable policy in top three | 46/46 |
+| Expected policy cited in draft | 40/40 |
+| Deadline and missing-evidence sets | 48/48 each |
+| Correct dispositions | 48/48 |
+| Held-out dispositions | 12/12 |
+| Adversarial outcomes | 10/10 |
+| Paragraphs passing mechanical citation checks | 280/280 |
+| Letters with a flagged number, identifier or attachment claim | 0/40 |
+
+The [report](evals/report.md) includes denominators, confusion matrix and scoring method. [Per-case results](evals/results.json) and [run history](evals/history/README.md) document baseline and final results. Source checks are mechanical. Human semantic review, live-provider performance, time savings and payment recovery remain unmeasured. The dataset shares a fixture generator.
+
+## Data and tools
+
+Northwind Health, its policies and all claim records are fictional. The official brief linked no claim dataset. The corpus paraphrases selected public [X12 CARC](https://x12.org/codes/claim-adjustment-reason-codes) and [X12 RARC](https://x12.org/codes/remittance-advice-remark-codes) entries. The 60-day appeal window applies to the fictional policy.
+
+- **Application.** Node.js, pnpm, Next.js, React, React DOM, TypeScript, Tailwind CSS, PostCSS, Zod and MiniSearch.
+- **Import.** PDF.js, Tesseract.js, Tesseract WASM and English trained data. ReportLab generated the example PDF. Poppler rendered PDFs for verification.
+- **Models.** Anthropic TypeScript SDK and Messages API, with [Claude Haiku 5.5 and Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/overview). Local analysis makes zero provider calls.
+- **Checks and demo.** Vitest, tsx, Playwright, Chromium, Windows Speech Synthesis and FFmpeg.
+- **AI disclosure.** Codex assisted with implementation, synthetic data, tests, documentation and demo assets. See [DECISIONS.md](docs/DECISIONS.md).
+
+## Next validation
+
+Give three to five participants with no billing background the same three cases. Rotate which case each attempts unaided and measure completion time and letter quality. Give one point each for the correct reason, rule, evidence, deadline and professional tone. Ask a billing professional to blind-score the letters and audit 20 drafts for citation support. Report failures alongside completion times.
