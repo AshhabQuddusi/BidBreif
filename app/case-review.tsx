@@ -1,0 +1,176 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { fieldLabels, type FieldKey, type Packet, type Source, type Statement } from "../lib/types";
+
+const categories = {
+  authorization: "Prior authorization", "medical-necessity": "Medical necessity",
+  "timely-filing": "Timely filing", coding: "Coding", duplicate: "Duplicate claim", eligibility: "Eligibility",
+};
+const outcomes = { draft: "Draft available", review: "Needs human review", refuse: "Appeal paused" };
+const stamp = (statement: Statement) => [statement.text, ...statement.citations.map(id => `[${id}]`)].join(" ");
+function parseLetter(text: string): Statement[] {
+  return text.trim().split(/\n\s*\n/).filter(Boolean).map(paragraph => ({
+    text: paragraph.replace(/\[([\w-]+)\]/g, "").trim(),
+    citations: [...new Set(Array.from(paragraph.matchAll(/\[([\w-]+)\]/g), match => match[1]))],
+  }));
+}
+function dateLabel(value: string | null) {
+  if (!value) return "Unconfirmed";
+  const timestamp = new Date(value + "T00:00:00Z");
+  return Number.isNaN(timestamp.getTime()) ? value : new Intl.DateTimeFormat("en", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(timestamp);
+}
+function showValue(packet: Packet, key: FieldKey): string {
+  const value = packet.fields[key].value;
+  if (value == null || value === "" || (Array.isArray(value) && !value.length)) return "Missing";
+  if (Array.isArray(value)) return value.join(", ");
+  if (key === "billedAmount" && typeof value === "number") return value.toLocaleString("en-US", { style: "currency", currency: "USD" });
+  return String(value);
+}
+function SourceText({ source }: { source: Source }) {
+  return <><span className="source-id">[{source.id}]</span><h3>{source.title}</h3><blockquote>{source.text}</blockquote>
+    <small>{/^https?:\/\/[^\s]+$/.test(source.source) ? <a href={source.source} rel="noreferrer" target="_blank">Open source ↗</a> : source.source}</small></>;
+}
+
+type Props = {
+  packet: Packet; inputs: { denialText: string; claimText: string };
+  active: boolean; onCorrect: () => void; onIntake: () => void;
+};
+
+export function CaseReview({ packet, inputs, onCorrect, onIntake, active }: Props) {
+  const [tab, setTab] = useState<"brief" | "letter" | "documents">("brief");
+  const [letter, setLetter] = useState(packet.letter);
+  const [edited, setEdited] = useState<string | null>(null);
+  const [checking, setChecking] = useState(false);
+  const [issues, setIssues] = useState<string[]>([]);
+  const [reviewer, setReviewer] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [sourceId, setSourceId] = useState(packet.letter.flatMap(s => s.citations)[0] || packet.policyIds[0] || packet.sources[0]?.id);
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const sourceRef = useRef<HTMLElement>(null);
+  const selected = packet.sources.find(s => s.id === sourceId);
+  const canExport = packet.outcome === "draft" && letter.length > 0 && edited === null && !checking && !issues.length && confirmed && Boolean(reviewer.trim());
+  const missing = packet.evidence.filter(item => !item.present).length;
+  const remaining = packet.daysRemaining;
+  const deadlineNote = remaining == null ? "Confirm the denial date" : remaining < 0 ? `${-remaining} days overdue` : remaining === 0 ? "Due on the review date" : `${remaining} days remaining`;
+  const caseRef = showValue(packet, "claimId");
+  const label = caseRef === "Missing" ? "Unidentified claim" : caseRef;
+  useEffect(() => { if (active) titleRef.current?.focus({ preventScroll: true }); }, [active]);
+
+  function selectSource(id: string) {
+    setSourceId(id);
+    if (window.matchMedia("(max-width: 850px)").matches) requestAnimationFrame(() => sourceRef.current?.scrollIntoView({ behavior: "instant", block: "start" }));
+  }
+
+  async function checkEdits() {
+    if (edited === null) return;
+    const statements = parseLetter(edited);
+    setChecking(true);
+    setFeedback("");
+    try {
+      if (!statements.length || statements.some(statement => !statement.text)) throw new Error("Include at least one complete appeal statement.");
+      const response = await fetch("/api/review", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ letter: statements, sources: packet.sources, original: packet.letter, reviewSeal: packet.reviewSeal }), signal: AbortSignal.timeout(45_000) });
+      const result = await response.json();
+      if (!Array.isArray(result.issues)) throw new Error(result.error || "The revision could not be verified. Try again.");
+      setIssues(result.issues);
+      if (!response.ok && !result.issues.length) throw new Error("The revision could not be verified. Try again.");
+      if (response.ok && !result.issues.length) {
+        setLetter(statements);
+        setEdited(null);
+        setFeedback("Revised letter passed the source check. Review it before exporting.");
+      }
+    } catch (failure) {
+      setIssues([failure instanceof Error ? failure.message : "Unable to check this revision. Try again."]);
+    } finally { setChecking(false); }
+  }
+
+  async function copyLetter() {
+    if (!canExport) return;
+    const cited = new Set(letter.flatMap(s => s.citations));
+    const bibliography = packet.sources.filter(s => cited.has(s.id)).map(s => `[${s.id}] ${s.title}\n${s.text}`);
+    const text = [`FIRST-LEVEL APPEAL DRAFT · ${label}`, ...letter.map(stamp),
+      "Attachment checklist", ...packet.evidence.map(item => `${item.present ? "[Present]" : "[Needed]"} ${item.label}`),
+      "Sources", ...bibliography, `Reviewed by ${reviewer.trim()} · Synthetic demonstration`].join("\n\n");
+    try { await navigator.clipboard.writeText(text); setFeedback("Appeal, checklist, and cited sources copied."); }
+    catch { setFeedback("Clipboard access is unavailable in this browser. Use Print / PDF to save the reviewed packet."); }
+  }
+
+  return <>
+    <div className="review-screen">
+      <header className="page-heading review-heading">
+        <div><span className="folio">Case review</span><h1 tabIndex={-1} ref={titleRef}>{label}<span className="heading-period">.</span></h1>
+          <p>{packet.category ? categories[packet.category] : "Category unconfirmed"} <span className="quiet-rule">/</span> {showValue(packet, "payer")}</p></div>
+        <button type="button" className="button secondary" onClick={onIntake}>Change case</button>
+      </header>
+      <div className="case-tabs" aria-label="Case sections">
+        <button type="button" aria-pressed={tab === "brief"} onClick={() => setTab("brief")}>Case brief</button>
+        {packet.letter.length > 0 && <button type="button" aria-pressed={tab === "letter"} onClick={() => setTab("letter")}>Appeal letter</button>}
+        <button type="button" aria-pressed={tab === "documents"} onClick={() => setTab("documents")}>Source documents</button>
+        <span className="mode-stamp">{packet.mode === "live" ? "Live AI" : "Local rules"}</span>
+      </div>
+      {tab === "brief" && <>
+        <div className="metrics-row">
+          <div><span className="metric-label">Appeal deadline</span><strong>{dateLabel(packet.deadline)}</strong><small>{deadlineNote} · as of {dateLabel(packet.asOf)}</small></div>
+          <div><span className="metric-label">Billed amount</span><strong>{showValue(packet,"billedAmount")}</strong><small>{packet.fields.billedAmount.value == null ? "Balance unconfirmed" : packet.fields.billedAmount.document}</small></div>
+          <div><span className="metric-label">Denial codes</span><strong>{showValue(packet,"denialCodes")}</strong><small>{packet.category ? categories[packet.category] : "Category unconfirmed"}</small></div>
+        </div>
+        <div className="review-grid">
+          <section className="paper-section strategy-section"><span className={`decision-tag ${packet.outcome}`}>{outcomes[packet.outcome]}</span><h2>{packet.outcome === "draft" ? "Appeal strategy" : "Review decision"}</h2>
+            <p>{packet.plan}</p>
+            {packet.strength && <div className="strength-note"><strong>Case strength</strong><p>{packet.strength}</p></div>}
+            {packet.issues.length > 0 && <div className="review-issues"><strong>Needs attention</strong><ul>{packet.issues.map((issue, i) => <li key={i}>{issue}</li>)}</ul></div>}
+            <div className="actions-wrap">
+              {packet.letter.length > 0 && <button type="button" className="button primary" onClick={() => setTab("letter")}>Open appeal letter</button>}
+              {packet.outcome !== "draft" && <button type="button" className="button secondary" onClick={onCorrect}>Correct source documents</button>}
+            </div>
+          </section>
+          <section className="paper-section"><span className="folio">{missing ? `${missing} to collect` : "File inventory"}</span><h2>Attachment checklist</h2>
+            {packet.evidence.length ? <ul className="evidence-list">{packet.evidence.map((item, i) => <li key={i}><span className={`evidence-symbol ${item.present ? "present" : ""}`} aria-hidden="true">{item.present ? "✓" : "!"}</span><span>{item.label}<small>{item.present ? "Present in source" : "Needed"}</small></span></li>)}</ul> : <p>Confirm the denial category to identify the required evidence.</p>}
+          </section>
+        </div>
+        {packet.policyIds.length > 0 && <details className="review-details"><summary>Applicable payer rules <span>{packet.policyIds.length}</span></summary>
+          {packet.policyIds.map(id => { const s = packet.sources.find(x => x.id === id); return s && <article key={id} className="rule-source"><SourceText source={s} /></article>; })}</details>}
+        <details className="review-details"><summary>How this case was built <span>{packet.trace.length} steps</span></summary>
+          <ol className="trace-list">{packet.trace.map((entry,i) => <li key={i}><strong>{entry.tool}</strong><p>{entry.detail}</p></li>)}</ol></details>
+      </>}
+      {tab === "documents" && <div className="documents-view">
+        <section className="paper-section"><div className="section-top"><h2>Extracted fields</h2><button type="button" className="button secondary" onClick={onCorrect}>Correct source text</button></div>
+          <div className="field-list">{(Object.keys(fieldLabels) as FieldKey[]).map(key => <details key={key} className="field-row"><summary>
+            <span>{fieldLabels[key]}</span><strong>{showValue(packet,key)}</strong><small className={packet.fields[key].confidence === "low" ? "needs-check" : ""}>{packet.fields[key].confidence === "low" ? "Please confirm" : "Source quote"}</small></summary>
+            <p><strong>{packet.fields[key].document}</strong><br />{packet.fields[key].quote || "No supporting text was found."}</p></details>)}</div>
+        </section>
+        <details className="review-details"><summary>Submitted documents</summary><div className="raw-docs"><h3>Denial notice</h3><pre>{inputs.denialText}</pre><h3>Claim form</h3><pre>{inputs.claimText}</pre></div></details>
+        <details className="review-details"><summary>Source index <span>{packet.sources.length} records</span></summary>{packet.sources.map(s => <article className="rule-source" key={s.id}><SourceText source={s} /></article>)}</details>
+      </div>}
+      {tab === "letter" && <div className="letter-view">
+        <div className="letter-layout"><section className="letter-sheet">
+          <div className="letter-mast"><span className="folio">First-level appeal</span><span className="draft-stamp">Draft</span></div>
+          <h2>Appeal letter</h2><p className="letter-ref">{label} · {showValue(packet,"payer")}</p>
+          {edited === null ? <div className="letter-body">{letter.map((s,i) => <p key={i}>{s.text} {s.citations.map(id => <button type="button" key={id} className={`cite ${id === sourceId ? "selected" : ""}`} aria-label={`Show source ${id}`} onClick={() => selectSource(id)}>[{id}]</button>)}</p>)}</div>
+          : <div className="letter-editor"><label htmlFor="letter-text">Edit the draft</label><p>Separate paragraphs with a blank line. Keep source IDs in square brackets.</p><textarea id="letter-text" rows={17} value={edited} disabled={checking} onChange={e => { setEdited(e.target.value); setIssues([]); }} /></div>}
+          {issues.length > 0 && <div className="error-note" role="alert"><strong>Revision needs attention</strong><ul>{issues.map((issue,i) => <li key={i}>{issue}</li>)}</ul></div>}
+          <div className="actions-wrap">{edited === null ? <button type="button" className="button secondary" onClick={() => { setEdited(letter.map(stamp).join("\n\n")); setConfirmed(false); setFeedback(""); }}>Edit draft</button> :
+            <><button type="button" className="button primary" onClick={checkEdits} disabled={checking}>{checking ? "Checking…" : "Verify revision"}</button><button type="button" className="text-button" disabled={checking} onClick={() => { setEdited(null); setIssues([]); setFeedback(""); }}>Discard edits</button></>}</div>
+        </section><aside className="citation-panel" ref={sourceRef} aria-live="polite"><span className="folio">Citation reader</span>
+          {selected ? <SourceText source={selected} /> : <p>Choose a citation in the letter to inspect its source.</p>}
+        </aside></div>
+        <section className="paper-section export-section"><h2>Review &amp; export</h2><p>Confirm the draft, its citations, and the attachment checklist before export. The packet stays marked as a draft.</p>
+          {missing > 0 && <p className="inline-note">{missing} {missing === 1 ? "attachment is" : "attachments are"} still needed. The exported draft retains the attachment requests.</p>}
+          {packet.outcome !== "draft" && <div className="error-note">Resolve the flagged case issues and analyze the documents again to enable export.</div>}
+          <div className="review-form"><label>Reviewed by<input type="text" value={reviewer} maxLength={80} placeholder="Reviewer name" onChange={e => { setReviewer(e.target.value); setConfirmed(false); setFeedback(""); }} /></label>
+          <label className="confirm-check"><input type="checkbox" checked={confirmed} disabled={edited !== null || issues.length > 0 || checking || !reviewer.trim() || packet.outcome !== "draft"} onChange={e => { setConfirmed(e.target.checked); setFeedback(""); }} />I reviewed the letter, sources, and attachments.</label></div>
+          <div className="actions-wrap"><button type="button" className="button primary" disabled={!canExport} onClick={copyLetter}>Copy packet</button>
+            <button type="button" className="button secondary" disabled={!canExport} onClick={() => { if (canExport) window.print(); }}>Print / PDF</button></div>
+          <p className="export-feedback" role="status">{feedback}</p>
+        </section>
+      </div>}
+    </div>
+    {active && <article className="print-packet">{canExport ? <>
+      <header><strong>Counterfile · Synthetic demonstration</strong><h1>First-level appeal draft</h1><p>{label} · Reviewed by {reviewer.trim()}</p></header>
+      {letter.map((s,i) => <p key={i}>{stamp(s)}</p>)}<h2>Attachment checklist</h2><ul>{packet.evidence.map((e,i) => <li key={i}>{e.present ? "Present" : "Needed"} — {e.label}</li>)}</ul>
+      <h2>Cited sources</h2>{packet.sources.filter(s => letter.some(statement => statement.citations.includes(s.id))).map(s => <div key={s.id}><h3>[{s.id}] {s.title}</h3><p>{s.text}</p></div>)}
+    </> : <p>Review and confirm the appeal before printing the packet.</p>}</article>}
+  </>;
+}
