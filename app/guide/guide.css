@@ -5,6 +5,9 @@
 .guide-start > section,.guide-examples { border: 1px solid var(--line); border-top: 2px solid var(--ink); background: var(--sheet); }
 .guide-section-heading { padding: 17px 22px; border-bottom: 1px solid var(--line); }
 .guide-video video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--ink); object-fit: contain; }
+.guide-transcript { padding: 13px 20px; border-top: 1px solid var(--line); font-size: 14px; }
+.guide-transcript summary { font-weight: 650; }
+.guide-transcript p { color: var(--muted); margin-top: 12px; line-height: 1.6; }
 .guide-steps ol { margin: 0; padding: 4px 22px 8px; list-style: none; counter-reset: tasks; }
 .guide-steps li { position: relative; padding: 14px 0 14px 33px; counter-increment: tasks; }
 .guide-steps li + li { border-top: 1px solid var(--line); }
