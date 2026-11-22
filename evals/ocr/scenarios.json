@@ -1,0 +1,7 @@
+[
+  {"id":"clean-image-pdf","denial":"clean-notice.pdf","claim":"matching.txt","outcome":"draft","claimId":"SYN-4827","denialDate":"2026-11-12","deadline":"2027-01-11","policy":"R01","missing":"Authorization record"},
+  {"id":"second-trial-scan","denial":"trial-notice.pdf","claim":"trial-claim.txt","outcome":"draft","claimId":"SYN-5936","denialDate":"2026-11-16","deadline":"2027-01-15","policy":"R01","missing":"Authorization record","ocrTokens":["Northwind Health","SYN-5936","2026-11-16","CO-197"]},
+  {"id":"degraded-conflicting-date","denial":"fax-notice.jpg","claim":"conflicting-date.txt","outcome":"review","claimId":"SYN-4827","denialDate":null,"deadline":null,"conflict":{"field":"denialDate","values":["2026-11-12","2026-11-14"]}},
+  {"id":"mismatched-source","denial":"clean-notice.pdf","claim":"different-claim.txt","outcome":"review","claimId":null,"denialDate":"2026-11-12","deadline":null,"conflict":{"field":"claimId","values":["SYN-4827","SYN-4828"]}},
+  {"id":"unreadable-image","denial":"unreadable.png","claim":"matching.txt","outcome":"intake-error"}
+]

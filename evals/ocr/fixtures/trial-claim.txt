@@ -1,0 +1,7 @@
+SYNTHETIC CLAIM SUMMARY
+Claim ID: SYN-5936
+Date of service: 2026-11-02
+CPT: 97110
+ICD-10: M25.561
+Billed amount: $515.00
+Attached: Service order

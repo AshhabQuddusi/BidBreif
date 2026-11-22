@@ -1,0 +1,594 @@
+{
+  "runAt": "2026-11-22T19:08:51.364Z",
+  "mode": "local",
+  "browserVersion": "156.0.8078.80",
+  "syntheticReviewDate": "2026-11-21",
+  "inputSHA256": {
+    "clean-notice.pdf": "80637281451b174b0cbe752bed11f04773b617e53badbc4506a0691ce06e2341",
+    "conflicting-date.txt": "2cb8e78af1373e00d40d4204a1773618dbbcce4644e08412e504170ce99b5713",
+    "different-claim.txt": "1090558c85de60c67e2ab273d49c287399b07b448d8046820414782c4e5240e3",
+    "fax-notice.jpg": "dec0f650d6c3075cb8a0a2d7e2f29382321790c10b80eaf37fb2f7bb3fec2378",
+    "matching.txt": "c3c7fae3c1edf392d9b2a76e6dc969349eb149498db4d95849c36feb6cc9070d",
+    "trial-claim.txt": "224dcb729821f66f9a50e94b03cd65b46659791065a739a4e48591a5e381f6d5",
+    "trial-notice.pdf": "e13c7e450649bc6a26cb02f2674f50a2177145f5e339be237025ea9cc4e36cd7",
+    "unreadable.png": "2f4afda7a53d8c68f04f439a3cd4205ac9e7ca9b0ca0216ae1e93f78052246fc"
+  },
+  "passed": 5,
+  "total": 5,
+  "results": [
+    {
+      "id": "clean-image-pdf",
+      "checks": [
+        {
+          "name": "OCR token Northwind Health",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token SYN-4827",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token 2026-11-12",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token CO-197",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "fixture clock",
+          "actual": "2026-11-21",
+          "expected": "2026-11-21",
+          "passed": true
+        },
+        {
+          "name": "local analysis",
+          "actual": "local",
+          "expected": "local",
+          "passed": true
+        },
+        {
+          "name": "case disposition",
+          "actual": "draft",
+          "expected": "draft",
+          "passed": true
+        },
+        {
+          "name": "denialDate",
+          "actual": "2026-11-12",
+          "expected": "2026-11-12",
+          "passed": true
+        },
+        {
+          "name": "claimId",
+          "actual": "SYN-4827",
+          "expected": "SYN-4827",
+          "passed": true
+        },
+        {
+          "name": "deadline",
+          "actual": "2027-01-11",
+          "expected": "2027-01-11",
+          "passed": true
+        },
+        {
+          "name": "reason code",
+          "actual": [
+            "197"
+          ],
+          "expected": [
+            "197"
+          ],
+          "passed": true
+        },
+        {
+          "name": "letter presence",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "cited governing rule",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "missing evidence",
+          "actual": [
+            "Authorization record"
+          ],
+          "expected": [
+            "Authorization record"
+          ],
+          "passed": true
+        },
+        {
+          "name": "OCR worker requested",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "denialTranscript": "SYNTHETIC DENIAL NOTICE\n\nPayer: Northwind Health\n\nClaim ID: SYN-4827\n\nDenial date: 2026-11-12\n\nCARC: CO-197\n\nThe prior approval could not be matched to the service.",
+      "actual": {
+        "outcome": "draft",
+        "category": "authorization",
+        "deadline": "2027-01-11",
+        "claimId": "SYN-4827",
+        "denialDate": "2026-11-12",
+        "denialCodes": [
+          "197"
+        ],
+        "issues": [],
+        "paragraphs": 7
+      },
+      "error": null,
+      "readerAssets": [
+        "/readers/eng.traineddata.gz",
+        "/readers/pdf.renderer.min.mjs",
+        "/readers/pdf.worker.min.mjs",
+        "/readers/tesseract-core-lstm.wasm.js",
+        "/readers/worker.min.js"
+      ],
+      "passed": true
+    },
+    {
+      "id": "second-trial-scan",
+      "checks": [
+        {
+          "name": "OCR token Northwind Health",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token SYN-5936",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token 2026-11-16",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token CO-197",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "fixture clock",
+          "actual": "2026-11-21",
+          "expected": "2026-11-21",
+          "passed": true
+        },
+        {
+          "name": "local analysis",
+          "actual": "local",
+          "expected": "local",
+          "passed": true
+        },
+        {
+          "name": "case disposition",
+          "actual": "draft",
+          "expected": "draft",
+          "passed": true
+        },
+        {
+          "name": "denialDate",
+          "actual": "2026-11-16",
+          "expected": "2026-11-16",
+          "passed": true
+        },
+        {
+          "name": "claimId",
+          "actual": "SYN-5936",
+          "expected": "SYN-5936",
+          "passed": true
+        },
+        {
+          "name": "deadline",
+          "actual": "2027-01-15",
+          "expected": "2027-01-15",
+          "passed": true
+        },
+        {
+          "name": "reason code",
+          "actual": [
+            "197"
+          ],
+          "expected": [
+            "197"
+          ],
+          "passed": true
+        },
+        {
+          "name": "letter presence",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "cited governing rule",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "missing evidence",
+          "actual": [
+            "Authorization record"
+          ],
+          "expected": [
+            "Authorization record"
+          ],
+          "passed": true
+        },
+        {
+          "name": "OCR worker requested",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "denialTranscript": "SYNTHETIC DENIAL NOTICE\n\nPayer: Northwind Health\n\nClaim ID: SYN-5936\n\nDenial date: 2026-11-16\n\nCARC: CO-197\n\nThe prior approval could not be matched to the service.",
+      "actual": {
+        "outcome": "draft",
+        "category": "authorization",
+        "deadline": "2027-01-15",
+        "claimId": "SYN-5936",
+        "denialDate": "2026-11-16",
+        "denialCodes": [
+          "197"
+        ],
+        "issues": [],
+        "paragraphs": 7
+      },
+      "error": null,
+      "readerAssets": [
+        "/readers/eng.traineddata.gz",
+        "/readers/pdf.renderer.min.mjs",
+        "/readers/pdf.worker.min.mjs",
+        "/readers/tesseract-core-lstm.wasm.js",
+        "/readers/worker.min.js"
+      ],
+      "passed": true
+    },
+    {
+      "id": "degraded-conflicting-date",
+      "checks": [
+        {
+          "name": "OCR token Northwind Health",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token SYN-4827",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token 2026-11-12",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token CO-197",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "fixture clock",
+          "actual": "2026-11-21",
+          "expected": "2026-11-21",
+          "passed": true
+        },
+        {
+          "name": "local analysis",
+          "actual": "local",
+          "expected": "local",
+          "passed": true
+        },
+        {
+          "name": "case disposition",
+          "actual": "review",
+          "expected": "review",
+          "passed": true
+        },
+        {
+          "name": "denialDate",
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "name": "claimId",
+          "actual": "SYN-4827",
+          "expected": "SYN-4827",
+          "passed": true
+        },
+        {
+          "name": "deadline",
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "name": "reason code",
+          "actual": [
+            "197"
+          ],
+          "expected": [
+            "197"
+          ],
+          "passed": true
+        },
+        {
+          "name": "letter presence",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        },
+        {
+          "name": "both conflicting values retained",
+          "actual": [
+            "2026-11-12",
+            "2026-11-14"
+          ],
+          "expected": [
+            "2026-11-12",
+            "2026-11-14"
+          ],
+          "passed": true
+        },
+        {
+          "name": "candidates say which document supplied each value",
+          "actual": [
+            "Denial notice",
+            "Claim form"
+          ],
+          "expected": [
+            "Denial notice",
+            "Claim form"
+          ],
+          "passed": true
+        },
+        {
+          "name": "each conflicting quote appears in its document",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "name": "OCR worker requested",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "denialTranscript": "SYNTHETIC DENIAL NOTICE\n\nPayer: Northwind Health\n\nClaim ID: SYN-4827\n\nDenial date: 2026-11-12\n\nCARC: CO-197\n\nThe prior approval could not be matched to the service.",
+      "actual": {
+        "outcome": "review",
+        "category": "authorization",
+        "deadline": null,
+        "claimId": "SYN-4827",
+        "denialDate": null,
+        "denialCodes": [
+          "197"
+        ],
+        "issues": [
+          "Confirm denial date against a readable source."
+        ],
+        "paragraphs": 0
+      },
+      "error": null,
+      "readerAssets": [
+        "/readers/eng.traineddata.gz",
+        "/readers/tesseract-core-lstm.wasm.js",
+        "/readers/worker.min.js"
+      ],
+      "passed": true
+    },
+    {
+      "id": "mismatched-source",
+      "checks": [
+        {
+          "name": "OCR token Northwind Health",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token SYN-4827",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token 2026-11-12",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR token CO-197",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "fixture clock",
+          "actual": "2026-11-21",
+          "expected": "2026-11-21",
+          "passed": true
+        },
+        {
+          "name": "local analysis",
+          "actual": "local",
+          "expected": "local",
+          "passed": true
+        },
+        {
+          "name": "case disposition",
+          "actual": "review",
+          "expected": "review",
+          "passed": true
+        },
+        {
+          "name": "denialDate",
+          "actual": "2026-11-12",
+          "expected": "2026-11-12",
+          "passed": true
+        },
+        {
+          "name": "claimId",
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "name": "deadline",
+          "actual": null,
+          "expected": null,
+          "passed": true
+        },
+        {
+          "name": "reason code",
+          "actual": [
+            "197"
+          ],
+          "expected": [
+            "197"
+          ],
+          "passed": true
+        },
+        {
+          "name": "letter presence",
+          "actual": false,
+          "expected": false,
+          "passed": true
+        },
+        {
+          "name": "both conflicting values retained",
+          "actual": [
+            "SYN-4827",
+            "SYN-4828"
+          ],
+          "expected": [
+            "SYN-4827",
+            "SYN-4828"
+          ],
+          "passed": true
+        },
+        {
+          "name": "candidates say which document supplied each value",
+          "actual": [
+            "Denial notice",
+            "Claim form"
+          ],
+          "expected": [
+            "Denial notice",
+            "Claim form"
+          ],
+          "passed": true
+        },
+        {
+          "name": "each conflicting quote appears in its document",
+          "actual": [
+            true,
+            true
+          ],
+          "expected": [
+            true,
+            true
+          ],
+          "passed": true
+        },
+        {
+          "name": "OCR worker requested",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "denialTranscript": "SYNTHETIC DENIAL NOTICE\n\nPayer: Northwind Health\n\nClaim ID: SYN-4827\n\nDenial date: 2026-11-12\n\nCARC: CO-197\n\nThe prior approval could not be matched to the service.",
+      "actual": {
+        "outcome": "review",
+        "category": "authorization",
+        "deadline": null,
+        "claimId": null,
+        "denialDate": "2026-11-12",
+        "denialCodes": [
+          "197"
+        ],
+        "issues": [
+          "The documents contain different claim references. Obtain matching records before assessing the appeal deadline."
+        ],
+        "paragraphs": 0
+      },
+      "error": null,
+      "readerAssets": [
+        "/readers/eng.traineddata.gz",
+        "/readers/pdf.renderer.min.mjs",
+        "/readers/pdf.worker.min.mjs",
+        "/readers/tesseract-core-lstm.wasm.js",
+        "/readers/worker.min.js"
+      ],
+      "passed": true
+    },
+    {
+      "id": "unreadable-image",
+      "checks": [
+        {
+          "name": "blank scan blocked before analysis",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "clear retry guidance",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        },
+        {
+          "name": "OCR worker requested",
+          "actual": true,
+          "expected": true,
+          "passed": true
+        }
+      ],
+      "denialTranscript": "",
+      "actual": null,
+      "error": null,
+      "readerAssets": [
+        "/readers/eng.traineddata.gz",
+        "/readers/tesseract-core-lstm.wasm.js",
+        "/readers/worker.min.js"
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+SYNTHETIC CLAIM SUMMARY
+Claim ID: SYN-4827
+Date of service: 2026-10-30
+CPT: 97110
+ICD-10: M25.561
+Billed amount: $485.00
+Attached: Service order
