@@ -32,15 +32,19 @@ export async function POST(request:Request):Promise<Response> {
     const mode = body.mode;
     if (!reserveRun([mode+":ip:"+ip,mode+":session:"+session],mode==="live" ? 6 : 180)) return Response.json({error:"The hourly analysis limit has been reached. Retry after the hour."},{status:429});
     const encoder = new TextEncoder();
+    const disconnected = new AbortController();
+    const signal = AbortSignal.any([request.signal, disconnected.signal]);
     const stream = new ReadableStream({
       async start(controller) {
-        const write = (item:unknown) => controller.enqueue(encoder.encode(JSON.stringify(item)+"\n"));
+        const write = (item:unknown) => {
+          if (!signal.aborted) controller.enqueue(encoder.encode(JSON.stringify(item)+"\n"));
+        };
         try {
           write({stage:"Reading documents"});
           let packet;
           if (mode==="live") {
             const {analyzeLive} = await import("../../../lib/live");
-            packet = await analyzeLive(input,stage=>write({stage}));
+            packet = await analyzeLive(input,stage=>write({stage}),signal);
           } else {
             write({stage:"Decoding the notice and retrieving payer rules"});
             packet = analyzeLocal(input);
@@ -49,8 +53,9 @@ export async function POST(request:Request):Promise<Response> {
           write({packet});
         } catch {
           write({error:mode==="live" ? "The model could not finish this case. Retry or choose local analysis." : "The case could not be read. Inspect the source text and retry."});
-        } finally { controller.close(); }
+        } finally { if (!disconnected.signal.aborted) controller.close(); }
       },
+      cancel() { disconnected.abort(); },
     });
     return new Response(stream,{headers:{"Content-Type":"application/x-ndjson; charset=utf-8","Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Set-Cookie":"cf_session="+session+"; HttpOnly; SameSite=Strict; Path=/; Max-Age=3600"+(process.env.VERCEL ? "; Secure" : "")}});
   } catch(error) {

@@ -14,11 +14,14 @@ The usability target is a review-ready packet in ten minutes. The human study wi
 
 ## Try a case
 
-1. Open **Review sample case**. The brief explains the prior authorization denial, calculates the deadline and shows what evidence is missing.
-2. Open the letter and select **[R01]** to inspect the payer rule. Review the appeal, fill in a reviewer name and confirm to enable copying and PDF printing.
-3. Try **Expired filing appeal** to see the case closed with an explanation and a referral to a supervisor.
+1. Open **Quick start** for the captioned walkthrough and practice links. From the sample casebook, open **Prior authorization** for the denial, deadline and missing evidence.
+2. Record an item as collected after locating it. Counterfile updates the case inventory and runs the analysis again. Open the letter and select **[R01]** to inspect the payer rule. Enter a reviewer name and confirm to enable copy, text download and PDF printing.
+3. Use **Save to queue** to follow up later. In **Case queue**, assign a clerk, set a follow-up date, add a note or archive a case. Reopen a case to analyze its current documents.
+4. Try **Expired filing appeal**, **Confirmed coding correction** or **Confirmed duplicate claim** for examples that produce a cited handoff. Search the **Rules desk** by adjustment code or denial category.
 
-**Your documents** accepts synthetic TXT, PDF, PNG and JPEG. [Sample files](public/samples) are included. Samples use a fixed review date. A new case uses the current UTC date.
+**Add documents** accepts synthetic TXT, PDF, PNG and JPEG by file picker or drop. [Practice files](public/samples) are included. Samples use a fixed review date. A new case uses the current UTC date.
+
+Queue records and source text are stored in the browser that saved them. Reopening resumes the source documents and creates a fresh analysis when you run it. Export requires review of the current draft.
 
 ## Run locally
 
@@ -64,6 +67,8 @@ flowchart LR
 ## Evaluation
 
 48 generated packets cover six categories for one fictional payer. We used 36 development cases and kept 12 in a separate split until the parser fixes were ready.
+
+The expanded workflow adds a seventh category, bundling, and separates appeal, claim correction, payment reconciliation and specialist review. Six independent synthetic scope cases exercise these routes. Run `pnpm exec tsx evals/scope.ts`.
 
 | Metric | Local result |
 |---|---:|

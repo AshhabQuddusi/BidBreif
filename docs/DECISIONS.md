@@ -19,3 +19,9 @@ Renamed the product Counterfile and used a paper, ink and vermilion design with 
 Advanced local implementation once the skeleton built. The judge path uses deterministic analysis so the casebook works without provider credentials. Haiku uses forced extraction. Sonnet uses automatic tools and structured output.
 
 The development run found a prose token interpreted as a procedure code and one of two conflicting dates incorrectly recorded. The corrected pipeline completed all 48 synthetic packets, including 12 held out. Local results and mock model tests measure different behavior.
+
+## Clerk workflow expansion
+
+Added a captioned guide, browser-local queue, searchable rule desk and structured follow-up decisions. The workbench records collected evidence as a clerk-entered inventory line and runs analysis again. A saved case keeps documents, operational status and follow-up details in its browser. Reopening builds a fresh draft that requires its own review.
+
+Added a seventh category for bundled services and routed confirmed coding errors and duplicate payments to a handoff. Mixed or unsupported reasons require a human check. Six additional synthetic cases exercise those decisions while the original 48-case evaluation stays comparable.

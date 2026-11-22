@@ -195,13 +195,14 @@ async function checkDraft(call: Call, model: string, packet: Packet, plan: State
   return issues;
 }
 
-export async function analyzeLive(input: CaseInput, emit: (stage: string) => void = () => {}): Promise<Packet> {
+export async function analyzeLive(input: CaseInput, emit: (stage: string) => void = () => {}, abandoned?: AbortSignal): Promise<Packet> {
   if (isoDate(input.asOf) !== input.asOf) throw new Error("Use a valid ISO review date.");
   checkDocuments(input.denialText, input.claimText);
   const extractModel = process.env.ANTHROPIC_EXTRACT_MODEL?.trim();
   const draftModel = process.env.ANTHROPIC_DRAFT_MODEL?.trim();
   if (!process.env.ANTHROPIC_API_KEY?.trim() || !extractModel || !draftModel) throw new Error("Live analysis requires a configured provider and both model IDs.");
-  const signal = AbortSignal.timeout(80_000);
+  const timeout = AbortSignal.timeout(80_000);
+  const signal = abandoned ? AbortSignal.any([timeout, abandoned]) : timeout;
   const client = new Anthropic({ timeout: 18_000, maxRetries: 0 });
   const call: Call = async params => {
     try {
