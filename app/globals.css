@@ -297,6 +297,11 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent);
 .transcription-editor label { display: block; font-weight: 650; }
 .transcription-editor p { font-size: 14px; margin: 4px 0 8px; color: var(--muted); }
 .transcription-editor input { padding: 8px 10px; width: 100%; border: 1px solid #aaa791; background: #fffdf6; font: 14px var(--mono); }
+.packet-review-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.packet-open-items { background: #f6ead8; border-left: 3px solid #a46731; margin: 9px 0 17px; padding: 12px 16px; }
+.packet-open-items ul { margin: 5px 0; padding-left: 20px; }
+.packet-open-items p { color: #63452e; font-size: 14px; }
+.docket-stamp.reviewed { background: #e8eedf; color: #3a5939; }
 .clerk-evidence > li { align-items: flex-start; }
 .clerk-evidence .evidence-symbol { margin-top: 1px; }
 .record-evidence { font-size: 13px; margin-top: 9px; }
@@ -384,4 +389,5 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent);
   .print-packet h2 { margin-top: 16pt; font-size: 18pt; }
   .print-packet h3 { margin-top: 9pt; font-size: 13pt; }
   .print-packet p { margin: 8pt 0; overflow-wrap: anywhere; }
+  .print-source { break-inside: avoid; }
 }

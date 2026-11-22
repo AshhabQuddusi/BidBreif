@@ -34,6 +34,16 @@ export type SaveQueueInput = Pick<QueueCase, "title"|"denialText"|"claimText"> &
   id?: string; referenceId?: string; mode?: "live"|"local"; packet?: Packet; unverifiedFields?: FieldKey[];
 };
 const unavailable = "Browser storage is unavailable. Allow site storage in this browser and try again.";
+function findingsStage(outcome: QueueCase["outcome"], missing: string[], held: FieldKey[]): QueueStage {
+  if (held.length) return "needs-review";
+  if (!outcome) return "intake";
+  if (outcome !== "draft") return "needs-review";
+  return missing.length ? "awaiting-evidence" : "ready-for-review";
+}
+
+export function caseReadyForReview(item: QueueCase): boolean {
+  return findingsStage(item.outcome, item.missingEvidence, item.unverifiedFields) === "ready-for-review";
+}
 function browserStore(): Store {
   try { if (typeof window !== "undefined" && window.localStorage) return window.localStorage; } catch { /* Storage may be blocked by browser settings. */ }
   throw new Error(unavailable);
@@ -44,7 +54,12 @@ function readValue(id: string, store: Store) {
 function parseCase(id: string, raw: string): QueueCase {
   try {
     const item = schema.parse(JSON.parse(raw));
-    if (item.id === id) return item;
+    if (item.id === id) {
+      if ((item.stage === "ready-for-review" || item.stage === "reviewed") && !caseReadyForReview(item)) {
+        item.stage = findingsStage(item.outcome, item.missingEvidence, item.unverifiedFields);
+      }
+      return item;
+    }
   } catch { /* Leave malformed or newer records in place. */ }
   throw new Error("This saved case could not be read. Its browser record has been preserved.");
 }
@@ -88,8 +103,7 @@ export function saveQueueCase(input: SaveQueueInput, store: Store = browserStore
   const analysisChanged = !previous || docsChanged || outcome !== previous.outcome ||
     JSON.stringify(missingEvidence) !== JSON.stringify(previous.missingEvidence) ||
     JSON.stringify(unverifiedFields) !== JSON.stringify(previous.unverifiedFields);
-  const suggested: QueueStage = unverifiedFields.length ? "needs-review" : !outcome ? "intake" :
-    outcome !== "draft" ? "needs-review" : missingEvidence.length ? "awaiting-evidence" : "ready-for-review";
+  const suggested = findingsStage(outcome, missingEvidence, unverifiedFields);
   const fieldText = (key: "claimId"|"payer") => {
     if (!packet) return priorAnalysis?.[key] ?? null;
     const field = packet.fields[key];
@@ -110,8 +124,9 @@ export function updateQueueCase(id: string, changes: Partial<ClerkFields>, expec
   const current = loadQueueCase(id, store);
   if (!current) throw new Error("This case is no longer available in this browser.");
   if (expectedRevision !== undefined && current.revision !== expectedRevision) throw new Error("Another tab updated this case. Close the editor and reopen it to see the latest version.");
-  if (current.unverifiedFields.length && (changes.stage === "ready-for-review" || changes.stage === "reviewed")) {
-    throw new Error("Open the case and resolve its source verification hold before changing this stage.");
+  if ((changes.stage === "ready-for-review" || changes.stage === "reviewed") && !caseReadyForReview(current)) {
+    throw new Error(current.unverifiedFields.length ? "Resolve the source verification hold before changing this stage." :
+      "Open the case and complete its evidence and analysis before changing this stage.");
   }
   return persist({...current,...changes,revision:current.revision+1,updatedAt:new Date().toISOString()}, store);
 }

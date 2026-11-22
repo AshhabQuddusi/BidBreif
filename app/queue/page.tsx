@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import {
-  listQueueCases, queuePrefix, queueStages, stageLabels, updateQueueCase, visibleQueueCases,
+  caseReadyForReview, listQueueCases, queuePrefix, queueStages, stageLabels, updateQueueCase, visibleQueueCases,
   type QueueCase, type QueueSort, type QueueStage,
 } from "../../lib/case-queue";
 import "./queue.css";
@@ -25,7 +25,9 @@ function CaseEditor({item, onDone}: {item: QueueCase; onDone: (notice: string) =
       <label>Assigned clerk<input autoComplete="off" value={changes.clerk} maxLength={80} placeholder="Unassigned"
         onChange={e => setChanges({...changes,clerk:e.target.value})} /></label>
       <label>Stage<select aria-label="Stage" value={changes.stage} onChange={e => setChanges({...changes,stage:e.target.value as QueueStage})}>
-        {queueStages.map(s => <option key={s} value={s}>{stageLabels[s]}</option>)}
+        {queueStages.map(s => <option key={s} value={s} disabled={
+          (s === "reviewed" && item.stage !== "reviewed") || (s === "ready-for-review" && !caseReadyForReview(item))
+        }>{stageLabels[s]}</option>)}
       </select></label>
       <label>Follow-up date<input type="date" value={changes.followUp ?? ""} onChange={e => setChanges({...changes,followUp:e.target.value || null})} /></label>
     </div>

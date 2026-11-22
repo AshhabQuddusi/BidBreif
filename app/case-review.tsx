@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { fieldLabels, type Field, type FieldKey, type Packet, type Source, type Statement } from "../lib/types";
+import { appealCover, formatHandoff, printPacketText } from "../lib/export-packet";
 import { CaseDocket } from "./case-docket";
 import { FieldDesk } from "./field-desk";
 
@@ -72,6 +73,10 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
   const actionSources = packet.sources.filter(source => action?.citations.includes(source.id));
   const appealAvailable = packet.outcome === "draft" && letter.length > 0;
   const needsEvidence = appealAvailable && firstMissing;
+  const reviewed = canExport && !missing;
+  const stage = sourceHold ? "Source hold" : needsEvidence ? "Needs evidence" : reviewed ? "Reviewed" :
+    appealAvailable ? "Ready for review" : outcomes[packet.outcome];
+  const cover = appealCover(packet, letter, label, canExport ? reviewer : "");
   useEffect(() => { if (active) titleRef.current?.focus({ preventScroll: true }); }, [active]);
 
   function selectSource(id: string) {
@@ -102,17 +107,9 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
     } finally { setChecking(false); }
   }
 
-  function exportText() {
-    const cited = new Set(letter.flatMap(s => s.citations));
-    const bibliography = packet.sources.filter(s => cited.has(s.id)).map(s => `[${s.id}] ${s.title}\n${s.text}`);
-    return [`FIRST-LEVEL APPEAL DRAFT · ${label}`, ...letter.map(stamp),
-      "Attachment checklist", ...packet.evidence.map(item => `${item.present ? "[Present]" : "[Needed]"} ${item.label}`),
-      "Sources", ...bibliography, `Reviewed by ${reviewer.trim()} · Synthetic demonstration`].join("\n\n");
-  }
-
   async function copyLetter() {
     if (!canExport) return;
-    try { await navigator.clipboard.writeText(exportText()); setFeedback("Appeal, checklist, and cited sources copied."); }
+    try { await navigator.clipboard.writeText(printPacketText(cover, letter)); setFeedback("Appeal, checklist, and cited sources copied."); }
     catch { setFeedback("Clipboard access is unavailable in this browser. Use Print / PDF to save the reviewed packet."); }
   }
 
@@ -135,12 +132,7 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
 
   function downloadHandoff() {
     if (!action) return;
-    downloadText([
-      "COUNTERFILE CASE HANDOFF · SYNTHETIC RECORD", label, action.title,
-      ...action.instructions.map((instruction, index) => (index + 1) + ". " + instruction),
-      ...actionSources.map(source => "[" + source.id + "] " + source.title + "\n" + source.text),
-      "Confirm the next action with a supervisor.",
-    ].join("\n\n"), "-handoff");
+    downloadText(formatHandoff(packet, label, unverifiedFields), "-handoff");
   }
 
   function changeConfirmation(next: boolean) {
@@ -170,7 +162,7 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
           title={sourceHold ? "Verify the flagged source fields" : needsEvidence ? "Collect the " + firstMissing.label.toLowerCase() : action?.title ?? "Check the case findings"}
           description={sourceHold ? "Review the flagged values against the source documents before exporting." :
             needsEvidence ? "Find the document and add it to the case before review." : action?.instructions[0] ?? packet.plan}
-          outcomeLabel={sourceHold ? "Source hold" : needsEvidence ? "Needs evidence" : outcomes[packet.outcome]}
+          outcomeLabel={stage}
           deadlineLabel={dateLabel(packet.deadline)} deadlineNote={deadlineNote}
           reason={showValue(packet,"denialCodes")} amount={showValue(packet,"billedAmount")}
           action={sourceHold ? <button type="button" className="button primary" disabled={locked} onClick={() => setTab("documents")}>Check flagged fields</button>
@@ -192,6 +184,7 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
             <div className="actions-wrap">
               {letter.length > 0 && <button type="button" className="button secondary" disabled={locked} onClick={() => setTab("letter")}>Open appeal letter</button>}
               {packet.outcome !== "draft" && <button type="button" className="button secondary" disabled={locked} onClick={onCorrect}>Correct source documents</button>}
+              {action && (sourceHold || action.kind === "confirm-records") && <button type="button" className="button secondary" disabled={locked} onClick={downloadHandoff}>Download review notes</button>}
             </div>
           </section>
           <section className="paper-section" ref={evidenceRef}><span className="folio">{missing ? `${missing} to collect` : "File inventory"}</span><h2>Attachment checklist</h2>
@@ -228,7 +221,7 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
       </div>}
       {tab === "letter" && <div className="letter-view">
         <div className="letter-layout"><section className="letter-sheet">
-          <div className="letter-mast"><span className="folio">First-level appeal</span><span className="draft-stamp">Draft</span></div>
+          <div className="letter-mast"><span className="folio">First-level appeal</span><span className="draft-stamp">{reviewed ? "Reviewed" : "Draft"}</span></div>
           <h2>Appeal letter</h2><p className="letter-ref">{label} · {showValue(packet,"payer")}</p>
           {edited === null ? <div className="letter-body">{letter.map((s,i) => <p key={i}>{s.text} {s.citations.map(id => <button type="button" key={id} className={`cite ${id === sourceId ? "selected" : ""}`} aria-label={`Show source ${id}`} onClick={() => selectSource(id)}>[{id}]</button>)}</p>)}</div>
           : <div className="letter-editor"><label htmlFor="letter-text">Edit the draft</label><p>Separate paragraphs with a blank line. Keep source IDs in square brackets.</p><textarea id="letter-text" rows={17} value={edited} disabled={checking} onChange={e => { setEdited(e.target.value); setIssues([]); }} /></div>}
@@ -238,23 +231,31 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
         </section><aside className="citation-panel" ref={sourceRef} aria-live="polite"><span className="folio">Citation reader</span>
           {selected ? <SourceText source={selected} /> : <p>Choose a citation in the letter to inspect its source.</p>}
         </aside></div>
-        <section className="paper-section export-section"><h2>Review &amp; export</h2><p>Confirm the draft, its citations, and the attachment checklist before export. The packet stays marked as a draft.</p>
-          {missing > 0 && <p className="inline-note">{missing} {missing === 1 ? "attachment is" : "attachments are"} still needed. The exported draft retains the attachment requests.</p>}
+        <section className="paper-section export-section">
+          <div className="packet-review-heading"><h2>Review &amp; export</h2><span className={"docket-stamp" + (sourceHold || missing ? " review" : reviewed ? " reviewed" : "")}>{stage}</span></div>
+          <p>The export includes the letter, attachment checklist, open items and source index.</p>
+          {missing > 0 && <div className="packet-open-items"><strong>Evidence to collect</strong><ul>{packet.evidence.filter(item => !item.present).map(item => <li key={item.label}>{item.label}</li>)}</ul>
+            <p>The export is marked as a draft until these items are collected.</p></div>}
           {packet.outcome !== "draft" && <div className="error-note">Resolve the flagged case issues and analyze the documents again to enable export.</div>}
           {sourceHold && <p className="error-note">Check {unverifiedFields.map(key => fieldLabels[key].toLowerCase()).join(", ")} to resume export.</p>}
           <div className="review-form"><label>Reviewed by<input type="text" value={reviewer} maxLength={80} placeholder="Reviewer name" onChange={e => { setReviewer(e.target.value); changeConfirmation(false); }} /></label>
           <label className="confirm-check"><input type="checkbox" checked={confirmed} disabled={sourceHold || edited !== null || issues.length > 0 || checking || !reviewer.trim() || packet.outcome !== "draft"} onChange={e => changeConfirmation(e.target.checked)} />I reviewed the letter, sources, and attachments.</label></div>
-          <div className="actions-wrap"><button type="button" className="button primary" disabled={!canExport} onClick={copyLetter}>Copy packet</button>
+          <div className="actions-wrap"><button type="button" className="button primary" disabled={!canExport} onClick={copyLetter}>{missing ? "Copy draft" : "Copy packet"}</button>
             <button type="button" className="button secondary" disabled={!canExport} onClick={() => { if (canExport) window.print(); }}>Print / PDF</button>
-            <button type="button" className="button secondary" disabled={!canExport} onClick={() => { if (canExport) downloadText(exportText(), "-appeal-draft"); }}>Download text</button></div>
+            <button type="button" className="button secondary" disabled={!canExport} onClick={() => { if (canExport) downloadText(printPacketText(cover, letter), reviewed ? "-reviewed-appeal" : "-appeal-draft"); }}>Download text</button></div>
           <p className="export-feedback" role="status">{feedback}</p>
         </section>
       </div>}
     </div>
     {active && <article className="print-packet">{canExport ? <>
-      <header><strong>Counterfile · Synthetic demonstration</strong><h1>First-level appeal draft</h1><p>{label} · Reviewed by {reviewer.trim()}</p></header>
-      {letter.map((s,i) => <p key={i}>{stamp(s)}</p>)}<h2>Attachment checklist</h2><ul>{packet.evidence.map((e,i) => <li key={i}>{e.present ? "Present" : "Needed"} — {e.label}</li>)}</ul>
-      <h2>Cited sources</h2>{packet.sources.filter(s => letter.some(statement => statement.citations.includes(s.id))).map(s => <div key={s.id}><h3>[{s.id}] {s.title}</h3><p>{s.text}</p></div>)}
+      <header><strong>Counterfile · Synthetic demonstration</strong><h1>{cover.title}</h1>
+        <p>{cover.claimRef} · {cover.payer} · Reviewed by {cover.reviewedBy}</p>
+        <p>Appeal deadline {dateLabel(cover.deadline)}{cover.sources.some(source => source.id === "D01") ? " [D01]" : ""} · as of {cover.asOf}</p>
+      </header>
+      <h2>Open items</h2>{cover.unresolved.length ? <ul>{cover.unresolved.map(item => <li key={item}>{item}</li>)}</ul> : <p>None recorded.</p>}
+      <h2>Appeal letter</h2>{letter.map((statement,i) => <p key={i}>{stamp(statement)}</p>)}
+      <h2>Attachment checklist</h2><ul>{cover.evidence.map(item => <li key={item.label}>{item.present ? "Listed" : "Needed"} — {item.label}</li>)}</ul>
+      <h2>Source index</h2>{cover.sources.map(source => <div className="print-source" key={source.id}><h3>[{source.id}] {source.title}</h3><small>{source.source}</small><p>{source.text}</p></div>)}
     </> : <p>Review and confirm the appeal before printing the packet.</p>}</article>}
   </>;
 }

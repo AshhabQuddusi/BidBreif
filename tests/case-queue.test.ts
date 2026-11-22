@@ -25,13 +25,14 @@ describe("browser-local case queue", () => {
   });
   it("preserves workflow edits across unchanged analyses, invalidates them when evidence changes", () => {
     const store=browserMemory(), packet=analyzeLocal(first);
-    const saved=saveQueueCase({...input,packet},store);
+    const complete = {...packet,evidence:packet.evidence.map(e=>({...e,present:true}))};
+    const saved=saveQueueCase({...input,packet:complete},store);
     const assigned=updateQueueCase(saved.id,{clerk:"Aster",notes:"Request the approval record."},saved.revision,store);
     setQueueStage(assigned.id,"reviewed",store);
-    const same = saveQueueCase({...input,packet,id:saved.id},store);
+    const same = saveQueueCase({...input,packet:complete,id:saved.id},store);
     expect(same.stage).toBe("reviewed");
-    const revised = saveQueueCase({...input,packet:{...packet,evidence:packet.evidence.map(e=>({...e,present:true}))},id:saved.id},store);
-    expect(revised.stage).toBe("ready-for-review");
+    const revised = saveQueueCase({...input,packet,id:saved.id},store);
+    expect(revised.stage).toBe("awaiting-evidence");
     expect(revised.clerk).toBe("Aster");
     expect(revised.notes).toBe(assigned.notes);
     const changed=saveQueueCase({...input,claimText:input.claimText+"\nRevised claim.",id:saved.id},store);
@@ -61,6 +62,7 @@ describe("browser-local case queue", () => {
     expect(() => setQueueStage(saved.id,"reviewed",store)).toThrow(/verification hold/);
     const cleared = saveQueueCase({...input,packet,id:saved.id,unverifiedFields:[]},store);
     expect(cleared.stage).toBe("awaiting-evidence");
+    expect(() => setQueueStage(saved.id,"ready-for-review",store)).toThrow(/complete its evidence/);
   });
   it("reports storage failures, missing imports and blocked personal identifiers", () => {
     const store=browserMemory();
