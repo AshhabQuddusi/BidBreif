@@ -1,4 +1,4 @@
-export type Category = "authorization" | "medical-necessity" | "timely-filing" | "coding" | "duplicate" | "eligibility";
+export type Category = "authorization" | "medical-necessity" | "timely-filing" | "coding" | "duplicate" | "eligibility" | "bundling";
 export type CaseInput = { denialText: string; claimText: string; asOf: string };
 export const fieldLabels = {
   claimId: "Claim reference", payer: "Payer", serviceDate: "Date of service",
@@ -20,11 +20,15 @@ export type Chunk = Source & {
 };
 export type Statement = { text: string; citations: string[] };
 export type TraceEntry = { tool: string; detail: string };
+export type NextAction = {
+  kind: "prepare-appeal" | "correct-claim" | "reconcile-duplicate" | "reconcile-coverage" | "review-deadline" | "separate-reasons" | "specialist-review" | "confirm-records";
+  title: string; instructions: string[]; citations: string[];
+};
 export type Packet = {
   mode: "local" | "live"; asOf: string; fields: Fields; category: Category | null;
   outcome: "draft" | "review" | "refuse"; issues: string[];
   deadline: string | null; daysRemaining: number | null;
   evidence: {label: string; present: boolean}[];
   plan: string; strength: string; sources: Source[]; letter: Statement[];
-  policyIds: string[]; trace: TraceEntry[]; reviewSeal?: string;
+  policyIds: string[]; trace: TraceEntry[]; reviewSeal?: string; nextAction?: NextAction;
 };

@@ -152,6 +152,23 @@
     "source": "Northwind Health • fictional provider manual, 2026 demo edition"
   },
   {
+    "id": "R17",
+    "kind": "policy",
+    "category": "bundling",
+    "title": "Separate review of bundled service lines",
+    "text": "Northwind Health reviews a disputed bundled line when the provider supplies the line-item remittance and service documentation identifying both services. Match the disputed line to the other adjudicated line and point the reviewer to any documented distinction. A denial code alone does not establish a separately payable service or justify adding a modifier.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition",
+    "requiredEvidence": ["Line-item remittance", "Service documentation"]
+  },
+  {
+    "id": "R18",
+    "kind": "policy",
+    "category": "general",
+    "title": "Separate adjustment reasons and unsupported codes",
+    "text": "When primary adjustments point to different appeal categories, a reviewer must match each adjustment to its service line before preparing a letter. Remark codes explain a primary adjustment. Obtain the complete remittance when the primary adjustment is absent or an adjustment code cannot be identified.",
+    "source": "Northwind Health • fictional provider manual, 2026 demo edition"
+  },
+  {
     "id": "C01",
     "kind": "code",
     "category": "coding",
@@ -462,6 +479,26 @@
     "source": "https://x12.org/codes/remittance-advice-remark-codes"
   },
   {
+    "id": "C32",
+    "kind": "code",
+    "category": "bundling",
+    "code": "97",
+    "codeSystem": "CARC",
+    "title": "CARC 97",
+    "text": "The allowance for a previously adjudicated service already includes this line's benefit.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
+    "id": "C33",
+    "kind": "code",
+    "category": "bundling",
+    "code": "236",
+    "codeSystem": "CARC",
+    "title": "CARC 236",
+    "text": "Same-day procedures or modifier combinations conflict under National Correct Coding Initiative edits or applicable state workers' compensation billing rules.",
+    "source": "https://x12.org/codes/claim-adjustment-reason-codes"
+  },
+  {
     "id": "T01",
     "kind": "template",
     "category": "authorization",
@@ -499,6 +536,14 @@
     "category": "duplicate",
     "title": "Duplicate appeal",
     "text": "Identify the earlier remittance and the disputed line. Explain where the reviewer can check whether the encounters were distinct. Request line-level review.",
+    "source": "Northwind Health • fictional appeal writing guide"
+  },
+  {
+    "id": "T07",
+    "kind": "template",
+    "category": "bundling",
+    "title": "Bundled service appeal",
+    "text": "Identify the disputed service and the adjustment code. Refer to the line-item remittance and service documentation when requesting separate review. Leave missing records on the attachment checklist.",
     "source": "Northwind Health • fictional appeal writing guide"
   },
   {

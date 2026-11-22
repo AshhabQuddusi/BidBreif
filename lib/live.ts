@@ -4,7 +4,7 @@ import type { Message, MessageCreateParamsNonStreaming, MessageParam, Tool, Tool
 import { z } from "zod";
 import { extractFields } from "./extract";
 import { checkDocuments } from "./intake";
-import { analyzeLocal } from "./pipeline";
+import { analyzeLocal, holdLivePacket } from "./pipeline";
 import { calcDeadline, getChunk, isoDate, lookupCode, searchRules } from "./rules";
 import { fieldLabels, type CaseInput, type Field, type FieldKey, type Fields, type Packet, type Statement } from "./types";
 import { verifyStatements } from "./verify";
@@ -51,6 +51,7 @@ function valueFromQuote(row: z.infer<typeof extractedRow>): Field["value"] {
     return Number.isFinite(amount) && amounts.some(s => Number(s.replaceAll(",", "")) === amount) ? amount : null;
   }
   if (row.key === "denialCodes") {
+    if (row.document !== "Denial notice") return null;
     const codes = value.toUpperCase().split(",").map(s => s.trim());
     return codes.every(c => /^(?:[A-Z]{0,2})\d{1,4}$/.test(c) && hasToken(row.quote, c)) ? [...new Set(codes)] : null;
   }
@@ -211,7 +212,7 @@ export async function analyzeLive(input: CaseInput, emit: (stage: string) => voi
   };
   emit("Reading");
   const rows = await ask(call, extractModel, "extract_fields", extraction,
-    "Read the synthetic denial notice and claim form. Return each requested key exactly once. Include an exact short quote copied from its named document supporting the value. Use null, an empty quote and low confidence for missing data. Output ISO dates, unsigned decimal money without symbols, and comma-separated bare CARC numbers or RARC identifiers in notice order. Never manufacture a date or calculate a missing printed deadline.",
+    "Read the synthetic denial notice and claim form. Return each requested key exactly once. Include an exact short quote copied from its named document supporting the value. Use null, an empty quote and low confidence for missing data. Output ISO dates, unsigned decimal money without symbols, and comma-separated CARC or RARC identifiers from the denial notice only, stripped of group prefixes and in notice order. Never manufacture a date or calculate a missing printed deadline.",
     { requestedKeys: keys, denialNotice: input.denialText, claimForm: input.claimText }, 2300);
   emit("Decoding");
   const extracted = validateFields(rows.fields, input);
@@ -219,10 +220,7 @@ export async function analyzeLive(input: CaseInput, emit: (stage: string) => voi
   packet.mode = "live";
   packet.trace = packet.trace.map(row => ({ ...row, tool: "local." + row.tool }));
   packet.trace.unshift({ tool: "extract_fields", detail: "Haiku extraction checked against literal source quotations." });
-  if (extracted.issues.length) {
-    packet.issues.push(...extracted.issues);
-    if (packet.outcome !== "refuse") packet.outcome = "review";
-  }
+  if (extracted.issues.length) return holdLivePacket(packet, extracted.issues);
   if (packet.outcome !== "draft") {
     packet.letter = [];
     return packet;
@@ -231,10 +229,7 @@ export async function analyzeLive(input: CaseInput, emit: (stage: string) => voi
   const primaryId = packet.policyIds.find(id => getChunk(id).requiredEvidence?.length);
   const plan = primaryId ? await createPlan(packet, call, draftModel, primaryId) : null;
   if (!primaryId || !plan) {
-    packet.outcome = "review";
-    packet.issues.push("The model could not complete its policy and deadline checks. Review the source records.");
-    packet.letter = [];
-    return packet;
+    return holdLivePacket(packet, ["The model could not complete its policy and deadline checks. Review the source records."]);
   }
   packet.plan = plan.text;
   let issues: string[] = [];
@@ -249,7 +244,5 @@ export async function analyzeLive(input: CaseInput, emit: (stage: string) => voi
     packet.trace.push({ tool: "verify_claims", detail: "Attempt " + (attempt + 1) + " · " + issues.length + " issues." });
     if (!issues.length) return packet;
   }
-  packet.outcome = "review";
-  packet.issues.push(...issues);
-  return packet;
+  return holdLivePacket(packet, issues, true);
 }

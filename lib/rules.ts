@@ -12,6 +12,16 @@ export function lookupCode(code: string): Chunk | null {
   return chunks.find(chunk => chunk.kind === "code" && chunk.code === bare) ?? null;
 }
 
+export function classifyCodes(codes: string[]) {
+  const definitions = codes.map(lookupCode);
+  // RARCs supply context. A remark alone cannot establish which payment adjustment was applied.
+  const primary = definitions.filter((chunk): chunk is Chunk => chunk?.codeSystem === "CARC");
+  const categories = [...new Set(primary.flatMap(chunk => chunk.category === "general" ? [] : [chunk.category]))];
+  const unknown = codes.filter((_, index) => !definitions[index]);
+  const category = !unknown.length && categories.length === 1 ? categories[0] : null;
+  return { definitions, primary, categories, unknown, category };
+}
+
 export function searchRules(query: string, category: Category, limit = 3): Chunk[] {
   const hits = search.search(query + " " + category, { boost: { category: 3, title: 2 }, prefix: true });
   const scores = new Map(hits.map(hit => [String(hit.id), hit.score]));

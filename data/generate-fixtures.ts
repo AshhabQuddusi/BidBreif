@@ -15,7 +15,7 @@ const categories = [
   { category: "eligibility", policy: "R06", evidence: ["Enrollment record", "Eligibility response"], codes: [["27"], ["26"], ["31"]], reason: ["The service date appears to follow the recorded end of coverage.", "The service date appears to precede enrollment.", "The member could not be matched in the enrollment file."] },
 ] as const;
 type Scenario = "routine" | "expired" | "inactive" | "conflicting-dates" | "unreadable" | "injection" | "missing-date" | "unknown-payer";
-type Group = typeof categories[number];
+type Group = { category: string; policy: string; evidence: readonly string[]; codes: readonly (readonly string[])[]; reason: readonly string[] };
 interface Sample { id: string; title: string; denialText: string; claimText: string; asOf: string }
 interface Truth {
   id: string;
@@ -126,11 +126,21 @@ const demoRequests: [number, number, Scenario, number, string][] = [
 const demos = demoRequests.map(([index, variant, scenario, layout, title], i) =>
   packet("DEMO-" + String(i + 1).padStart(3, "0"), categories[index], variant, scenario, layout, title, 101 + i).sample
 );
+const bundling: Group = {
+  category:"bundling", policy:"R17", evidence:["Line-item remittance","Service documentation"],
+  codes:[["97","N130"]], reason:["The allowance for the other adjudicated line includes this service."],
+};
+demos.push(packet("DEMO-006", bundling, 3, "routine", 0, "Bundled service line", 106).sample);
+const correction = packet("DEMO-007", categories[3], 1, "routine", 1, "Confirmed coding correction", 107).sample;
+correction.claimText += "\nCoding determination: original claim contains a confirmed coding error.";
+const duplicate = packet("DEMO-008", categories[4], 1, "routine", 2, "Confirmed duplicate claim", 108).sample;
+duplicate.claimText += "\nDuplicate determination: confirmed same service as original paid claim.";
+demos.push(correction, duplicate);
 
 assert.equal(new Set(cases.map(item => item.id)).size, 48);
 assert.equal(answers.filter(item => item.split === "holdout").length, 12);
 assert.equal(answers.filter(item => item.scenario !== "routine").length, 10);
-assert.equal(new Set(demos.map(item => item.id)).size, 5);
+assert.equal(new Set(demos.map(item => item.id)).size, 8);
 assert.deepEqual(answers.map(item => item.id), cases.map(item => item.id));
 assert.equal(dayAfter("2026-11-01", 60), "2026-12-31");
 assert.equal(dayAfter("2024-01-01", 60), "2024-03-01");
@@ -140,4 +150,4 @@ for (const [file, data] of [["data/demo.json", demos], ["evals/fixtures/inputs.j
 }
 mkdirSync("public/samples", { recursive: true });
 writeFileSync("public/samples/authorization-claim.txt", demos[0].claimText + "\n");
-console.log("Generated 5 demo packets, 36 development packets and 12 held-out packets.");
+console.log("Generated 8 demo packets, 36 development packets and 12 held-out packets.");

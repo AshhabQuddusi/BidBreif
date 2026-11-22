@@ -30,6 +30,17 @@ function readValue(key: Exclude<FieldKey, "denialCodes">, rest: string): Field["
   return rest.split(/[|;]/)[0].trim() || null;
 }
 
+function readNoticeCodes(line: string): string[] {
+  // Scan labelled lists and group-prefixed adjustments without treating dates, amounts or CPTs as denial codes.
+  const code = String.raw`(?:(?:CO|OA|PR|PI|CR)[ -]+)?(?:[A-Z]{1,2}\d{1,4}|\d{1,3})\b`;
+  const label = String.raw`(?:CARCs?|RARCs?|reason codes?|denial codes?|adjustment codes?|remark codes?|remarks?)\s*[:=#-]?\s*`;
+  const group = String.raw`(?=(?:CO|OA|PR|PI|CR)[ -]+)`;
+  const separator = String.raw`\s*(?:[,;/+&]|\band\b)\s*`;
+  const spans = new RegExp("\\b(?:" + label + "|" + group + ")(" + code + "(?:" + separator + code + ")*)", "gi");
+  return Array.from(line.matchAll(spans)).flatMap(match =>
+    Array.from(match[1].matchAll(/(?:\b(?:CO|OA|PR|PI|CR)[ -]+)?\b([A-Z]{1,2}\d{1,4}|\d{1,3})\b/gi), token => token[1].toUpperCase()));
+}
+
 export function extractFields(input: CaseInput): Fields {
   const docs = [["Denial notice", input.denialText], ["Claim form", input.claimText]] as const;
   const result = {} as Fields;
@@ -40,8 +51,8 @@ export function extractFields(input: CaseInput): Fields {
         const quote = raw.trim();
         if (!quote) continue;
         if (key === "denialCodes") {
-          if (!/\b(?:CARC|RARC|reason|adjustment|remark|denial code|(?:CO|OA|PR|PI)[- ]\d)/i.test(quote)) continue;
-          const codes = Array.from(quote.matchAll(/\b(?:(?:CO|OA|PR|PI|CR)[- ]+|(?:CARC|RARC|reason code|denial code)\s*[:=#-]?\s*)(\d{1,3}|M[A-Z]?\d{1,4}|N\d{1,4})\b|\b((?:M[A-Z]?|N)\d{1,4})\b/gi), m=>(m[1] ?? m[2]).toUpperCase());
+          if (document !== "Denial notice") continue;
+          const codes = readNoticeCodes(quote);
           if (codes.length) hits.push({value: codes, quote, document});
           continue;
         }
