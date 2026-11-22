@@ -53,6 +53,15 @@ describe("browser-local case queue", () => {
     expect(updateQueueCase(item.id,{archived:false},archived.revision,store).archived).toBe(false);
     expect(store.getItem(queuePrefix+"broken")).toBe("{");
   });
+  it("retains unresolved source fields across reload and prevents moving the case to review", () => {
+    const store = browserMemory(), packet = analyzeLocal(first);
+    const saved = saveQueueCase({...input,packet,unverifiedFields:["billedAmount"]},store);
+    expect(loadQueueCase(saved.id,store)?.unverifiedFields).toEqual(["billedAmount"]);
+    expect(saved.stage).toBe("needs-review");
+    expect(() => setQueueStage(saved.id,"reviewed",store)).toThrow(/verification hold/);
+    const cleared = saveQueueCase({...input,packet,id:saved.id,unverifiedFields:[]},store);
+    expect(cleared.stage).toBe("awaiting-evidence");
+  });
   it("reports storage failures, missing imports and blocked personal identifiers", () => {
     const store=browserMemory();
     expect(()=>listQueueCases()).toThrow(/storage is unavailable/i);

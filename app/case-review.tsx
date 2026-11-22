@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { fieldLabels, type FieldKey, type Packet, type Source, type Statement } from "../lib/types";
+import { fieldLabels, type Field, type FieldKey, type Packet, type Source, type Statement } from "../lib/types";
 import { CaseDocket } from "./case-docket";
+import { FieldDesk } from "./field-desk";
 
 const categories = {
   authorization: "Prior authorization", "medical-necessity": "Medical necessity",
@@ -40,9 +41,11 @@ type Props = {
   active: boolean; onCorrect: () => void; onIntake: () => void;
   locked: boolean; saved: boolean; onSave: (reviewed: boolean) => void;
   onReviewChange: (reviewed: boolean) => void; onRecordEvidence: (label: string) => void;
+  unverifiedFields: FieldKey[]; onSourceHold: (key: FieldKey, blocked: boolean) => void;
+  onCorrectLine: (document: Field["document"], quote: string, replacement: string) => void;
 };
 
-export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked, saved, onSave, onReviewChange, onRecordEvidence }: Props) {
+export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked, saved, onSave, onReviewChange, onRecordEvidence, unverifiedFields, onSourceHold, onCorrectLine }: Props) {
   const [tab, setTab] = useState<"brief" | "letter" | "documents">("brief");
   const [letter, setLetter] = useState(packet.letter);
   const [edited, setEdited] = useState<string | null>(null);
@@ -50,13 +53,15 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
   const [issues, setIssues] = useState<string[]>([]);
   const [reviewer, setReviewer] = useState("");
   const [confirmed, setConfirmed] = useState(false);
+  const [checkedFields, setCheckedFields] = useState<FieldKey[]>([]);
   const [feedback, setFeedback] = useState("");
   const [sourceId, setSourceId] = useState(packet.letter.flatMap(s => s.citations)[0] || packet.policyIds[0] || packet.sources[0]?.id);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const sourceRef = useRef<HTMLElement>(null);
   const selected = packet.sources.find(s => s.id === sourceId);
   const evidenceRef = useRef<HTMLElement>(null);
-  const canExport = !locked && packet.outcome === "draft" && letter.length > 0 && edited === null && !checking && !issues.length && confirmed && Boolean(reviewer.trim());
+  const sourceHold = unverifiedFields.length > 0;
+  const canExport = !sourceHold && !locked && packet.outcome === "draft" && letter.length > 0 && edited === null && !checking && !issues.length && confirmed && Boolean(reviewer.trim());
   const missing = packet.evidence.filter(item => !item.present).length;
   const firstMissing = packet.evidence.find(item => !item.present);
   const remaining = packet.daysRemaining;
@@ -162,12 +167,14 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
       </div>
       {tab === "brief" && <>
         <CaseDocket packet={packet}
-          title={needsEvidence ? "Collect the " + firstMissing.label.toLowerCase() : action?.title ?? "Check the case findings"}
-          description={needsEvidence ? "Find the document and add it to the case before review." : action?.instructions[0] ?? packet.plan}
-          outcomeLabel={needsEvidence ? "Needs evidence" : outcomes[packet.outcome]}
+          title={sourceHold ? "Verify the flagged source fields" : needsEvidence ? "Collect the " + firstMissing.label.toLowerCase() : action?.title ?? "Check the case findings"}
+          description={sourceHold ? "Review the flagged values against the source documents before exporting." :
+            needsEvidence ? "Find the document and add it to the case before review." : action?.instructions[0] ?? packet.plan}
+          outcomeLabel={sourceHold ? "Source hold" : needsEvidence ? "Needs evidence" : outcomes[packet.outcome]}
           deadlineLabel={dateLabel(packet.deadline)} deadlineNote={deadlineNote}
           reason={showValue(packet,"denialCodes")} amount={showValue(packet,"billedAmount")}
-          action={needsEvidence ? <button type="button" className="button primary" disabled={locked} onClick={openEvidence}>Open attachment checklist</button>
+          action={sourceHold ? <button type="button" className="button primary" disabled={locked} onClick={() => setTab("documents")}>Check flagged fields</button>
+            : needsEvidence ? <button type="button" className="button primary" disabled={locked} onClick={openEvidence}>Open attachment checklist</button>
             : appealAvailable ? <button type="button" className="button primary" disabled={locked} onClick={() => setTab("letter")}>Review the appeal</button>
               : action?.kind === "confirm-records" ? <button type="button" className="button primary" disabled={locked} onClick={() => setTab("documents")}>Check flagged fields</button>
                 : <button type="button" className="button primary" disabled={locked || !action} onClick={downloadHandoff}>Download handoff</button>}
@@ -206,11 +213,16 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
           <ol className="trace-list">{packet.trace.map((entry,i) => <li key={i}><strong>{entry.tool}</strong><p>{entry.detail}</p></li>)}</ol></details>
       </>}
       {tab === "documents" && <div className="documents-view">
-        <section className="paper-section"><div className="section-top"><h2>Extracted fields</h2><button type="button" className="button secondary" disabled={locked} onClick={onCorrect}>Correct source text</button></div>
-          <div className="field-list">{(Object.keys(fieldLabels) as FieldKey[]).map(key => <details key={key} className="field-row"><summary>
-            <span>{fieldLabels[key]}</span><strong>{showValue(packet,key)}</strong><small className={packet.fields[key].confidence === "low" ? "needs-check" : ""}>{packet.fields[key].confidence === "low" ? "Please confirm" : "Source quote"}</small></summary>
-            <p><strong>{packet.fields[key].document}</strong><br />{packet.fields[key].quote || "No supporting text was found."}</p></details>)}</div>
-        </section>
+        <FieldDesk packet={packet} held={unverifiedFields} confirmed={checkedFields} locked={locked} onCorrect={onCorrect} onReplace={onCorrectLine}
+          onConfirm={key => { onSourceHold(key, false); setCheckedFields(old => old.includes(key) ? old : [...old, key]); }}
+          onHold={(key, blocked) => {
+            if (blocked) {
+              setCheckedFields(old => old.filter(item => item !== key));
+              setConfirmed(false);
+              setFeedback("");
+            }
+            onSourceHold(key, blocked);
+          }} />
         <details className="review-details"><summary>Submitted documents</summary><div className="raw-docs"><h3>Denial notice</h3><pre>{inputs.denialText}</pre><h3>Claim form</h3><pre>{inputs.claimText}</pre></div></details>
         <details className="review-details"><summary>Source index <span>{packet.sources.length} records</span></summary>{packet.sources.map(s => <article className="rule-source" key={s.id}><SourceText source={s} /></article>)}</details>
       </div>}
@@ -229,8 +241,9 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
         <section className="paper-section export-section"><h2>Review &amp; export</h2><p>Confirm the draft, its citations, and the attachment checklist before export. The packet stays marked as a draft.</p>
           {missing > 0 && <p className="inline-note">{missing} {missing === 1 ? "attachment is" : "attachments are"} still needed. The exported draft retains the attachment requests.</p>}
           {packet.outcome !== "draft" && <div className="error-note">Resolve the flagged case issues and analyze the documents again to enable export.</div>}
+          {sourceHold && <p className="error-note">Check {unverifiedFields.map(key => fieldLabels[key].toLowerCase()).join(", ")} to resume export.</p>}
           <div className="review-form"><label>Reviewed by<input type="text" value={reviewer} maxLength={80} placeholder="Reviewer name" onChange={e => { setReviewer(e.target.value); changeConfirmation(false); }} /></label>
-          <label className="confirm-check"><input type="checkbox" checked={confirmed} disabled={edited !== null || issues.length > 0 || checking || !reviewer.trim() || packet.outcome !== "draft"} onChange={e => changeConfirmation(e.target.checked)} />I reviewed the letter, sources, and attachments.</label></div>
+          <label className="confirm-check"><input type="checkbox" checked={confirmed} disabled={sourceHold || edited !== null || issues.length > 0 || checking || !reviewer.trim() || packet.outcome !== "draft"} onChange={e => changeConfirmation(e.target.checked)} />I reviewed the letter, sources, and attachments.</label></div>
           <div className="actions-wrap"><button type="button" className="button primary" disabled={!canExport} onClick={copyLetter}>Copy packet</button>
             <button type="button" className="button secondary" disabled={!canExport} onClick={() => { if (canExport) window.print(); }}>Print / PDF</button>
             <button type="button" className="button secondary" disabled={!canExport} onClick={() => { if (canExport) downloadText(exportText(), "-appeal-draft"); }}>Download text</button></div>

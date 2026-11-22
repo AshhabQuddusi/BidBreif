@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { checkDocuments, scanSensitive } from "./intake";
-import type { Packet } from "./types";
+import { fieldLabels, type FieldKey, type Packet } from "./types";
 
 export const queuePrefix = "counterfile.case.v1.";
 export const queueStages = ["intake", "needs-review", "awaiting-evidence", "ready-for-review", "reviewed", "closed"] as const;
@@ -16,6 +16,7 @@ export function validQueueDate(value: string): boolean {
 }
 const date = z.string().refine(validQueueDate).nullable();
 const idField = z.string().regex(/^[a-zA-Z0-9_-]{1,80}$/);
+const heldFields = z.array(z.enum(Object.keys(fieldLabels) as [FieldKey, ...FieldKey[]])).max(Object.keys(fieldLabels).length);
 const schema = z.object({
   version: z.literal(1), id: idField, revision: z.number().int().positive(),
   title: z.string().trim().min(1).max(120), denialText: z.string().min(1).max(18000), claimText: z.string().min(1).max(18000),
@@ -23,14 +24,14 @@ const schema = z.object({
   claimId: z.string().max(160).nullable(), payer: z.string().max(160).nullable(), category: z.string().max(80).nullable(),
   deadline: date, outcome: z.enum(["draft","review","refuse"]).nullable(), missingEvidence: z.array(z.string().max(160)).max(50),
   stage: z.enum(queueStages), clerk: z.string().trim().max(80), notes: z.string().trim().max(600), followUp: date,
-  archived: z.boolean(), updatedAt: z.iso.datetime(),
+  archived: z.boolean(), updatedAt: z.iso.datetime(), unverifiedFields: heldFields.default([]),
 });
 export type QueueCase = z.infer<typeof schema>;
 type ClerkFields = Pick<QueueCase, "clerk"|"notes"|"followUp"|"stage"|"archived">;
 type Store = Pick<Storage,"getItem"|"setItem"|"key"|"length">;
 export type QueueSort = "next"|"deadline"|"follow-up"|"updated"|"claim";
 export type SaveQueueInput = Pick<QueueCase, "title"|"denialText"|"claimText"> & {
-  id?: string; referenceId?: string; mode?: "live"|"local"; packet?: Packet;
+  id?: string; referenceId?: string; mode?: "live"|"local"; packet?: Packet; unverifiedFields?: FieldKey[];
 };
 const unavailable = "Browser storage is unavailable. Allow site storage in this browser and try again.";
 function browserStore(): Store {
@@ -81,10 +82,14 @@ export function saveQueueCase(input: SaveQueueInput, store: Store = browserStore
   const docsChanged = !!previous && (input.denialText !== previous.denialText || input.claimText !== previous.claimText || input.referenceId !== previous.referenceId);
   const priorAnalysis = docsChanged ? null : previous;
   const packet = input.packet;
+  const unverifiedFields = [...new Set(input.unverifiedFields ?? previous?.unverifiedFields ?? [])];
   const missingEvidence = packet ? packet.evidence.filter(e => !e.present).map(e => e.label).sort() : priorAnalysis?.missingEvidence ?? [];
   const outcome = packet?.outcome ?? priorAnalysis?.outcome ?? null;
-  const analysisChanged = !previous || docsChanged || outcome !== previous.outcome || JSON.stringify(missingEvidence) !== JSON.stringify(previous.missingEvidence);
-  const suggested: QueueStage = !outcome ? "intake" : outcome !== "draft" ? "needs-review" : missingEvidence.length ? "awaiting-evidence" : "ready-for-review";
+  const analysisChanged = !previous || docsChanged || outcome !== previous.outcome ||
+    JSON.stringify(missingEvidence) !== JSON.stringify(previous.missingEvidence) ||
+    JSON.stringify(unverifiedFields) !== JSON.stringify(previous.unverifiedFields);
+  const suggested: QueueStage = unverifiedFields.length ? "needs-review" : !outcome ? "intake" :
+    outcome !== "draft" ? "needs-review" : missingEvidence.length ? "awaiting-evidence" : "ready-for-review";
   const fieldText = (key: "claimId"|"payer") => {
     if (!packet) return priorAnalysis?.[key] ?? null;
     const field = packet.fields[key];
@@ -98,13 +103,16 @@ export function saveQueueCase(input: SaveQueueInput, store: Store = browserStore
     deadline: packet ? packet.deadline : priorAnalysis?.deadline ?? null, missingEvidence, outcome,
     stage: analysisChanged ? suggested : previous.stage,
     clerk: previous?.clerk ?? "", notes: previous?.notes ?? "", followUp: previous?.followUp ?? null,
-    archived: previous?.archived ?? false, updatedAt: new Date().toISOString(),
+    archived: previous?.archived ?? false, updatedAt: new Date().toISOString(), unverifiedFields,
   },store);
 }
 export function updateQueueCase(id: string, changes: Partial<ClerkFields>, expectedRevision?: number, store: Store = browserStore()): QueueCase {
   const current = loadQueueCase(id, store);
   if (!current) throw new Error("This case is no longer available in this browser.");
   if (expectedRevision !== undefined && current.revision !== expectedRevision) throw new Error("Another tab updated this case. Close the editor and reopen it to see the latest version.");
+  if (current.unverifiedFields.length && (changes.stage === "ready-for-review" || changes.stage === "reviewed")) {
+    throw new Error("Open the case and resolve its source verification hold before changing this stage.");
+  }
   return persist({...current,...changes,revision:current.revision+1,updatedAt:new Date().toISOString()}, store);
 }
 export function setQueueStage(id: string, stage: QueueStage, store: Store = browserStore()): QueueCase {

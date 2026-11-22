@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import demoCases from "../data/demo.json";
 import { loadQueueCase, saveQueueCase, setQueueStage, type QueueCase } from "../lib/case-queue";
-import type { Packet } from "../lib/types";
+import { replaceTranscriptionLine } from "../lib/transcription";
+import type { Field, FieldKey, Packet } from "../lib/types";
 import { readDocument } from "../lib/import-file";
 import { CaseReview } from "./case-review";
 
@@ -44,7 +45,7 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
   const [fileBusy, setFileBusy] = useState("");
   const [error, setError] = useState("");
   const [stages, setStages] = useState<string[]>([]);
-  const [analyzed, setAnalyzed] = useState<{ inputs: Inputs; title: string; referenceId?: string; queueId?: string }>();
+  const [analyzed, setAnalyzed] = useState<{ inputs: Inputs; title: string; referenceId?: string; queueId?: string; unverifiedFields: FieldKey[] }>();
   const intakeHeading = useRef<HTMLHeadingElement>(null);
   const sampleHeading = useRef<HTMLHeadingElement>(null);
   const request = useRef<AbortController>(null);
@@ -131,7 +132,7 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
     if (!analyzed || !packet) return;
     setError("");
     try {
-      const entry = saveQueueCase({ id: analyzed.queueId, ...analyzed.inputs, title: analyzed.title, referenceId: analyzed.referenceId, mode: packet.mode, packet });
+      const entry = saveQueueCase({ id: analyzed.queueId, ...analyzed.inputs, title: analyzed.title, referenceId: analyzed.referenceId, mode: packet.mode, packet, unverifiedFields: analyzed.unverifiedFields });
       if (reviewed) updateReviewStage(true, entry.id);
       setAnalyzed({ ...analyzed, queueId: entry.id });
       setSaveMessage("Case saved in this browser.");
@@ -148,7 +149,8 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
     const record = editedCase ?? {
       inputs: sample ? { denialText: sample.denialText, claimText: sample.claimText } : inputs,
       referenceId: sample?.id ?? referenceId, queueId: sample ? undefined : stored?.id,
-      title: sample?.title ?? stored?.title ?? "Unreviewed case"
+      title: sample?.title ?? stored?.title ?? "Unreviewed case",
+      unverifiedFields: sample ? [] : stored?.unverifiedFields ?? [],
     };
     setBusy(true);
     setError("");
@@ -194,7 +196,7 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
       if (record.title === "Unreviewed case" && typeof output.fields.claimId.value === "string") record.title = output.fields.claimId.value;
       if (record.queueId) {
         try {
-          setStored(saveQueueCase({ id: record.queueId, ...record.inputs, title: record.title, referenceId: record.referenceId, mode: output.mode, packet: output }));
+          setStored(saveQueueCase({ id: record.queueId, ...record.inputs, title: record.title, referenceId: record.referenceId, mode: output.mode, packet: output, unverifiedFields: record.unverifiedFields }));
           setSaveMessage("Queue updated.");
         } catch (failure) { setError(failure instanceof Error ? failure.message : "The findings are ready. The queue could not be updated."); }
       }
@@ -221,6 +223,30 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
     void analyze({ ...analyzed, inputs: { ...analyzed.inputs, claimText: [...lines, inventory].join("\n") } }, packet.mode);
   }
 
+  function updateSourceHold(key: FieldKey, blocked: boolean) {
+    if (!analyzed || !packet || analyzed.unverifiedFields.includes(key) === blocked) return;
+    const unverifiedFields = blocked ? [...analyzed.unverifiedFields, key] : analyzed.unverifiedFields.filter(item => item !== key);
+    setAnalyzed({ ...analyzed, unverifiedFields });
+    if (!analyzed.queueId) return;
+    try {
+      const entry = saveQueueCase({ id: analyzed.queueId, ...analyzed.inputs, title: analyzed.title, referenceId: analyzed.referenceId, mode: packet.mode, packet, unverifiedFields });
+      setStored(entry);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "The case queue could not record this hold.");
+    }
+  }
+
+  function correctLine(document: Field["document"], quote: string, replacement: string) {
+    if (!analyzed || !packet) return;
+    const key = document === "Denial notice" ? "denialText" : "claimText";
+    try {
+      const corrected = replaceTranscriptionLine(analyzed.inputs[key], quote, replacement);
+      void analyze({ ...analyzed, inputs: { ...analyzed.inputs, [key]: corrected } }, packet.mode);
+    } catch (failure) {
+      setError(failure instanceof Error ? failure.message : "Open the source documents to correct this line.");
+    }
+  }
+
   return (
     <div className="workspace workbench" data-page="claims">
       <div className="masthead"><span>Claims operations <b aria-hidden="true">/</b> {showReview ? "Case review" : "Workbench"}</span><span className="edition">Synthetic records</span></div>
@@ -232,7 +258,8 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
       {packet && analyzed && (
         <div hidden={!showReview}>
           <CaseReview key={analysisId} packet={packet} inputs={analyzed.inputs} onCorrect={correctInputs} onIntake={openIntake} active={showReview}
-            locked={locked} saved={Boolean(analyzed.queueId)} onSave={saveReview} onReviewChange={updateReviewStage} onRecordEvidence={recordEvidence} />
+            locked={locked} saved={Boolean(analyzed.queueId)} onSave={saveReview} onReviewChange={updateReviewStage} onRecordEvidence={recordEvidence}
+            unverifiedFields={analyzed.unverifiedFields} onSourceHold={updateSourceHold} onCorrectLine={correctLine} />
         </div>
       )}
       {!showReview && <>
