@@ -243,6 +243,37 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent);
 .action-sources summary { font-weight: 620; }
 .action-sources .rule-source { padding: 13px 0; margin-top: 7px; }
 .action-sources a { color: var(--accent); }
+.review-heading { margin-block: clamp(24px, 4vw, 52px) 20px; }
+.review-heading h1 { font-size: clamp(34px, 4vw, 63px); }
+.review-heading p { margin-top: 7px; }
+.case-docket { margin: 24px 0 20px; }
+.docket-tab { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 48px; padding: 9px 21px; border: 1px solid #cfc2a5; border-bottom: 3px solid var(--ink); border-radius: 5px 5px 0 0; background: #ebe0c7; color: #4c452f; font: 600 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.docket-stamp { display: inline-block; border: 1px solid currentColor; padding: 4px 8px; background: #fff8e9; color: #765029; letter-spacing: .04em; }
+.docket-stamp.review,.docket-stamp.refuse { color: #913321; }
+.docket-body { display: grid; grid-template-columns: minmax(0,1.7fr) minmax(220px,.8fr); border-inline: 1px solid var(--line); background: var(--sheet); }
+.docket-action,.docket-deadline { min-width: 0; padding: clamp(19px, 3vw, 40px); }
+.docket-action h2 { max-width: 20ch; margin: 7px 0; font-size: clamp(29px, 4vw, 56px); letter-spacing: -.052em; }
+.docket-action > p { color: var(--muted); line-height: 1.55; max-width: 54ch; }
+.docket-controls { margin: 17px 0 10px; }
+.docket-deadline { border-left: 1px dashed #b8ae93; background: #f2eddd; }
+.docket-deadline > time,.docket-deadline > strong { display: block; margin: 7px 0 4px; font: 400 clamp(26px, 3.1vw, 42px)/1.12 var(--serif); letter-spacing: -.04em; }
+.docket-deadline > p { margin-bottom: 3px; font-weight: 650; }
+.docket-deadline small { color: var(--muted); }
+.docket-overdue { background: #f5e7da; }
+.docket-overdue > p { color: #902c1d; }
+.deadline-source,.docket-sources { margin: 13px 0 0; font-size: 14px; }
+.deadline-source summary,.docket-sources summary { font-weight: 610; color: #813522; }
+.deadline-source p { font-size: 13px; margin: 7px 0; }
+.docket-sources summary span { font: 12px var(--mono); margin-left: 5px; }
+.docket-sources .rule-source { padding-left: 0; margin-top: 9px; }
+.docket-sources a { color: var(--accent); }
+.docket-facts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); background: #fcf9ed; border: 1px solid var(--line); }
+.docket-facts > div { padding: 9px clamp(17px, 3vw, 40px); min-width: 0; }
+.docket-facts dt { color: var(--muted); font-size: 12px; }
+.docket-facts dd { font-weight: 640; overflow-wrap: anywhere; }
+.docket-facts > div + div { border-left: 1px solid var(--line); }
+.strategy-steps { padding-left: 20px; font-size: 14px; }
+.strategy-steps li + li { margin-top: 8px; }
 .clerk-evidence > li { align-items: flex-start; }
 .clerk-evidence .evidence-symbol { margin-top: 1px; }
 .record-evidence { font-size: 13px; margin-top: 9px; }
@@ -306,6 +337,13 @@ input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent);
   .intake-intro { flex-wrap: wrap; gap: 0; margin-bottom: 14px; }
   .intake-actions .sample-downloads { width: 100%; margin-left: 0; }
   .review-actions { justify-content: flex-start; }
+  .case-docket { margin-top: 14px; }
+  .docket-tab { padding-inline: 13px; font-size: 11px; }
+  .docket-body { grid-template-columns: 1fr; }
+  .docket-action,.docket-deadline { padding: 13px 16px; }
+  .docket-deadline { border-left: 0; border-top: 1px dashed #b8ae93; }
+  .docket-deadline > time,.docket-deadline > strong { margin-top: 4px; }
+  .docket-controls { margin-top: 11px; }
 }
 @media print {
   @page { margin: 18mm; }

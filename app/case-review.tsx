@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { fieldLabels, type FieldKey, type Packet, type Source, type Statement } from "../lib/types";
+import { CaseDocket } from "./case-docket";
 
 const categories = {
   authorization: "Prior authorization", "medical-necessity": "Medical necessity",
@@ -54,14 +55,18 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
   const titleRef = useRef<HTMLHeadingElement>(null);
   const sourceRef = useRef<HTMLElement>(null);
   const selected = packet.sources.find(s => s.id === sourceId);
+  const evidenceRef = useRef<HTMLElement>(null);
   const canExport = !locked && packet.outcome === "draft" && letter.length > 0 && edited === null && !checking && !issues.length && confirmed && Boolean(reviewer.trim());
   const missing = packet.evidence.filter(item => !item.present).length;
+  const firstMissing = packet.evidence.find(item => !item.present);
   const remaining = packet.daysRemaining;
   const deadlineNote = remaining == null ? "Confirm the denial date" : remaining < 0 ? `${-remaining} days overdue` : remaining === 0 ? "Due on the review date" : `${remaining} days remaining`;
   const caseRef = showValue(packet, "claimId");
   const label = caseRef === "Missing" ? "Unidentified claim" : caseRef;
   const action = packet.nextAction;
   const actionSources = packet.sources.filter(source => action?.citations.includes(source.id));
+  const appealAvailable = packet.outcome === "draft" && letter.length > 0;
+  const needsEvidence = appealAvailable && firstMissing;
   useEffect(() => { if (active) titleRef.current?.focus({ preventScroll: true }); }, [active]);
 
   function selectSource(id: string) {
@@ -115,6 +120,24 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  function openEvidence() {
+    const item = evidenceRef.current?.querySelector<HTMLDetailsElement>(".record-evidence");
+    if (!item) return;
+    item.open = true;
+    item.querySelector("summary")?.focus({preventScroll:true});
+    item.scrollIntoView({block:"center"});
+  }
+
+  function downloadHandoff() {
+    if (!action) return;
+    downloadText([
+      "COUNTERFILE CASE HANDOFF · SYNTHETIC RECORD", label, action.title,
+      ...action.instructions.map((instruction, index) => (index + 1) + ". " + instruction),
+      ...actionSources.map(source => "[" + source.id + "] " + source.title + "\n" + source.text),
+      "Confirm the next action with a supervisor.",
+    ].join("\n\n"), "-handoff");
+  }
+
   function changeConfirmation(next: boolean) {
     if (next !== confirmed) onReviewChange(next);
     setConfirmed(next);
@@ -138,33 +161,33 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
         <span className="mode-stamp">{packet.mode === "live" ? "Live AI" : "Local rules"}</span>
       </div>
       {tab === "brief" && <>
-        <div className="metrics-row">
-          <div><span className="metric-label">Appeal deadline</span><strong>{dateLabel(packet.deadline)}</strong><small>{deadlineNote} · as of {dateLabel(packet.asOf)}</small></div>
-          <div><span className="metric-label">Billed amount</span><strong>{showValue(packet,"billedAmount")}</strong><small>{packet.fields.billedAmount.value == null ? "Balance unconfirmed" : packet.fields.billedAmount.document}</small></div>
-          <div><span className="metric-label">Denial codes</span><strong>{showValue(packet,"denialCodes")}</strong><small>{packet.category ? categories[packet.category] : "Category unconfirmed"}</small></div>
-        </div>
+        <CaseDocket packet={packet}
+          title={needsEvidence ? "Collect the " + firstMissing.label.toLowerCase() : action?.title ?? "Check the case findings"}
+          description={needsEvidence ? "Find the document and add it to the case before review." : action?.instructions[0] ?? packet.plan}
+          outcomeLabel={needsEvidence ? "Needs evidence" : outcomes[packet.outcome]}
+          deadlineLabel={dateLabel(packet.deadline)} deadlineNote={deadlineNote}
+          reason={showValue(packet,"denialCodes")} amount={showValue(packet,"billedAmount")}
+          action={needsEvidence ? <button type="button" className="button primary" disabled={locked} onClick={openEvidence}>Open attachment checklist</button>
+            : appealAvailable ? <button type="button" className="button primary" disabled={locked} onClick={() => setTab("letter")}>Review the appeal</button>
+              : action?.kind === "confirm-records" ? <button type="button" className="button primary" disabled={locked} onClick={() => setTab("documents")}>Check flagged fields</button>
+                : <button type="button" className="button primary" disabled={locked || !action} onClick={downloadHandoff}>Download handoff</button>}
+          sources={actionSources.length > 0 && <details className="docket-sources">
+            <summary>See sources for this action <span>{actionSources.map(source => source.id).join(" · ")}</span></summary>
+            {actionSources.map(source => <article key={source.id} className="rule-source">
+              <SourceText source={source} />
+              {/^[RC]\d+$/.test(source.id) && <Link href={"/rules?source=" + encodeURIComponent(source.id)}>Read in Rules desk</Link>}
+            </article>)}
+          </details>} />
         <div className="review-grid">
-          <section className="paper-section strategy-section"><span className={`decision-tag ${packet.outcome}`}>{outcomes[packet.outcome]}</span><h2>{packet.outcome === "draft" ? "Appeal strategy" : "Review decision"}</h2>
+          <section className="paper-section strategy-section"><h2>{packet.outcome === "draft" ? "Appeal strategy" : "Review decision"}</h2>
             <p>{packet.plan}</p>
-            {action && <div className="next-action"><h3>{action.title}</h3><ol>{action.instructions.map(instruction => <li key={instruction}>{instruction}</li>)}</ol>
-              {actionSources.length > 0 && <details className="action-sources"><summary>Sources for this action</summary>
-                {actionSources.map(source => <article key={source.id} className="rule-source">
-                  <SourceText source={source} />
-                  {/^[RC]\d+$/.test(source.id) && <Link href={"/rules?source=" + encodeURIComponent(source.id)}>Read in Rules desk</Link>}
-                </article>)}
-              </details>}
-            </div>}
-            {packet.issues.length > 0 && <div className="review-issues"><strong>Needs attention</strong><ul>{packet.issues.map((issue, i) => <li key={i}>{issue}</li>)}</ul></div>}
+            {action && action.instructions.length > 1 && <ol className="strategy-steps">{action.instructions.map(instruction => <li key={instruction}>{instruction}</li>)}</ol>}
             <div className="actions-wrap">
-              {packet.letter.length > 0 && <button type="button" className="button primary" disabled={locked} onClick={() => setTab("letter")}>Open appeal letter</button>}
+              {letter.length > 0 && <button type="button" className="button secondary" disabled={locked} onClick={() => setTab("letter")}>Open appeal letter</button>}
               {packet.outcome !== "draft" && <button type="button" className="button secondary" disabled={locked} onClick={onCorrect}>Correct source documents</button>}
-              {packet.outcome !== "draft" && action && <button type="button" className="button secondary" disabled={locked} onClick={() => downloadText([
-                "COUNTERFILE CASE HANDOFF · SYNTHETIC RECORD", label, action.title, ...action.instructions.map((item, index) => (index + 1) + ". " + item),
-                ...actionSources.map(source => "[" + source.id + "] " + source.title + "\n" + source.text), "Confirm the next action with a supervisor."
-              ].join("\n\n"), "-handoff")}>Download handoff</button>}
             </div>
           </section>
-          <section className="paper-section"><span className="folio">{missing ? `${missing} to collect` : "File inventory"}</span><h2>Attachment checklist</h2>
+          <section className="paper-section" ref={evidenceRef}><span className="folio">{missing ? `${missing} to collect` : "File inventory"}</span><h2>Attachment checklist</h2>
             {packet.evidence.length ? <ul className="evidence-list clerk-evidence">{packet.evidence.map(item => <li key={item.label}>
               <span className={"evidence-symbol " + (item.present ? "present" : "")} aria-hidden="true">{item.present ? "✓" : "!"}</span>
               <div><span>{item.label}</span><small>{item.present ? "Listed in the packet inventory" : "To collect"}</small>
