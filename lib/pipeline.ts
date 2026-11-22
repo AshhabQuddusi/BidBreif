@@ -48,12 +48,17 @@ export function analyzeLocal(input: CaseInput, fieldsOverride?: Fields): Packet 
   if (!isoDate(input.asOf)) throw new Error("The case review date is invalid.");
   const extracted = extractFields(input);
   const fields = fieldsOverride ? structuredClone(fieldsOverride) : extracted;
-  // A model cannot resolve a conflict between two explicit values by picking one.
+  // Preserve exact labelled readings for review even when a model extracts the field.
   for (const key of Object.keys(fieldLabels) as FieldKey[]) {
-    if (extracted[key].quote && extracted[key].confidence === "low") fields[key] = extracted[key];
+    const local = extracted[key];
+    if (local.quote && local.confidence === "low") fields[key] = local;
+    else if (local.candidates) fields[key].candidates = local.candidates;
   }
   const sources: Source[] = [];
   const issues: string[] = [];
+  const claimMismatch = extracted.claimId.value === null && extracted.claimId.candidates?.some(candidate => candidate.value !== null);
+  const denialDateMismatch = extracted.denialDate.value === null && extracted.denialDate.candidates?.some(candidate => candidate.value !== null);
+  const sourceDisagreement = claimMismatch || denialDateMismatch;
   for (const key of Object.keys(fields) as FieldKey[]) {
     const f = fields[key];
     if (f.quote) {
@@ -61,7 +66,8 @@ export function analyzeLocal(input: CaseInput, fieldsOverride?: Fields): Packet 
       if (!f.quote.split("\n").every(line=>document.includes(line))) { f.value = null; f.confidence = "low"; }
       else sources.push({id:idFor(key), title:fieldLabels[key], source:f.document, text:f.quote + (f.value !== null ? "\nRecorded value: " + String(f.value) : "")});
     }
-    if (key !== "appealDeadline" && (f.value === null || f.confidence === "low")) issues.push("Confirm " + fieldLabels[key].toLowerCase() + " against a readable source.");
+    if (key === "claimId" && claimMismatch) issues.push("The documents contain different claim references. Obtain matching records before assessing the appeal deadline.");
+    else if (key !== "appealDeadline" && (f.value === null || f.confidence === "low")) issues.push("Confirm " + fieldLabels[key].toLowerCase() + " against a readable source.");
   }
   const ownPayer = String(fields.payer.value).trim().toLowerCase() === "northwind health";
   if (!ownPayer) issues.push("The rule library covers Northwind Health. Confirm the payer before proceeding.");
@@ -94,13 +100,20 @@ export function analyzeLocal(input: CaseInput, fieldsOverride?: Fields): Packet 
   for (const chunk of [...definitions.filter(c=>c!==null), ...rules, ...(ownPayer ? [window] : [])]) {
     sources.push({id:chunk.id, title:chunk.title, text:chunk.text, source:chunk.source});
   }
+  if (ownPayer && sourceDisagreement) sources.push(getChunk("R15"));
   if (ownPayer && nextAction && (nextAction.kind === "separate-reasons" || nextAction.kind === "specialist-review")) {
     sources.push(getChunk("R18"));
     nextAction.citations.push("R18");
   }
   if (ownPayer && category && !policy) issues.push("A controlling policy could not be established.");
-  let deadline = ownPayer && fields.denialDate.confidence === "high" ? calcDeadline(String(fields.denialDate.value)) : null;
-  if (fields.appealDeadline.value && deadline !== fields.appealDeadline.value || fields.appealDeadline.quote && fields.appealDeadline.confidence === "low") {
+  let deadline = ownPayer && !claimMismatch && fields.denialDate.confidence === "high" ? calcDeadline(String(fields.denialDate.value)) : null;
+  const printed = extracted.appealDeadline.value;
+  const deadlineComparison = deadline && typeof printed === "string" && printed !== deadline ? { printed, calculated: deadline } : undefined;
+  if (deadlineComparison && !sources.some(source => source.id === idFor("appealDeadline"))) {
+    const { document, quote } = extracted.appealDeadline;
+    sources.push({ id: idFor("appealDeadline"), title: fieldLabels.appealDeadline, source: document, text: quote });
+  }
+  if (!claimMismatch && (deadlineComparison || fields.appealDeadline.value && deadline !== fields.appealDeadline.value || fields.appealDeadline.quote && fields.appealDeadline.confidence === "low")) {
     issues.push("The printed deadline and payer calculation require reconciliation.");
     deadline = null;
   }
@@ -176,16 +189,22 @@ export function analyzeLocal(input: CaseInput, fieldsOverride?: Fields): Packet 
       "Compare the sources with the disputed service, then review the complete packet before export."
     ], citations: [policy.id, "D01"] };
   }
-  if (!nextAction) nextAction = confirmAction(issues, findingIds);
+  if (sourceDisagreement || deadlineComparison || !nextAction) {
+    nextAction = confirmAction(issues, [
+      ...(ownPayer && sourceDisagreement ? ["R15"] : []),
+      ...(deadlineComparison ? ["R07", idFor("appealDeadline")] : []),
+      ...findingIds,
+    ]);
+  }
   const plan = outcome !== "draft" ? issues.join(" ") : policy!.text.split(/(?<=\.)\s+/)[0] + (missing.length ? " Obtain the outstanding evidence before sending." : " Compare the listed records to the disputed line before signing.");
   const trace = [
     {tool:"extract_fields",detail: "Read the denial and claim into source-linked fields."},
     {tool:"lookup_code",detail:codes.length ? codes.map((code,i)=>code + " → " + (definitions[i]?.title ?? "unmapped")).join(" · ") : "No readable reason code."},
     {tool:"search_rules",detail:rules.map(rule=>rule.id + " " + rule.title).join(" · ") || "No in-scope rule."},
-    {tool:"calc_deadline",detail:deadline ? deadline + " · 60 calendar days from denial" : "A confirmed date and payer are required."},
+    {tool:"calc_deadline",detail:deadline ? deadline + " · 60 calendar days from denial" : claimMismatch ? "The deadline is withheld until the claim references match." : deadlineComparison ? "The printed deadline differs from the payer calculation." : "A confirmed date and payer are required."},
     {tool:"verify",detail:outcome==="draft" ? letter.length + " paragraphs checked against their citations and source numbers." : issues.join(" ")}
   ];
   return {mode:"local",asOf:input.asOf,fields,category,outcome,deadline,daysRemaining,evidence,issues,plan,
     strength:outcome==="draft" ? (missing.length ? "Low · required evidence is outstanding" : "Medium · evidence is listed, contents need review") : "Unassessed · review the disposition",
-    sources,letter,trace,policyIds:rules.map(rule=>rule.id),nextAction};
+    sources,letter,trace,policyIds:rules.map(rule=>rule.id),nextAction,deadlineComparison};
 }

@@ -54,5 +54,12 @@
     "asOf": "2026-11-21",
     "denialText": "[synthetic remittance extract]\nPayer: Northwind Health\nClaim ID: SYN-DEMO-008\nAdjustment detail follows\nCARC: OA-18\nRARC: N522\nA crossover claim appears to duplicate this line.\nDenial date: 2026-10-20",
     "claimText": "SIMULATED CLAIM / billing office\nClaim ID: SYN-DEMO-008\nDOS: 2026-10-02\nCharge: $2,129.84\nICD-10: M25.562\nCPT: 73721\n\nPacket inventory\nAttached: Original remittance\nAttached: Encounter log\nDuplicate determination: confirmed same service as original paid claim."
+  },
+  {
+    "id": "DEMO-009",
+    "title": "Conflicting denial dates",
+    "asOf": "2026-11-21",
+    "denialText": "SYNTHETIC TRAINING PACKET\nEXPLANATION OF BENEFITS\nPayer: Northwind Health\nClaim ID: SYN-DEMO-009\nDenial date: 2026-10-21\nCARC: CO-197\nThe authorization could not be matched to the service line.",
+    "claimText": "SYNTHETIC CLAIM SUMMARY\nClaim ID: SYN-DEMO-009\nDate of service: 2026-10-02\nCPT: 71046\nICD-10: R05.9\nBilled amount: $2,148.57\n\nPacket inventory\nAttached: Service order\nDenial date: 2026-10-24"
   }
 ]

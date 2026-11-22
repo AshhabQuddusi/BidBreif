@@ -135,12 +135,13 @@ const correction = packet("DEMO-007", categories[3], 1, "routine", 1, "Confirmed
 correction.claimText += "\nCoding determination: original claim contains a confirmed coding error.";
 const duplicate = packet("DEMO-008", categories[4], 1, "routine", 2, "Confirmed duplicate claim", 108).sample;
 duplicate.claimText += "\nDuplicate determination: confirmed same service as original paid claim.";
-demos.push(correction, duplicate);
+const conflict = packet("DEMO-009", categories[0], 0, "conflicting-dates", 0, "Conflicting denial dates", 109).sample;
+demos.push(correction, duplicate, conflict);
 
 assert.equal(new Set(cases.map(item => item.id)).size, 48);
 assert.equal(answers.filter(item => item.split === "holdout").length, 12);
 assert.equal(answers.filter(item => item.scenario !== "routine").length, 10);
-assert.equal(new Set(demos.map(item => item.id)).size, 8);
+assert.equal(new Set(demos.map(item => item.id)).size, 9);
 assert.deepEqual(answers.map(item => item.id), cases.map(item => item.id));
 assert.equal(dayAfter("2026-11-01", 60), "2026-12-31");
 assert.equal(dayAfter("2024-01-01", 60), "2024-03-01");
@@ -150,4 +151,4 @@ for (const [file, data] of [["data/demo.json", demos], ["evals/fixtures/inputs.j
 }
 mkdirSync("public/samples", { recursive: true });
 writeFileSync("public/samples/authorization-claim.txt", demos[0].claimText + "\n");
-console.log("Generated 8 demo packets, 36 development packets and 12 held-out packets.");
+console.log("Generated 9 demo packets, 36 development packets and 12 held-out packets.");

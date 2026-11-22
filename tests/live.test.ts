@@ -13,7 +13,7 @@ vi.mock("@anthropic-ai/sdk", () => ({
 const sample = demos[0];
 function rows(input: CaseInput = sample) {
   return Object.entries(extractFields(input)).map(([key, field]) => ({
-    ...field, key: key as FieldKey,
+    key: key as FieldKey, quote: field.quote, confidence: field.confidence, document: field.document,
     value: Array.isArray(field.value) ? field.value.join(",") : field.value === null ? null : String(field.value),
   }));
 }

@@ -6,11 +6,14 @@ export const fieldLabels = {
   denialDate: "Denial date", denialCodes: "Denial codes", appealDeadline: "Printed appeal deadline"
 } as const;
 export type FieldKey = keyof typeof fieldLabels;
-export type Field = {
+export type FieldCandidate = {
   value: string | number | string[] | null;
-  confidence: "high" | "low";
   quote: string;
   document: "Denial notice" | "Claim form";
+};
+export type Field = FieldCandidate & {
+  confidence: "high" | "low";
+  candidates?: FieldCandidate[];
 };
 export type Fields = Record<FieldKey, Field>;
 export type Source = { id: string; title: string; text: string; source: string };
@@ -31,4 +34,5 @@ export type Packet = {
   evidence: {label: string; present: boolean}[];
   plan: string; strength: string; sources: Source[]; letter: Statement[];
   policyIds: string[]; trace: TraceEntry[]; reviewSeal?: string; nextAction?: NextAction;
+  deadlineComparison?: { printed: string; calculated: string };
 };
