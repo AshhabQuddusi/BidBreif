@@ -10,14 +10,15 @@ Counterfile helps a billing clerk turn a synthetic insurance denial into a first
 
 The usability target is a review-ready packet in ten minutes. The human study will measure it.
 
-![The Counterfile workspace with the controlling payer rule beside a draft appeal](docs/counterfile-preview.png)
+![The Counterfile case brief showing the next action beside the appeal deadline](docs/counterfile-preview.png)
 
 ## Try a case
 
-1. Open **Quick start** for the captioned walkthrough and practice links. From the sample casebook, open **Prior authorization** for the denial, deadline and missing evidence.
-2. Record an item as collected after locating it. Counterfile updates the case inventory and runs the analysis again. Open the letter and select **[R01]** to inspect the payer rule. Enter a reviewer name and confirm to enable copy, text download and PDF printing.
-3. Use **Save to queue** to follow up later. In **Case queue**, assign a clerk, set a follow-up date, add a note or archive a case. Reopen a case to analyze its current documents.
-4. Try **Expired filing appeal**, **Confirmed coding correction** or **Confirmed duplicate claim** for examples that produce a cited handoff. Search the **Rules desk** by adjustment code or denial category.
+1. Open **Quick start** for the captioned walkthrough and practice links. In **Prior authorization**, the case brief shows the next action, the deadline calculation and its sources. The primary button opens the outstanding attachment.
+2. Try **Conflicting denial dates**. Select **Check flagged fields** to see the original source lines side by side. Confirm a supported value, correct its transcription or place it on hold. A correction reruns analysis. A hold blocks export and stays with a saved case.
+3. Collect the required evidence and open the appeal. Select **[R01]** to inspect the payer rule. Enter a reviewer name and confirm to export a reviewed packet with the letter, checklist, open items and source index. An incomplete evidence list keeps the export labelled as a draft.
+4. Use **Save to queue** to follow up later. In **Case queue**, assign a clerk, set a follow-up date, add a note or archive a case. Reopen a case to analyze its current documents.
+5. Try **Expired filing appeal**, **Confirmed coding correction** or **Confirmed duplicate claim** for a cited handoff. Search the **Rules desk** by adjustment code or denial category.
 
 **Add documents** accepts synthetic TXT, PDF, PNG and JPEG by file picker or drop. [Practice files](public/samples) are included. Samples use a fixed review date. A new case uses the current UTC date.
 
@@ -70,6 +71,8 @@ flowchart LR
 
 The expanded workflow adds a seventh category, bundling, and separates appeal, claim correction, payment reconciliation and specialist review. Six independent synthetic scope cases exercise these routes. Run `pnpm exec tsx evals/scope.ts`.
 
+The [browser intake suite](evals/ocr/README.md) passed five raw-document scenarios, including image-only PDFs, conflicting dates, mismatched claim references and an unreadable scan. The [recorded results](evals/ocr/results.json) include fixture hashes and expected outcomes.
+
 | Metric | Local result |
 |---|---:|
 | Exact field matches | 432/432 |
@@ -97,4 +100,4 @@ Northwind Health, its policies and all claim records are fictional. The official
 
 ## Next validation
 
-Give three to five participants with no billing background the same three cases. Rotate which case each attempts unaided and measure completion time and letter quality. Give one point each for the correct reason, rule, evidence, deadline and professional tone. Ask a billing professional to blind-score the letters and audit 20 drafts for citation support. Report failures alongside completion times.
+The [clerk trial protocol](docs/CLERK-TRIAL.md) provides matched synthetic scans, counterbalanced assignments, a timed handoff task and a blank scorecard. Run it with three to five first-time users and report completion times, critical errors and assisted attempts.

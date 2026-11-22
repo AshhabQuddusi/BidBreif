@@ -25,3 +25,9 @@ The development run found a prose token interpreted as a procedure code and one 
 Added a captioned guide, browser-local queue, searchable rule desk and structured follow-up decisions. The workbench records collected evidence as a clerk-entered inventory line and runs analysis again. A saved case keeps documents, operational status and follow-up details in its browser. Reopening builds a fresh draft that requires its own review.
 
 Added a seventh category for bundled services and routed confirmed coding errors and duplicate payments to a handoff. Mixed or unsupported reasons require a human check. Six additional synthetic cases exercise those decisions while the original 48-case evaluation stays comparable.
+
+## Case review and handoff
+
+The case brief leads with one action and its supporting sources. The field inspector shows competing excerpts and compares printed with calculated deadlines. Editing a transcription reruns the full analysis. A saved case retains explicit verification holds. Conflicting claim references and unresolved dates keep the deadline unconfirmed.
+
+Export distinguishes reviewed packets from drafts with missing evidence. Print and text outputs include open items, evidence and source provenance. Supervisor handoffs include the recommended action and supporting records. Browser OCR now has its own raw-document evaluation and the clerk trial has a written protocol.
