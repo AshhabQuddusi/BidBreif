@@ -1,0 +1,35 @@
+.guide-page .page-heading { margin-block: clamp(30px,4vw,60px) 26px; }
+.guide-page :is(h2,h3) { letter-spacing: -.035em; }
+.guide-page h2 { font-size: clamp(26px,2.3vw,37px); }
+.guide-start,.guide-reference { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(260px,1fr); gap: 20px; align-items: start; }
+.guide-start > section,.guide-examples { border: 1px solid var(--line); border-top: 2px solid var(--ink); background: var(--sheet); }
+.guide-section-heading { padding: 17px 22px; border-bottom: 1px solid var(--line); }
+.guide-video video { display: block; width: 100%; aspect-ratio: 16/9; background: var(--ink); object-fit: contain; }
+.guide-steps ol { margin: 0; padding: 4px 22px 8px; list-style: none; counter-reset: tasks; }
+.guide-steps li { position: relative; padding: 14px 0 14px 33px; counter-increment: tasks; }
+.guide-steps li + li { border-top: 1px solid var(--line); }
+.guide-steps li::before { content: counter(tasks,decimal-leading-zero); position: absolute; left: 0; top: 16px; color: var(--accent); font: 12px var(--mono); }
+.guide-steps h3,.guide-examples h3 { font-size: 24px; }
+.guide-steps p,.guide-examples p,.guide-reference dd,.guide-reference details p { margin-top: 5px; font-size: 14px; line-height: 1.55; color: var(--muted); }
+.guide-practice,.guide-reference { margin-top: 31px; }
+.guide-examples { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 12px; }
+.guide-examples article { padding: 21px 23px; }
+.guide-examples article + article { border-left: 1px solid var(--line); }
+.guide-examples p { margin-bottom: 15px; max-width: 49ch; }
+.guide-examples a { text-decoration: none; }
+.guide-reference { grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: clamp(20px,4vw,60px); }
+.guide-reference section { border-top: 1px solid var(--line); padding-top: 16px; }
+.guide-reference h2 { margin: 0 0 13px; }
+.guide-reference dt,.guide-reference summary { font-weight: 650; font-size: 14px; }
+.guide-reference dd { margin: 2px 0 12px; }
+.guide-reference details { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.guide-text-link { color: var(--accent); font-weight: 600; font-size: 14px; text-underline-offset: 3px; }
+@media(max-width:780px) {
+  .guide-start { grid-template-columns: 1fr; }
+}
+@media(max-width:600px) {
+  .guide-reference,.guide-examples { grid-template-columns: 1fr; row-gap: 0; }
+  .guide-examples article + article { border-left: 0; border-top: 1px solid var(--line); }
+  .guide-reference section + section { margin-top: 24px; }
+  .guide-steps ol,.guide-section-heading,.guide-examples article { padding-inline: 16px; }
+}
