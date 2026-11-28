@@ -18,7 +18,7 @@ The usability target is a review-ready packet in ten minutes. The human study wi
 2. Try **Conflicting denial dates**. Select **Check flagged fields** to see the original source lines side by side. Confirm a supported value, correct its transcription or place it on hold. A correction reruns analysis. A hold blocks export and stays with a saved case.
 3. Collect the required evidence and open the appeal. Select **[R01]** to inspect the payer rule. Enter a reviewer name and confirm to export a reviewed packet with the letter, checklist, open items and source index. An incomplete evidence list keeps the export labelled as a draft.
 4. Use **Save to queue** to follow up later. In **Case queue**, assign a clerk, set a follow-up date, add a note or archive a case. Reopen a case to analyze its current documents.
-5. Try **Expired filing appeal**, **Confirmed coding correction** or **Confirmed duplicate claim** for a cited handoff. Search the **Rules desk** by adjustment code or denial category.
+5. Try **Expired filing appeal** for a cited handoff. Search the **Rules desk** by adjustment code or denial category.
 
 **Add documents** accepts synthetic TXT, PDF, PNG and JPEG by file picker or drop. [Practice files](public/samples) are included. Samples use a fixed review date. A new case uses the current UTC date.
 

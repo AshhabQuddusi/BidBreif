@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import samples from "../data/demo.json";
+import samples from "./fixtures/scope.json";
 import { analyzeLocal } from "../lib/pipeline";
 import { lookupCode } from "../lib/rules";
 import { verifyStatements } from "../lib/verify";

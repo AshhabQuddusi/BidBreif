@@ -20,9 +20,12 @@ export async function POST(request:Request):Promise<Response> {
     if (!parsed.success) return Response.json({error:"Use a sample or two documents under 18,000 characters each."},{status:400});
     const body = parsed.data;
     const sample = demos.find(s=>s.id===body.sampleId);
-    const clock = demos.find(s=>s.id===body.asOfSampleId);
-    if (body.sampleId && !sample || body.asOfSampleId && !clock) return Response.json({error:"Select an available sample."},{status:400});
-    const input = sample ?? {denialText:body.denialText ?? "",claimText:body.claimText ?? "",asOf:clock?.asOf ?? new Date().toISOString().slice(0,10)};
+    const clockId = body.asOfSampleId ?? "";
+    const sampleDate = demos.find(s=>s.id===clockId)?.asOf;
+    // Saved cases from the old casebook still use their original review date.
+    const asOf = sampleDate ?? (/^DEMO-00[245678]$/.test(clockId) ? "2026-11-21" : undefined);
+    if (body.sampleId && !sample || clockId && !asOf) return Response.json({error:"Select an available sample."},{status:400});
+    const input = sample ?? {denialText:body.denialText ?? "",claimText:body.claimText ?? "",asOf:asOf ?? new Date().toISOString().slice(0,10)};
     checkDocuments(input.denialText,input.claimText);
     if (body.mode==="live" && (!process.env.ANTHROPIC_API_KEY?.trim() || !process.env.ANTHROPIC_EXTRACT_MODEL?.trim() || !process.env.ANTHROPIC_DRAFT_MODEL?.trim())) {
       return Response.json({error:"Live AI requires the operator’s Anthropic key and model configuration. Choose local analysis to continue."},{status:503});
