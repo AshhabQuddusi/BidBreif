@@ -15,14 +15,17 @@ type Inputs = { denialText: string; claimText: string };
 const emptyInputs = { denialText: "", claimText: "" };
 const documentLabels = { denialText: "Denial notice", claimText: "Claim form" } as const;
 
-function FileIllustration() {
+function SampleDocuments({ sample }: { sample: DemoCase }) {
   return (
-    <div className="archive-art" aria-hidden="true">
-      <div className="archive-shadow" />
-      <div className="archive-back" />
-      <div className="archive-claim"><span>CLAIM FORM</span><i /><i /><i /></div>
-      <div className="archive-letter"><span>DENIAL NOTICE</span><i /><i /><i /><strong>DENIED</strong></div>
-      <div className="archive-face"><span>APPEAL FILE</span><i /></div>
+    <div className="sample-documents" aria-label="Source excerpts">
+      <figure>
+        <figcaption>Denial notice</figcaption>
+        <blockquote>{sample.denialText.split("\n").filter(line => /^(Payer|Claim (ID|ref)|Denial date|Notice date|CARC):/i.test(line)).join("\n")}</blockquote>
+      </figure>
+      <figure>
+        <figcaption>Claim form</figcaption>
+        <blockquote>{sample.claimText.split("\n").filter(line => /^(Claim (ID|ref)|Denial date|Date of service|Service date|DOS|Billed amount|Charge):/i.test(line)).join("\n")}</blockquote>
+      </figure>
     </div>
   );
 }
@@ -249,7 +252,7 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
 
   return (
     <div className="workspace workbench" data-page="claims">
-      <div className="masthead"><span>Claims operations <b aria-hidden="true">/</b> {showReview ? "Case review" : "Workbench"}</span><span className="edition">Synthetic records</span></div>
+      <div className="masthead"><span>Claims operations <b aria-hidden="true">/</b> {showReview ? "Case review" : "Workbench"}</span></div>
       {showReview && <div className="case-messages">
         {busy && <div className="progress-note" role="status"><span className="working-dot" />{stages.at(-1)} <button className="text-button" type="button" onClick={() => request.current?.abort()}>Stop</button></div>}
         {error && <p className="error-note" role="alert">{error}</p>}
@@ -264,7 +267,7 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
       )}
       {!showReview && <>
         <header className="page-heading intake-heading workbench-heading">
-          <div><h1 ref={intakeHeading} tabIndex={-1}>Claims workspace<span className="heading-period">.</span></h1>
+          <div><h1 ref={intakeHeading} tabIndex={-1}>Claims workspace.</h1>
             <p>Find out why a claim was denied, what’s due and what to do next.</p></div>
           <Link className="button secondary guide-link" href="/guide"><span aria-hidden="true">▷</span> Watch intro</Link>
         </header>
@@ -285,13 +288,13 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
           </div>
           {source === "sample" ? <div className="sample-spread">
             <div className="case-cover">
-              <div className="cover-art"><FileIllustration /></div>
               <div className="cover-body">
-                <span className="folio">Practice case</span>
                 <h2 ref={sampleHeading}>{activeSample.title}</h2>
+                <div className="case-cover-ref"><span>Practice case</span><span>{activeSample.id}</span></div>
                 <p>Open a fictional denial with its claim. See the findings a reviewer would check.</p>
                 <button type="button" className="button primary" disabled={locked} onClick={() => void analyze()}>{busy ? "Analyzing case…" : error ? "Retry sample case" : "Review sample case"}</button>
               </div>
+              <SampleDocuments sample={activeSample} />
             </div>
             <div className="case-index">
               <h2>Sample casebook</h2>
@@ -304,7 +307,7 @@ export default function ClaimsWorkspace({ initialSample, savedId, liveEnabled }:
                     requestAnimationFrame(() => sampleHeading.current?.scrollIntoView({ block: "center" }));
                   }
                 }} disabled={locked}>
-                  <span className="case-index-mark" aria-hidden="true" /><span>{entry.title}</span>
+                  <span>{entry.title}</span><span className="case-index-ref" aria-hidden="true">{entry.id}</span>
                 </button>
               </li>)}</ul>
             </div>

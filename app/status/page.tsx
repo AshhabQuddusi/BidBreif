@@ -1,7 +1,11 @@
 import { getHealth } from "../../lib/health";
+import "./status.css";
 
 export const dynamic = "force-dynamic";
-export const metadata = { title: "System status — Counterfile" };
+export const metadata = {
+  title: "System status — Counterfile",
+  description: "Check whether the Counterfile workspace and its extraction model are available.",
+};
 
 const labels = {
   unconfigured: "Configuration needed",
@@ -21,17 +25,17 @@ export default function StatusPage() {
       <header className="page-heading">
         <h1 id="status-title">System status<span className="heading-period">.</span></h1>
       </header>
-      <section className="case-panel" aria-labelledby="services-title">
-        <div className="panel-heading"><h2 id="services-title">Service checks</h2></div>
-        <dl style={{ padding: "0 clamp(17px, 3vw, 25px)" }}>
+      <section className="status-register" aria-labelledby="services-title">
+        <h2 id="services-title">Service checks</h2>
+        <dl>
           {[
             ["Application", "Available"],
             ["Extraction model", labels[model.status]],
             ...(model.checkedAt ? [["Last checked on this instance", model.checkedAt.replace("T", " ").slice(0, 19) + " UTC"]] : []),
           ].map(([name, value]) => (
-            <div key={name} style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", gap: "8px 20px", padding: "16px 0", borderBottom: "1px solid var(--line)" }}>
+            <div key={name} className="status-entry">
               <dt>{name}</dt>
-              <dd style={{ color: "var(--muted)" }}>{value}</dd>
+              <dd>{value}</dd>
             </div>
           ))}
         </dl>

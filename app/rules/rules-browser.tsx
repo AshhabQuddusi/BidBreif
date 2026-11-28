@@ -79,29 +79,31 @@ export function RulesBrowser({ records, initialSource }: { records: Reference[];
   }
 
   return <div className="rules-browser">
-    <div className="rules-filters" role="search" aria-label="Find a reference">
-      <label>Search references<input ref={searchRef} disabled={!ready} type="search" placeholder="Code, citation ID, or keywords" value={query} onChange={e => { setQuery(e.target.value); clearSelection(); }} /></label>
-      <label>Source type<select disabled={!ready} value={kind} onChange={e => { setKind(e.target.value); clearSelection(); }}><option value="">All sources</option><option value="policy">Payer policies</option><option value="code">Denial codes</option></select></label>
-      <label>Denial type<select disabled={!ready} value={category} onChange={e => { setCategory(e.target.value); clearSelection(); }}><option value="">All denial types</option>{categories.map(key => <option key={key} value={key}>{categoryLabel(key)}</option>)}</select></label>
-    </div>
-    <div className="rules-spread">
+    <div className="rules-navigation">
+      <div className="rules-filters" role="search" aria-label="Find a reference">
+        <label>Search references<input ref={searchRef} name="reference-search" disabled={!ready} type="search" placeholder="Code, citation ID, or keywords" value={query} onChange={e => { setQuery(e.target.value); clearSelection(); }} /></label>
+        <label>Source type<select name="source-type" disabled={!ready} value={kind} onChange={e => { setKind(e.target.value); clearSelection(); }}><option value="">All sources</option><option value="policy">Payer policies</option><option value="code">Denial codes</option></select></label>
+        <label>Denial type<select name="denial-type" disabled={!ready} value={category} onChange={e => { setCategory(e.target.value); clearSelection(); }}><option value="">All denial types</option>{categories.map(key => <option key={key} value={key}>{categoryLabel(key)}</option>)}</select></label>
+      </div>
       <section className="rules-index" aria-labelledby="rules-results">
         <div className="rules-index-header"><h2 id="rules-results">Source index</h2><span role="status">{results.length} {results.length === 1 ? "result" : "results"}</span></div>
         {results.length ? <ul className="rules-records">{results.map(r => <li key={r.id}><a href={`/rules?source=${encodeURIComponent(r.id)}`} onClick={e => openSource(e,r.id)} aria-current={r.id === current?.id ? "true" : undefined}>
-          <span className="rule-id">{r.id}</span><span><strong>{r.title}</strong><small>{kindLabel(r.kind)} · {categoryLabel(r.category)}</small></span>
+          <span className="rule-id">{r.id}</span><span><strong>{r.title}</strong><small><span>{kindLabel(r.kind)}</span><span>{categoryLabel(r.category)}</span></small></span>
         </a></li>)}</ul> : <div className="rules-empty"><p>No matching sources.</p><span>Try a shorter term or clear the filters.</span></div>}
         {hasFilters && <button className="rules-reset" type="button" onClick={resetFilters}>Clear filters</button>}
       </section>
-      <section className="rules-reader" aria-label="Selected source" tabIndex={-1} ref={detailRef}>
+    </div>
+    <section className="rules-reader" aria-label="Selected source" tabIndex={-1} ref={detailRef}>
         {current ? <>
-          <div className="rules-reader-heading"><span>{kindLabel(current.kind)}</span><a href={`/rules?source=${current.id}`} aria-label={`Permanent link to ${current.id}`}>[{current.id}]</a></div>
           <h2>{current.title}</h2>
-          <p className="rules-category">{categoryLabel(current.category)}{current.kind === "policy" && " · Fictional Northwind policy"}</p>
+          <div className="rules-reader-heading">
+            <div className="rules-category"><span>{kindLabel(current.kind)}</span><span>{categoryLabel(current.category)}</span>{current.kind === "policy" && <span>Fictional Northwind policy</span>}</div>
+            <a href={`/rules?source=${current.id}`} aria-label={`Permanent link to ${current.id}`}>[{current.id}]</a>
+          </div>
           <p className="rules-passage">{current.text}</p>
           {Boolean(current.requiredEvidence?.length) && <div className="rules-evidence"><h3>Required evidence</h3><ul>{current.requiredEvidence?.map(item => <li key={item}>{item}</li>)}</ul></div>}
           <div className="rules-attribution"><h3>Source</h3>{/^https?:\/\//.test(current.source) ? <><p>Counterfile’s plain-language code reference. See the official code list for its published wording.</p><a href={current.source} target="_blank" rel="noreferrer">{current.source}</a></> : <p>{current.source}</p>}</div>
         </> : <div className="rules-empty"><h2>{unknown ? "Source not found" : "No source selected"}</h2><p>{unknown ? `“${requested}” does not identify an indexed code or policy. Choose a source from the index.` : "A matching code or policy will appear here when you adjust your search."}</p></div>}
-      </section>
-    </div>
+    </section>
   </div>;
 }

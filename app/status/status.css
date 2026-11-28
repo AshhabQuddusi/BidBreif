@@ -1,0 +1,32 @@
+/* Hallmark · shape: app screen · genre: editorial · theme: Counterfile brand · redesign: full · scope: system status · signature: labeled service check register · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · used definition rows so service names and outcomes stay together */
+/* Hallmark · answered F6 · Service checks is a text heading and timestamps use tabular numerals in the value column */
+.status-register {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.6fr);
+  align-items: baseline;
+  gap: var(--space-md) var(--space-xl);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: var(--sheet);
+  padding: 0 var(--space-lg);
+}
+.status-register h2 { font-size: 1.5rem; padding-block: 20px; text-wrap: balance; }
+.status-register dl { min-width: 0; margin: 0; }
+.status-entry {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1fr);
+  gap: var(--space-xs) 20px;
+  padding-block: 20px;
+  overflow-wrap: anywhere;
+}
+.status-entry + .status-entry { border-top: 1px solid var(--line); }
+.status-entry dt { font-weight: 650; }
+.status-entry dd { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 48rem) {
+  .status-register { grid-template-columns: minmax(0, 1fr); gap: 0; padding-inline: var(--space-md); }
+  .status-register h2 { border-bottom: 1px solid var(--line); }
+}
+@media (max-width: 30rem) {
+  .status-entry { grid-template-columns: minmax(0, 1fr); }
+}

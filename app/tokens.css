@@ -1,0 +1,51 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/dm-sans-latin-wght-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  color-scheme: light;
+  --dark: #1c342c;
+  --dark-active: #30493e;
+  --dark-rule: #536c60;
+  --on-dark: #faf3e7;
+  --nav-text: #dcdfd4;
+  --brand-signal: #edb3a1;
+  --ink: #202b25;
+  --muted: #535c50;
+  --paper: #f3f0e7;
+  --sheet: #fcf9f0;
+  --soft: #ebe6d8;
+  --line: #d1cbb9;
+  --line-strong: #827c6d;
+  --accent: #8c303b;
+  --accent-hover: #70232e;
+  --accent-soft: #f1e0df;
+  --focus: #a93e50;
+  --success: #385942;
+  --success-soft: #e4ecde;
+  --warning: #6e4926;
+  --warning-soft: #f3e7d2;
+  --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --sans: "DM Sans", "Segoe UI", Arial, sans-serif;
+  --mono: Consolas, "Liberation Mono", monospace;
+  --print-face: Georgia, serif;
+  --content-width: 1280px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --dur-micro: 120ms;
+}

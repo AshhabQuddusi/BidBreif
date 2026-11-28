@@ -34,7 +34,7 @@ function showValue(packet: Packet, key: FieldKey): string {
 }
 function SourceText({ source }: { source: Source }) {
   return <><span className="source-id">[{source.id}]</span><h3>{source.title}</h3><blockquote>{source.text}</blockquote>
-    <small>{/^https?:\/\/[^\s]+$/.test(source.source) ? <a href={source.source} rel="noreferrer" target="_blank">Open source ↗</a> : source.source}</small></>;
+    <small>{/^https?:\/\/[^\s]+$/.test(source.source) ? <a href={source.source} rel="noreferrer" target="_blank">Open source</a> : source.source}</small></>;
 }
 
 type Props = {
@@ -144,11 +144,11 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
   return <>
     <div className="review-screen">
       <header className="page-heading review-heading">
-        <div><span className="folio">Case review</span><h1 tabIndex={-1} ref={titleRef}>{label}<span className="heading-period">.</span></h1>
+        <div><h1 tabIndex={-1} ref={titleRef}>{label}</h1>
           <p>{packet.category ? categories[packet.category] : "Category unconfirmed"} <span className="quiet-rule">/</span> {showValue(packet, "payer")}</p></div>
         <div className="review-actions">
-          <button type="button" className="button secondary" disabled={locked || checking} onClick={onIntake}>Change case</button>
-          <button type="button" className="button primary" disabled={locked || checking} onClick={() => onSave(canExport)}>{saved ? "Update saved case" : "Save to queue"}</button>
+          <button type="button" className="text-button" disabled={locked || checking} onClick={onIntake}>Change case</button>
+          <button type="button" className="button secondary" disabled={locked || checking} onClick={() => onSave(canExport)}>{saved ? "Update saved case" : "Save to queue"}</button>
         </div>
       </header>
       <div className="case-tabs" role="group" aria-label="Case sections">
@@ -171,7 +171,7 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
               : action?.kind === "confirm-records" ? <button type="button" className="button primary" disabled={locked} onClick={() => setTab("documents")}>Check flagged fields</button>
                 : <button type="button" className="button primary" disabled={locked || !action} onClick={downloadHandoff}>Download handoff</button>}
           sources={actionSources.length > 0 && <details className="docket-sources">
-            <summary>See sources for this action <span>{actionSources.map(source => source.id).join(" · ")}</span></summary>
+            <summary>See sources for this action <span>{actionSources.map(source => source.id).join(", ")}</span></summary>
             {actionSources.map(source => <article key={source.id} className="rule-source">
               <SourceText source={source} />
               {/^[RC]\d+$/.test(source.id) && <Link href={"/rules?source=" + encodeURIComponent(source.id)}>Read in Rules desk</Link>}
@@ -187,7 +187,8 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
               {action && (sourceHold || action.kind === "confirm-records") && <button type="button" className="button secondary" disabled={locked} onClick={downloadHandoff}>Download review notes</button>}
             </div>
           </section>
-          <section className="paper-section" ref={evidenceRef}><span className="folio">{missing ? `${missing} to collect` : "File inventory"}</span><h2>Attachment checklist</h2>
+          <section className="paper-section evidence-section" ref={evidenceRef}>
+            <div className="review-section-heading"><h2>Attachment checklist</h2><span>{missing ? `${missing} to collect` : "File inventory"}</span></div>
             {packet.evidence.length ? <ul className="evidence-list clerk-evidence">{packet.evidence.map(item => <li key={item.label}>
               <span className={"evidence-symbol " + (item.present ? "present" : "")} aria-hidden="true">{item.present ? "✓" : "!"}</span>
               <div><span>{item.label}</span><small>{item.present ? "Listed in the packet inventory" : "To collect"}</small>
@@ -221,14 +222,14 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
       </div>}
       {tab === "letter" && <div className="letter-view">
         <div className="letter-layout"><section className="letter-sheet">
-          <div className="letter-mast"><span className="folio">First-level appeal</span><span className="draft-stamp">{reviewed ? "Reviewed" : "Draft"}</span></div>
-          <h2>Appeal letter</h2><p className="letter-ref">{label} · {showValue(packet,"payer")}</p>
+          <div className="letter-mast"><h2>Appeal letter</h2><span className="draft-stamp">{reviewed ? "Reviewed" : "Draft"}</span></div>
+          <p className="letter-ref">First-level appeal for {label}, {showValue(packet,"payer")}</p>
           {edited === null ? <div className="letter-body">{letter.map((s,i) => <p key={i}>{s.text} {s.citations.map(id => <button type="button" key={id} className={`cite ${id === sourceId ? "selected" : ""}`} aria-label={`Show source ${id}`} onClick={() => selectSource(id)}>[{id}]</button>)}</p>)}</div>
           : <div className="letter-editor"><label htmlFor="letter-text">Edit the draft</label><p>Separate paragraphs with a blank line. Keep source IDs in square brackets.</p><textarea id="letter-text" rows={17} value={edited} disabled={checking} onChange={e => { setEdited(e.target.value); setIssues([]); }} /></div>}
           {issues.length > 0 && <div className="error-note" role="alert"><strong>Revision needs attention</strong><ul>{issues.map((issue,i) => <li key={i}>{issue}</li>)}</ul></div>}
           <div className="actions-wrap">{edited === null ? <button type="button" className="button secondary" onClick={() => { setEdited(letter.map(stamp).join("\n\n")); changeConfirmation(false); }}>Edit draft</button> :
             <><button type="button" className="button primary" onClick={checkEdits} disabled={checking}>{checking ? "Checking…" : "Verify revision"}</button><button type="button" className="text-button" disabled={checking} onClick={() => { setEdited(null); setIssues([]); setFeedback(""); }}>Discard edits</button></>}</div>
-        </section><aside className="citation-panel" ref={sourceRef} aria-live="polite"><span className="folio">Citation reader</span>
+        </section><aside className="citation-panel" ref={sourceRef} aria-live="polite"><h2>Citation reader</h2>
           {selected ? <SourceText source={selected} /> : <p>Choose a citation in the letter to inspect its source.</p>}
         </aside></div>
         <section className="paper-section export-section">
@@ -248,13 +249,13 @@ export function CaseReview({ packet, inputs, onCorrect, onIntake, active, locked
       </div>}
     </div>
     {active && <article className="print-packet">{canExport ? <>
-      <header><strong>Counterfile · Synthetic demonstration</strong><h1>{cover.title}</h1>
-        <p>{cover.claimRef} · {cover.payer} · Reviewed by {cover.reviewedBy}</p>
-        <p>Appeal deadline {dateLabel(cover.deadline)}{cover.sources.some(source => source.id === "D01") ? " [D01]" : ""} · as of {cover.asOf}</p>
+      <header><strong>Counterfile synthetic demonstration</strong><h1>{cover.title}</h1>
+        <p>{cover.claimRef}, {cover.payer}. Reviewed by {cover.reviewedBy}</p>
+        <p>Appeal deadline {dateLabel(cover.deadline)}{cover.sources.some(source => source.id === "D01") ? " [D01]" : ""} (as of {cover.asOf})</p>
       </header>
       <h2>Open items</h2>{cover.unresolved.length ? <ul>{cover.unresolved.map(item => <li key={item}>{item}</li>)}</ul> : <p>None recorded.</p>}
       <h2>Appeal letter</h2>{letter.map((statement,i) => <p key={i}>{stamp(statement)}</p>)}
-      <h2>Attachment checklist</h2><ul>{cover.evidence.map(item => <li key={item.label}>{item.present ? "Listed" : "Needed"} — {item.label}</li>)}</ul>
+      <h2>Attachment checklist</h2><ul>{cover.evidence.map(item => <li key={item.label}>{item.label} ({item.present ? "listed" : "needed"})</li>)}</ul>
       <h2>Source index</h2>{cover.sources.map(source => <div className="print-source" key={source.id}><h3>[{source.id}] {source.title}</h3><small>{source.source}</small><p>{source.text}</p></div>)}
     </> : <p>Review and confirm the appeal before printing the packet.</p>}</article>}
   </>;

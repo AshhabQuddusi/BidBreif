@@ -30,13 +30,13 @@ export function FieldDesk({ packet, held, confirmed, locked, onHold, onConfirm, 
   const selectField = (key: FieldKey) => { setSelected(key); setCorrection(null); };
 
   return <section className="field-desk" aria-labelledby="field-desk-title">
-    <header className="field-desk-heading"><div><span className="folio">Source verification</span><h2 id="field-desk-title">Check the extracted fields</h2></div>
+    <header className="field-desk-heading"><h2 id="field-desk-title">Check the extracted fields</h2>
       <button type="button" className="button secondary" disabled={locked} onClick={onCorrect}>Edit full documents</button>
     </header>
     <div className="field-split">
       <label className="field-picker">Field to verify
         <select value={selected} onChange={event => selectField(event.target.value as FieldKey)} disabled={locked}>
-          {ordered.map(key => <option key={key} value={key}>{fieldLabels[key]}{status(key) ? " · " + status(key) : ""}</option>)}
+          {ordered.map(key => <option key={key} value={key}>{fieldLabels[key]}{status(key) ? ` (${status(key)})` : ""}</option>)}
         </select>
       </label>
       <div className="field-index" role="group" aria-label="Fields">
@@ -45,8 +45,10 @@ export function FieldDesk({ packet, held, confirmed, locked, onHold, onConfirm, 
         </button>)}
       </div>
       <div className="field-inspector" aria-live="polite">
-        <h3>{fieldLabels[selected]}</h3>
-        <p className="field-reading"><span>Extracted value</span> <strong>{parsed}</strong></p>
+        <header className="field-inspector-heading">
+          <h3>{fieldLabels[selected]}</h3>
+          <p className="field-reading"><span>Extracted value</span> <strong>{parsed}</strong></p>
+        </header>
         {comparison && <div className="field-quotes deadline-compare">
           <p><span>Printed on the notice</span><strong>{comparison.printed}</strong></p>
           <p><span>Calculated using payer rule R07</span><strong>{comparison.calculated}</strong></p>

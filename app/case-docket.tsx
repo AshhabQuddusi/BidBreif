@@ -11,20 +11,22 @@ export function CaseDocket({
   const overdue = packet.daysRemaining !== null && packet.daysRemaining < 0;
 
   return <section className="case-docket" aria-labelledby="docket-action">
-    <div className="docket-tab"><span>Case brief</span><span className={"docket-stamp " + packet.outcome}>{outcomeLabel}</span></div>
     <div className="docket-body">
       <div className="docket-action">
-        <span className="folio">Next action</span>
+        <div className="docket-tab"><span>Next action</span><span className={"docket-stamp " + packet.outcome}>{outcomeLabel}</span></div>
         <h2 id="docket-action">{title}</h2>
         <p>{description}</p>
         <div className="docket-controls">{action}</div>
-        {sources}
       </div>
       <aside className={"docket-deadline" + (overdue ? " docket-overdue" : "")} aria-label="Appeal deadline">
-        <span className="folio">Appeal deadline</span>
+        <h3>Appeal deadline</h3>
         {packet.deadline ? <time dateTime={packet.deadline}>{deadlineLabel}</time> : <strong>Unconfirmed</strong>}
         <p>{deadlineNote}</p>
         <small>As of {packet.asOf}</small>
+        <dl className="docket-facts">
+          <div><dt>Denial code</dt><dd>{reason}</dd></div>
+          <div><dt>Billed amount</dt><dd>{amount}</dd></div>
+        </dl>
         {deadlineSource && <details className="deadline-source">
           <summary>See deadline calculation</summary>
           <p>{deadlineSource.text}</p>
@@ -32,9 +34,6 @@ export function CaseDocket({
         </details>}
       </aside>
     </div>
-    <dl className="docket-facts">
-      <div><dt>Denial code</dt><dd>{reason}</dd></div>
-      <div><dt>Billed amount</dt><dd>{amount}</dd></div>
-    </dl>
+    {sources}
   </section>;
 }

@@ -18,21 +18,23 @@ export default function GuidePage() {
           <track kind="captions" src="/guide/en.vtt" srcLang="en" label="English" default />
           <a href="/guide/counterfile-intro.mp4">Download the introduction video</a>
         </video>
+      </section>
+      <div className="guide-reading">
+        <section className="guide-steps" aria-labelledby="quick-start">
+          <div className="guide-section-heading"><h2 id="quick-start">Your first case</h2></div>
+          <ol>
+            <li><h3>Open a file</h3><p>In <strong>Sample casebook</strong>, select a file and choose <strong>Review sample case</strong>. For your own synthetic pair, choose <strong>Add documents</strong>.</p></li>
+            <li><h3>Check the decision</h3><p>Read the denial reason, deadline, and next action. Compare uncertain fields with the original documents.</p></li>
+            <li><h3>Review the packet</h3><p>Open each citation, check the attachments, and enter your name under <strong>Reviewed by</strong>. Confirm the review to copy, print, or download the draft.</p></li>
+          </ol>
+        </section>
         <details className="guide-transcript"><summary>Read the video transcript</summary>
           <p>Welcome to Counterfile. Start in the Sample casebook and open Prior authorization. For your own practice files, choose Add documents. Use the denial notice and claim form with the same claim reference.</p>
           <p>Read the reason, appeal deadline, and next action on the case brief. The authorization record is missing. After you locate it, record it as collected. Counterfile checks the draft again.</p>
           <p>Open the appeal letter. Select a reference to see the exact rule or source beside the draft. When you have checked the letter and attachments, enter your name and confirm the review. You can then download, print or copy the draft.</p>
           <p>Save the case to the queue. Use Edit details to add a clerk, a follow-up date or a note. Reopen the case from this browser to check it again. For other outcomes, follow the next action on the case brief.</p>
         </details>
-      </section>
-      <section className="guide-steps" aria-labelledby="quick-start">
-        <div className="guide-section-heading"><h2 id="quick-start">Your first case</h2></div>
-        <ol>
-          <li><h3>Open a file</h3><p>In <strong>Sample casebook</strong>, select a file and choose <strong>Review sample case</strong>. For your own synthetic pair, choose <strong>Add documents</strong>.</p></li>
-          <li><h3>Check the decision</h3><p>Read the denial reason, deadline, and next action. Compare uncertain fields with the original documents.</p></li>
-          <li><h3>Review the packet</h3><p>Open each citation, check the attachments, and enter your name under <strong>Reviewed by</strong>. Confirm the review to copy, print, or download the draft.</p></li>
-        </ol>
-      </section>
+      </div>
     </div>
     <section className="guide-practice" aria-labelledby="practice">
       <h2 id="practice">Try it with a sample</h2>

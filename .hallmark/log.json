@@ -1,0 +1,31 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "app",
+  "shape": "app screen",
+  "theme": "Counterfile brand",
+  "axes": "light/roman-serif/warm",
+  "hero": "claims intake",
+  "nav": "pine top bar",
+  "footer": "queue file marker",
+  "imagery": "paired excerpts from synthetic claim fixtures",
+  "photos": [],
+  "entry": "workbench casebook",
+  "fingerprint": "pine header, ruled register, two source excerpts",
+  "sections": [
+   "Workbench",
+   "Review",
+   "Queue",
+   "Rules desk",
+   "Quick start",
+   "Status"
+  ],
+  "signature": "Denial notice and claim form source excerpts side by side",
+  "waived": [
+   "72"
+  ],
+  "prompt": "Full Hallmark redesign of Counterfile",
+  "date": "2026-11-28"
+ }
+]
