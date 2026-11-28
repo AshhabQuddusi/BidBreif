@@ -1,5 +1,0 @@
-allowBuilds:
-  esbuild: true
-  sharp: false
-  '@tailwindcss/oxide': false
-  tesseract.js: false

@@ -1,10 +1,4 @@
 node_modules/
-.next/
-next-env.d.ts
-.vercel/
-.env*
-!.env.example
-*.tsbuildinfo
-coverage/
-public/readers/
 *.log
+.hallmark/shots/
+.env*

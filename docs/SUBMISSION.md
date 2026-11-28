@@ -1,0 +1,27 @@
+# BidBrief hackathon submission
+
+**Homingo Hack Days Edition 01 · LLM Apps · C1, The $15-an-hour expert.** BidBrief gives a small Indian supplier's clerk a way to do the first review of a government tender, then hand a source-linked checklist to a manager. [Official problem statements](https://hackathon.homingo.co.in/problem-statements#c1)
+
+## What to submit
+
+The submission window opens on **4 December 2026** and closes on **6 December 2026 at 11:59 p.m. IST**. Submit from the Homingo dashboard. For team entries the captain submits. [Homingo FAQ](https://hackathon.homingo.co.in/faq)
+
+1. Add the existing public GitHub repository. The README includes setup, what the app does, and the tools and models used. [BidBrief source repository](https://github.com/AshhabQuddusi/counterfile)
+2. Add a short demo video link showing the app working. Test the video link in a signed-out browser before submission.
+3. Optionally add the deployment and a short pitch deck. Use the deployment link after verifying that it opens the BidBrief screen for a signed-out viewer. [Existing project URL](https://counterfiles-dev.vercel.app/)
+
+The organisers list problem fit and impact, technical depth, reliability and evaluation, product experience, and demo and communication. [How Homingo judges and what to submit](https://hackathon.homingo.co.in/how-it-works)
+
+## Judge demo
+
+1. Introduce the user. A clerk at a fictional air-conditioning maintenance firm has been asked to identify what the firm needs to bid. Show the practice tender and its corrigendum in the app.
+2. Select **Review practice bid**. Show the mode beside the checklist. The hosted preview labels its recorded model run, and the local setup can demonstrate live inference. Open the tender deadline and the corrigendum deadline. Show the source lines for 7 December and 9 December and the notice asking a reviewer to confirm the applicable deadline.
+3. Open the GST and PAN requirement and show the original clause. Then open the model-suggested clause about signing authority. Show how the clerk can check its source and mark a document as available, missing, or needing clarification.
+4. Choose **Open items** and download the review brief. Open the file and point out the document references, evidence statuses and unresolved deadline. Explain that the manager decides whether to bid and files through the relevant procurement portal.
+5. End with the measured results from the labelled samples. Identify the engine used in the recording. Distinguish extraction measurements from a clerk timing study.
+
+## Measuring the handoff
+
+For machine evaluation, label requirements in advance, compare the returned categories and cited source locations with those labels, and record the results for text checks and model-assisted review separately. Include missed requirements, incorrect candidates and incorrect source citations.
+
+For a user test, give each volunteer two similarly sized synthetic tender packets with different requirements. Ask them to produce a shortlist of required documents, a submission date to verify and questions for a manager. Alternate which packet uses BidBrief and which uses a PDF viewer. Record elapsed time, correctly identified requirements, omissions, and whether the deadline difference was flagged. Report the sample size and the observed results. Use this study to measure whether BidBrief saves clerks time.

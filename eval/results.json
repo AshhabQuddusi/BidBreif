@@ -1,0 +1,300 @@
+{
+  "dataset": "synthetic Indian tender development passages",
+  "citationMethod": "Exact trimmed text at the claimed document, page and source line",
+  "classificationMethod": "Exact file/page/line/category match against authored gold",
+  "retrievalMethod": "Exact file/page/line match, independent of category",
+  "baseline": {
+    "allCases": {
+      "cases": 5,
+      "correct": 16,
+      "predicted": 16,
+      "expected": 29,
+      "precision": 1,
+      "recall": 0.552,
+      "locationPrecision": 1,
+      "locationRecall": 0.552,
+      "exactCitations": 16,
+      "correctDeadlineWarnings": 5,
+      "successfulModelBatches": 0,
+      "totalMilliseconds": 2
+    },
+    "development": {
+      "cases": 4,
+      "correct": 8,
+      "predicted": 8,
+      "expected": 20,
+      "precision": 1,
+      "recall": 0.4,
+      "locationPrecision": 1,
+      "locationRecall": 0.4,
+      "exactCitations": 8,
+      "correctDeadlineWarnings": 4,
+      "successfulModelBatches": 0,
+      "totalMilliseconds": 0
+    },
+    "cases": [
+      {
+        "id": "practice-hvac",
+        "set": "showcase",
+        "correct": 8,
+        "correctLocations": 8,
+        "predicted": 8,
+        "expected": 9,
+        "grounded": 8,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 0,
+        "modelSuggestions": [],
+        "milliseconds": 2,
+        "missed": [
+          "0:2:5:authority"
+        ],
+        "unexpected": []
+      },
+      {
+        "id": "library-supplies",
+        "set": "development",
+        "correct": 3,
+        "correctLocations": 3,
+        "predicted": 3,
+        "expected": 5,
+        "grounded": 3,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 0,
+        "modelSuggestions": [],
+        "milliseconds": 0,
+        "missed": [
+          "0:1:4:declaration",
+          "0:1:5:authority"
+        ],
+        "unexpected": []
+      },
+      {
+        "id": "solar-maintenance",
+        "set": "development",
+        "correct": 2,
+        "correctLocations": 2,
+        "predicted": 2,
+        "expected": 5,
+        "grounded": 2,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 0,
+        "modelSuggestions": [],
+        "milliseconds": 0,
+        "missed": [
+          "0:1:3:experience",
+          "0:1:4:turnover",
+          "0:1:5:format"
+        ],
+        "unexpected": []
+      },
+      {
+        "id": "water-filters",
+        "set": "development",
+        "correct": 2,
+        "correctLocations": 2,
+        "predicted": 2,
+        "expected": 4,
+        "grounded": 2,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 0,
+        "modelSuggestions": [],
+        "milliseconds": 0,
+        "missed": [
+          "0:1:2:registration",
+          "0:1:3:security"
+        ],
+        "unexpected": []
+      },
+      {
+        "id": "equipment-supply",
+        "set": "development",
+        "correct": 1,
+        "correctLocations": 1,
+        "predicted": 1,
+        "expected": 6,
+        "grounded": 1,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 0,
+        "modelSuggestions": [],
+        "milliseconds": 0,
+        "missed": [
+          "0:1:2:registration",
+          "0:1:3:experience",
+          "0:1:4:turnover",
+          "0:1:5:security",
+          "0:1:6:format"
+        ],
+        "unexpected": []
+      }
+    ]
+  },
+  "model": "Qwen3-0.6B",
+  "live": {
+    "allCases": {
+      "cases": 5,
+      "correct": 28,
+      "predicted": 29,
+      "expected": 29,
+      "precision": 0.966,
+      "recall": 0.966,
+      "locationPrecision": 1,
+      "locationRecall": 1,
+      "exactCitations": 29,
+      "correctDeadlineWarnings": 5,
+      "successfulModelBatches": 5,
+      "totalMilliseconds": 5714
+    },
+    "development": {
+      "cases": 4,
+      "correct": 19,
+      "predicted": 20,
+      "expected": 20,
+      "precision": 0.95,
+      "recall": 0.95,
+      "locationPrecision": 1,
+      "locationRecall": 1,
+      "exactCitations": 20,
+      "correctDeadlineWarnings": 4,
+      "successfulModelBatches": 4,
+      "totalMilliseconds": 5260
+    },
+    "cases": [
+      {
+        "id": "practice-hvac",
+        "set": "showcase",
+        "correct": 9,
+        "correctLocations": 9,
+        "predicted": 9,
+        "expected": 9,
+        "grounded": 9,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 1,
+        "modelSuggestions": [
+          {
+            "id": 10,
+            "kind": "authority"
+          }
+        ],
+        "milliseconds": 454,
+        "missed": [],
+        "unexpected": []
+      },
+      {
+        "id": "library-supplies",
+        "set": "development",
+        "correct": 4,
+        "correctLocations": 5,
+        "predicted": 5,
+        "expected": 5,
+        "grounded": 5,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 1,
+        "modelSuggestions": [
+          {
+            "id": 4,
+            "kind": "declaration"
+          },
+          {
+            "id": 5,
+            "kind": "security"
+          }
+        ],
+        "milliseconds": 801,
+        "missed": [
+          "0:1:5:authority"
+        ],
+        "unexpected": [
+          "0:1:5:security"
+        ]
+      },
+      {
+        "id": "solar-maintenance",
+        "set": "development",
+        "correct": 5,
+        "correctLocations": 5,
+        "predicted": 5,
+        "expected": 5,
+        "grounded": 5,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 1,
+        "modelSuggestions": [
+          {
+            "id": 3,
+            "kind": "experience"
+          },
+          {
+            "id": 4,
+            "kind": "turnover"
+          },
+          {
+            "id": 5,
+            "kind": "format"
+          }
+        ],
+        "milliseconds": 1178,
+        "missed": [],
+        "unexpected": []
+      },
+      {
+        "id": "water-filters",
+        "set": "development",
+        "correct": 4,
+        "correctLocations": 4,
+        "predicted": 4,
+        "expected": 4,
+        "grounded": 4,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 1,
+        "modelSuggestions": [
+          {
+            "id": 2,
+            "kind": "registration"
+          },
+          {
+            "id": 3,
+            "kind": "security"
+          }
+        ],
+        "milliseconds": 905,
+        "missed": [],
+        "unexpected": []
+      },
+      {
+        "id": "equipment-supply",
+        "set": "development",
+        "correct": 6,
+        "correctLocations": 6,
+        "predicted": 6,
+        "expected": 6,
+        "grounded": 6,
+        "deadlineWarningCorrect": true,
+        "modelRuns": 1,
+        "modelSuggestions": [
+          {
+            "id": 2,
+            "kind": "registration"
+          },
+          {
+            "id": 3,
+            "kind": "experience"
+          },
+          {
+            "id": 4,
+            "kind": "turnover"
+          },
+          {
+            "id": 5,
+            "kind": "security"
+          },
+          {
+            "id": 6,
+            "kind": "format"
+          }
+        ],
+        "milliseconds": 2376,
+        "missed": [],
+        "unexpected": []
+      }
+    ]
+  }
+}

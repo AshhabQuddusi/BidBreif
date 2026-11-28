@@ -1,103 +1,71 @@
-# Counterfile
+# BidBrief
 
-Counterfile helps a billing clerk turn a synthetic insurance denial into a first-level appeal with a source for each statement. Built for [Homingo Hack Days C1](https://hackathon.homingo.co.in/problem-statements#c1).
+BidBrief helps a clerk at a small Indian business turn a government tender and any corrigendum into a source-linked checklist for a manager to review before bidding.
 
-## Who it is for and when the task is finished
+Built for Homingo Hack Days, LLM Apps C1, **The $15-an-hour expert**. [Problem statement](https://hackathon.homingo.co.in/problem-statements#c1)
 
-- **User.** A clinic or outsourced billing clerk who has no specialist appeals training.
-- **One task.** Review a denied claim for the fictional Northwind Health payer and prepare a first-level appeal packet for a human reviewer.
-- **Done.** For an eligible sample, the reviewer can trace the denial reason, appeal deadline and letter statements to their sources, identify missing attachments, and copy or print after confirming review. Expired windows and confirmed inactive coverage produce a reason and next action without an appeal letter. Conflicting or unreadable records go to review.
+[Download the 55-second demo](docs/demo.mp4) to see a live local model run and the review brief export.
 
-The usability target is a review-ready packet in ten minutes. The human study will measure it.
+## The task
 
-![The Counterfile case brief showing the next action beside the appeal deadline](docs/counterfile-preview.png)
+- **User** — A clerk at a small supplier who has limited tender experience.
+- **One job** — Read a tender and its optional corrigendum, identify the paperwork and deadlines, and tell a manager what still needs checking.
+- **Finished** — The clerk has checked the checklist against the cited lines, marked available and missing evidence, and downloaded a brief with open items and any deadline differences. The manager decides whether to bid.
 
-## Try a case
-
-1. Open **Quick start** for the captioned walkthrough and practice links. In **Prior authorization**, the case brief shows the next action, the deadline calculation and its sources. The primary button opens the outstanding attachment.
-2. Try **Conflicting denial dates**. Select **Check flagged fields** to see the original source lines side by side. Confirm a supported value, correct its transcription or place it on hold. A correction reruns analysis. A hold blocks export and stays with a saved case.
-3. Collect the required evidence and open the appeal. Select **[R01]** to inspect the payer rule. Enter a reviewer name and confirm to export a reviewed packet with the letter, checklist, open items and source index. An incomplete evidence list keeps the export labelled as a draft.
-4. Use **Save to queue** to follow up later. In **Case queue**, assign a clerk, set a follow-up date, add a note or archive a case. Reopen a case to analyze its current documents.
-5. Try **Expired filing appeal** for a cited handoff. Search the **Rules desk** by adjustment code or denial category.
-
-**Add documents** accepts synthetic TXT, PDF, PNG and JPEG by file picker or drop. [Practice files](public/samples) are included. Samples use a fixed review date. A new case uses the current UTC date.
-
-Queue records and source text are stored in the browser that saved them. Reopening resumes the source documents and creates a fresh analysis when you run it. Export requires review of the current draft.
+The practice bid is a fictional HVAC maintenance tender influenced by a public IIT Dharwad tender. It includes Indian procurement examples like GST and PAN certificates, a CA-certified turnover statement with UDIN, and an EMD or exemption document. [Public eProcure listing](https://eprocure.gov.in/eprocure/app?component=%24DirectLink_0&page=FrontEndAdvancedSearchResult&service=direct&sp=SbTKECih8xvM9Apjy8DqmYA%3D%3D)
 
 ## Run locally
 
-Use Node.js 24 and pnpm 11. From the repository root:
+Use Node.js 22.12 or later and pnpm 11.25.
 
-~~~sh
+```sh
 pnpm install --frozen-lockfile
-pnpm dev
-~~~
+pnpm start
+```
 
-Open the local URL printed by Next.js. Local rules run without an API key. Build and dev commands copy the PDF and OCR workers and language data into the local public directory.
+Open [localhost:3260](http://127.0.0.1:3260) and select **Review practice bid**. To review your own documents, upload a selectable PDF or TXT file, or paste the text. The upload limit is 4 MB per file and 12 pages per PDF. For scanned PDFs, paste text from OCR. Use public or synthetic documents during the demo.
 
-~~~sh
+### Enable the local model
+
+Download llama.cpp build `b12833` with `llama-server` and the `Q4_K_M` GGUF quantization of Qwen3-0.6B. The model runs on your machine without an API key. [llama.cpp build b12833](https://github.com/ggml-org/llama.cpp/releases/tag/b12833) · [Qwen3-0.6B Q4_K_M weights](https://huggingface.co/bartowski/Qwen_Qwen3-0.6B-GGUF)
+
+Start llama.cpp in a separate terminal. Adjust the executable and weights paths to match your downloads.
+
+```sh
+llama-server --model /path/to/Qwen_Qwen3-0.6B-Q4_K_M.gguf --alias Qwen3-0.6B --host 127.0.0.1 --port 3261 --ctx-size 8192 --parallel 1 --threads 4 --n-gpu-layers 0 --reasoning off --no-webui --cors-origins localhost --no-cors-credentials
+```
+
+Set the model URL when starting BidBrief in PowerShell.
+
+```powershell
+$env:BIDBRIEF_MODEL_URL = 'http://127.0.0.1:3261'
+pnpm start
+```
+
+In bash or zsh, set the URL for the start command.
+
+```sh
+BIDBRIEF_MODEL_URL=http://127.0.0.1:3261 pnpm start
+```
+
+The hosted preview replays the recorded Qwen result for the exact practice documents and uses text checks for uploaded or pasted documents. You get the same behaviour locally when the model URL is unset. A local run with the model configured shows **Local LLM + text checks** in the result. If a configured call fails, the app keeps the text matches and reports that model review was interrupted. [BidBrief preview](https://counterfiles-dev.vercel.app/)
+
+## How it works
+
+PDF.js extracts text page by page. Text checks find labelled requirements and pass candidate prose lines to the configured model. The model returns source IDs and categories. BidBrief validates the IDs and quotes the selected text from the uploaded document, with the source file, page, and line number. If the tender and corrigendum give different deadlines, the brief includes both and asks the reviewer to confirm which one applies.
+
+- **AI tools** — OpenAI Codex supported implementation and testing. Qwen3-0.6B Q4_K_M classifies the candidate clauses via llama.cpp.
+- **Libraries and runtime** — PDF.js (`pdfjs-dist`), Node.js, and browser JavaScript.
+
+## Reproduce the evaluation
+
+```sh
 pnpm test
-pnpm typecheck
-pnpm build
 pnpm eval
-pnpm eval:report
-~~~
+```
 
-See the [release and demo guide](docs/DEMO.md) for Anthropic setup, Vercel and the submission checklist.
+In the bundled HVAC practice case, text checks returned eight items. A local Qwen run returned nine, including the signing-authority requirement on page 2, line 5 of the practice tender.
 
-The [pitch deck](docs/Counterfile-pitch.pdf) includes the workflow, evaluation and proposed pilot.
+Across five synthetic development cases, text checks found **16 of 29** annotated requirements. Text checks plus local Qwen found **29 of 29** with zero extra items, assigned **28 of 29** categories correctly, and reproduced all **29** cited source lines. All five expected deadline outcomes matched. The live calls took **5.7 seconds** total on the test machine. [Recorded benchmark](eval/results.json)
 
-## How analysis works
-
-~~~mermaid
-flowchart LR
-  U[Denial and claim] --> X[Extract and validate fields]
-  X --> T[Decode codes and retrieve policy]
-  T --> D[Calculate deadline and compare evidence]
-  D -->|Expired, inactive, or unresolved| H[Stop or refer for review]
-  D -->|Can proceed| L[Draft with source references]
-  L --> V[Verify and revise]
-  V --> R[Reviewer confirms and exports draft]
-~~~
-
-- **Intake.** PDF.js reads PDF text. Tesseract reads scans in the browser. The app blocks common phone and SSN patterns. Use fictional records only.
-- **Local rules.** The parser retains source lines. Code lookup and MiniSearch identify the denial category and applicable policy. Calendar arithmetic calculates the inclusive appeal deadline. A grounded template builds the letter and checklist.
-- **Live AI.** Haiku extracts typed fields with exact quotes. Sonnet calls the policy, code and deadline tools, then drafts with citations. A separate Sonnet request checks every indexed statement. Code checks references, values and missing attachment placeholders. One repair attempt precedes escalation to a reviewer.
-- **Review and export.** The draft connects each paragraph to its sources. The edit check accepts existing verified statements and complete cited source sentences. Human confirmation gates copying and printing. Counterfile never submits an appeal.
-
-## Evaluation
-
-48 generated packets cover six categories for one fictional payer. We used 36 development cases and kept 12 in a separate split until the parser fixes were ready.
-
-The expanded workflow adds a seventh category, bundling, and separates appeal, claim correction, payment reconciliation and specialist review. Six independent synthetic scope cases exercise these routes. Run `pnpm exec tsx evals/scope.ts`.
-
-The [browser intake suite](evals/ocr/README.md) passed five raw-document scenarios, including image-only PDFs, conflicting dates, mismatched claim references and an unreadable scan. The [recorded results](evals/ocr/results.json) include fixture hashes and expected outcomes.
-
-| Metric | Local result |
-|---|---:|
-| Exact field matches | 432/432 |
-| Correct denial category when known | 47/47 |
-| Applicable policy in top three | 46/46 |
-| Expected policy cited in draft | 40/40 |
-| Deadline and missing-evidence sets | 48/48 each |
-| Correct dispositions | 48/48 |
-| Held-out dispositions | 12/12 |
-| Adversarial outcomes | 10/10 |
-| Paragraphs passing mechanical citation checks | 280/280 |
-| Letters with a flagged number, identifier or attachment claim | 0/40 |
-
-The [report](evals/report.md) includes denominators, confusion matrix and scoring method. [Per-case results](evals/results.json) and [run history](evals/history/README.md) document baseline and final results. Source checks are mechanical. Human semantic review, live-provider performance, time savings and payment recovery remain unmeasured. The dataset shares a fixture generator.
-
-## Data, AI tools, models and libraries
-
-Northwind Health, its policies and all claim records are fictional. The official brief linked no claim dataset. The corpus paraphrases selected public [X12 CARC](https://x12.org/codes/claim-adjustment-reason-codes) and [X12 RARC](https://x12.org/codes/remittance-advice-remark-codes) entries. The 60-day appeal window applies to the fictional policy.
-
-- **Application.** Node.js, pnpm, Next.js, React, React DOM, TypeScript, Tailwind CSS, PostCSS, Zod and MiniSearch.
-- **Import.** PDF.js, Tesseract.js, Tesseract WASM and English trained data. ReportLab generated the example PDF. Poppler rendered PDFs for verification.
-- **Models.** Anthropic TypeScript SDK and Messages API, with [Claude Haiku 5.5 and Claude Sonnet 5.5](https://platform.claude.com/docs/en/models/overview). Local analysis makes zero provider calls.
-- **Checks and demo.** Vitest, tsx, Playwright, Chromium, Windows Speech Synthesis and FFmpeg.
-- **AI disclosure.** Codex assisted with implementation, synthetic data, tests, documentation and demo assets. See [DECISIONS.md](docs/DECISIONS.md).
-
-## Next validation
-
-The [clerk trial protocol](docs/CLERK-TRIAL.md) provides matched synthetic scans, counterbalanced assignments, a timed handoff task and a blank scorecard. Run it with three to five first-time users and report completion times, critical errors and assisted attempts.
+All 12 regression tests passed. Run `pnpm eval` with `BIDBRIEF_MODEL_URL` set to include the local model. These measurements reflect the development fixtures. Measuring clerk time and coverage across tender formats requires further testing. The judge demo and timing exercise are in the [submission notes](docs/SUBMISSION.md).

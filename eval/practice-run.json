@@ -1,0 +1,10 @@
+{
+  "model": "Qwen3-0.6B",
+  "inputSha256": "f3a1323c4a37b41bf1df08211fdb25df2b75bea7aff5edfa6c2ce0c6d674e5a4",
+  "suggestions": [
+    {
+      "id": 10,
+      "kind": "authority"
+    }
+  ]
+}

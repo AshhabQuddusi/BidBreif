@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Turn Indian tender documents into a checklist with a source for each requirement.">
+  <title>BidBrief | Tender desk</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the tender desk</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="/">BidBrief</a>
+      <span class="top-title">Tender desk</span>
+      <a class="top-link" href="#method">How it works</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="opening" aria-labelledby="heading">
+      <div>
+        <h1 id="heading">Check a tender before you bid.</h1>
+        <p>Build a requirement checklist, inspect the original clauses, and send a reviewer the open items.</p>
+      </div>
+      <div class="workflow">
+        <strong>From notice to review</strong>
+        <ol><li>Read the tender</li><li>Match the evidence</li><li>Export for review</li></ol>
+      </div>
+    </section>
+
+    <section class="intake" aria-labelledby="intake-heading">
+      <div class="intake-bar">
+        <h2 id="intake-heading">Documents</h2>
+        <div class="switch" role="group" aria-label="Document source">
+          <button id="sample-mode" type="button" aria-pressed="true">Practice bid</button>
+          <button id="upload-mode" type="button" aria-pressed="false">Own documents</button>
+        </div>
+      </div>
+      <div id="sample-panel" class="sample-panel">
+        <div>
+          <h3 id="sample-name">HVAC maintenance bid</h3>
+          <p class="muted">Synthetic tender and corrigendum for a fictional supplier exercise.</p>
+          <a id="sample-source" hidden target="_blank" rel="noopener noreferrer">View the public tender that inspired it</a>
+        </div>
+        <ul id="file-list" class="file-list" aria-label="Practice documents"></ul>
+      </div>
+      <div id="upload-panel" class="upload-panel" hidden>
+        <fieldset id="uploads">
+          <legend>Add a tender and an optional corrigendum</legend>
+          <div class="fields">
+            <div class="field-group">
+              <label for="tender-file">Tender file</label>
+              <input id="tender-file" type="file" accept=".pdf,.txt,application/pdf,text/plain">
+              <label for="tender-text">Tender text</label>
+              <textarea id="tender-text" rows="5" placeholder="Or paste the eligibility and submission clauses"></textarea>
+            </div>
+            <div class="field-group">
+              <label for="revision-file">Corrigendum file (optional)</label>
+              <input id="revision-file" type="file" accept=".pdf,.txt,application/pdf,text/plain">
+              <label for="revision-text">Corrigendum text (optional)</label>
+              <textarea id="revision-text" rows="5" placeholder="Or paste the changes from the buyer"></textarea>
+            </div>
+          </div>
+        </fieldset>
+        <p class="muted">Use public or synthetic text. A selectable PDF can have up to 12 pages. For scans, paste text from OCR.</p>
+      </div>
+      <div class="intake-actions">
+        <button id="analyze" class="primary" type="button" disabled>Review practice bid</button>
+        <span id="configuration" class="muted">Loading documents…</span>
+      </div>
+      <p id="notice" class="inline-notice" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <section id="review" class="review" aria-labelledby="review-heading" hidden>
+      <div class="review-top">
+        <div><p id="ref" class="muted"></p><h2 id="review-heading" tabindex="-1">Tender checklist</h2></div>
+        <button id="export" class="outline" type="button">Download review brief</button>
+      </div>
+      <div id="warnings" class="warnings"></div>
+      <div class="review-body">
+        <div class="register">
+          <div class="register-top">
+            <h3>Requirements</h3>
+            <label class="filter" for="filter">Show <select id="filter"><option value="all">All items</option><option value="open">Open items</option><option value="available">Evidence available</option></select></label>
+          </div>
+          <div class="report"><span id="counts" aria-live="polite"></span><span id="engine"></span></div>
+          <div class="table-label" aria-hidden="true"><span>Clause</span><span>Evidence status</span></div>
+          <ul id="requirements" class="requirements"></ul>
+          <p id="empty" class="empty" hidden></p>
+        </div>
+        <aside id="source" class="source-desk" aria-labelledby="source-heading">
+          <h3 id="source-heading" tabindex="-1">Source page</h3>
+          <p id="source-meta" class="source-meta">Select a requirement to inspect its source.</p>
+          <div id="source-page" class="source-page" tabindex="0" aria-label="Extracted source page"></div>
+        </aside>
+      </div>
+    </section>
+    <details id="method" class="method">
+      <summary>How BidBrief checks a tender</summary>
+      <p>Text checks find labelled requirements. When configured, the local language model also identifies obligations phrased in prose. The practice bid can replay a recorded model run. Each item points to its extracted source line. A reviewer checks the full tender, current notices, and supporting documents before filing.</p>
+    </details>
+    <noscript><p>Enable JavaScript to review documents and manage the checklist.</p></noscript>
+  </main>
+</body>
+</html>
