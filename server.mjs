@@ -22,7 +22,11 @@ const server = createServer(async (request, response) => {
       });
       return response.end(body);
     }
-    const options = { method: request.method, headers: request.headers };
+    const disconnected = new AbortController();
+    response.once("close", () => {
+      if (!response.writableEnded) disconnected.abort();
+    });
+    const options = { method: request.method, headers: request.headers, signal: disconnected.signal };
     if (request.method === "POST") Object.assign(options, { body: Readable.toWeb(request), duplex: "half" });
     const result = await handleApi(new Request(url, options));
     response.writeHead(result.status, Object.fromEntries(result.headers));

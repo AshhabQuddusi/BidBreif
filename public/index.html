@@ -47,23 +47,43 @@
       </div>
       <div id="upload-panel" class="upload-panel" hidden>
         <fieldset id="uploads">
-          <legend>Add a tender and an optional corrigendum</legend>
-          <div class="fields">
-            <div class="field-group">
-              <label for="tender-file">Tender file</label>
-              <input id="tender-file" type="file" accept=".pdf,.txt,application/pdf,text/plain">
-              <label for="tender-text">Tender text</label>
-              <textarea id="tender-text" rows="5" placeholder="Or paste the eligibility and submission clauses"></textarea>
-            </div>
-            <div class="field-group">
-              <label for="revision-file">Corrigendum file (optional)</label>
-              <input id="revision-file" type="file" accept=".pdf,.txt,application/pdf,text/plain">
-              <label for="revision-text">Corrigendum text (optional)</label>
-              <textarea id="revision-text" rows="5" placeholder="Or paste the changes from the buyer"></textarea>
+          <legend>Add a tender and up to three corrigenda</legend>
+          <div id="document-list" class="fields">
+            <div class="field-group" data-document>
+              <div class="document-heading"><h3 data-document-title>Tender</h3></div>
+              <label class="document-method" for="tender-method">Tender input
+                <select id="tender-method" data-method><option value="file">Upload a file</option><option value="paste">Paste text</option></select>
+              </label>
+              <div class="field-group" data-input="file">
+                <label for="tender-file">Tender file</label>
+                <input id="tender-file" type="file" accept=".pdf,.txt,application/pdf,text/plain">
+              </div>
+              <div class="field-group" data-input="paste" hidden>
+                <label for="tender-text">Tender text</label>
+                <textarea id="tender-text" rows="5" placeholder="Paste the eligibility and submission clauses"></textarea>
+              </div>
             </div>
           </div>
+          <template id="corrigendum-template">
+            <div class="field-group" data-document>
+              <div class="document-heading">
+                <h3 data-document-title></h3>
+                <button class="outline" type="button" data-remove>Remove</button>
+              </div>
+              <label class="document-method"><span data-method-label>Input</span>
+                <select data-method><option value="file">Upload a file</option><option value="paste">Paste text</option></select>
+              </label>
+              <label class="field-group" data-input="file"><span data-file-label>File</span>
+                <input type="file" accept=".pdf,.txt,application/pdf,text/plain">
+              </label>
+              <label class="field-group" data-input="paste" hidden><span data-text-label>Text</span>
+                <textarea rows="5" placeholder="Paste the changes from the buyer"></textarea>
+              </label>
+            </div>
+          </template>
+          <button id="add-corrigendum" class="outline add-corrigendum" type="button">Add corrigendum</button>
         </fieldset>
-        <p class="muted">Use public or synthetic text. A selectable PDF can have up to 12 pages. For scans, paste text from OCR.</p>
+        <p class="muted">Use public or synthetic text. Add corrigenda in publication order, oldest first. A PDF can have up to 12 pages and be 4 MB or less. For scans, paste text from OCR.</p>
       </div>
       <div class="intake-actions">
         <button id="analyze" class="primary" type="button" disabled>Review practice bid</button>
@@ -77,7 +97,35 @@
         <div><p id="ref" class="muted"></p><h2 id="review-heading" tabindex="-1">Tender checklist</h2></div>
         <button id="export" class="outline" type="button">Download review brief</button>
       </div>
+      <p id="stale-review" class="warnings" role="status" hidden>These results belong to earlier inputs. Analyze the current documents before downloading a brief.</p>
       <div id="warnings" class="warnings"></div>
+      <details id="coverage" class="coverage" hidden>
+        <summary>Document coverage</summary>
+        <ul id="coverage-files"></ul>
+      </details>
+      <section id="deadline-review" class="deadline-review" aria-labelledby="deadline-heading" hidden>
+        <div class="document-heading">
+          <h3 id="deadline-heading">Submission deadline</h3>
+          <strong id="deadline-state" class="deadline-state" role="status"></strong>
+        </div>
+        <div id="deadline-sources" class="deadline-sources"></div>
+        <p id="deadline-no-choice" class="muted" hidden>Add a readable submission deadline from the official notice and analyze again.</p>
+        <form id="deadline-form">
+          <fieldset id="deadline-controls">
+            <legend>Confirm the deadline after checking the official notice.</legend>
+            <div class="field-group">
+              <label for="deadline-choice">Date and source</label>
+              <select id="deadline-choice" required></select>
+              <label for="deadline-note">Reviewer note</label>
+              <textarea id="deadline-note" rows="2" maxlength="500" required placeholder="Which buyer notice did you check?"></textarea>
+            </div>
+            <div class="deadline-actions">
+              <button class="outline" type="submit">Confirm deadline</button>
+              <button id="clear-deadline" class="outline" type="button" hidden>Clear confirmation</button>
+            </div>
+          </fieldset>
+        </form>
+      </section>
       <div class="review-body">
         <div class="register">
           <div class="register-top">
@@ -90,7 +138,7 @@
           <p id="empty" class="empty" hidden></p>
         </div>
         <aside id="source" class="source-desk" aria-labelledby="source-heading">
-          <h3 id="source-heading" tabindex="-1">Source page</h3>
+          <h3 id="source-heading" tabindex="-1">Extracted source text</h3>
           <p id="source-meta" class="source-meta">Select a requirement to inspect its source.</p>
           <div id="source-page" class="source-page" tabindex="0" aria-label="Extracted source page"></div>
         </aside>

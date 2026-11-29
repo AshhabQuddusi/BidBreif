@@ -81,3 +81,20 @@ test("falls back to labelled items and a review note when the local model is una
   assert.deepEqual(result.items, baseline.items);
   assert.ok(result.notes.some(note => note.includes("interrupted")));
 });
+
+test("recognizes explicit evidence in numbered tender clauses with complete citations", async () => {
+  const pages = [[
+    "iv. Demand Draft of tender cost including GST &",
+    "Earnest Money Deposit (EMD) for Rs 12,000.",
+    "v. Copy of PAN card.",
+    "vi. Copy of GST Registration Certificate.",
+    "vii. Bidder should have minimum 3 years’ experience in similar work.",
+    "viii. Average annual turnover over three years shall meet the stated threshold.",
+    "ix. The bids should be sealed in two separate",
+    "covers as under:",
+  ].join("\n")];
+  const result = await analyzeTender([{ name: "Tender checklist", pages }]);
+  assert.deepEqual(result.items.map(item => item.kind), ["security", "registration", "registration", "experience", "turnover", "format"]);
+  assert.equal(result.items[0].lineEnd, 2);
+  assert.equal(result.items.at(-1).lineEnd, 8);
+});

@@ -1,6 +1,6 @@
 {
   "dataset": "synthetic Indian tender development passages",
-  "citationMethod": "Exact trimmed text at the claimed document, page and source line",
+  "citationMethod": "Exact trimmed text at the claimed document, page and source line range",
   "classificationMethod": "Exact file/page/line/category match against authored gold",
   "retrievalMethod": "Exact file/page/line match, independent of category",
   "baseline": {
@@ -16,7 +16,7 @@
       "exactCitations": 16,
       "correctDeadlineWarnings": 5,
       "successfulModelBatches": 0,
-      "totalMilliseconds": 2
+      "totalMilliseconds": 14
     },
     "development": {
       "cases": 4,
@@ -43,8 +43,12 @@
         "grounded": 8,
         "deadlineWarningCorrect": true,
         "modelRuns": 0,
+        "modelCoverage": {
+          "candidates": 1,
+          "reviewed": 0
+        },
         "modelSuggestions": [],
-        "milliseconds": 2,
+        "milliseconds": 14,
         "missed": [
           "0:2:5:authority"
         ],
@@ -60,6 +64,10 @@
         "grounded": 3,
         "deadlineWarningCorrect": true,
         "modelRuns": 0,
+        "modelCoverage": {
+          "candidates": 2,
+          "reviewed": 0
+        },
         "modelSuggestions": [],
         "milliseconds": 0,
         "missed": [
@@ -78,6 +86,10 @@
         "grounded": 2,
         "deadlineWarningCorrect": true,
         "modelRuns": 0,
+        "modelCoverage": {
+          "candidates": 3,
+          "reviewed": 0
+        },
         "modelSuggestions": [],
         "milliseconds": 0,
         "missed": [
@@ -97,6 +109,10 @@
         "grounded": 2,
         "deadlineWarningCorrect": true,
         "modelRuns": 0,
+        "modelCoverage": {
+          "candidates": 2,
+          "reviewed": 0
+        },
         "modelSuggestions": [],
         "milliseconds": 0,
         "missed": [
@@ -115,6 +131,10 @@
         "grounded": 1,
         "deadlineWarningCorrect": true,
         "modelRuns": 0,
+        "modelCoverage": {
+          "candidates": 6,
+          "reviewed": 0
+        },
         "modelSuggestions": [],
         "milliseconds": 0,
         "missed": [
@@ -142,7 +162,7 @@
       "exactCitations": 29,
       "correctDeadlineWarnings": 5,
       "successfulModelBatches": 5,
-      "totalMilliseconds": 5714
+      "totalMilliseconds": 6415
     },
     "development": {
       "cases": 4,
@@ -156,7 +176,7 @@
       "exactCitations": 20,
       "correctDeadlineWarnings": 4,
       "successfulModelBatches": 4,
-      "totalMilliseconds": 5260
+      "totalMilliseconds": 5828
     },
     "cases": [
       {
@@ -169,13 +189,17 @@
         "grounded": 9,
         "deadlineWarningCorrect": true,
         "modelRuns": 1,
+        "modelCoverage": {
+          "candidates": 1,
+          "reviewed": 1
+        },
         "modelSuggestions": [
           {
             "id": 10,
             "kind": "authority"
           }
         ],
-        "milliseconds": 454,
+        "milliseconds": 587,
         "missed": [],
         "unexpected": []
       },
@@ -189,6 +213,10 @@
         "grounded": 5,
         "deadlineWarningCorrect": true,
         "modelRuns": 1,
+        "modelCoverage": {
+          "candidates": 2,
+          "reviewed": 2
+        },
         "modelSuggestions": [
           {
             "id": 4,
@@ -199,7 +227,7 @@
             "kind": "security"
           }
         ],
-        "milliseconds": 801,
+        "milliseconds": 1060,
         "missed": [
           "0:1:5:authority"
         ],
@@ -217,6 +245,10 @@
         "grounded": 5,
         "deadlineWarningCorrect": true,
         "modelRuns": 1,
+        "modelCoverage": {
+          "candidates": 3,
+          "reviewed": 3
+        },
         "modelSuggestions": [
           {
             "id": 3,
@@ -231,7 +263,7 @@
             "kind": "format"
           }
         ],
-        "milliseconds": 1178,
+        "milliseconds": 1436,
         "missed": [],
         "unexpected": []
       },
@@ -245,6 +277,10 @@
         "grounded": 4,
         "deadlineWarningCorrect": true,
         "modelRuns": 1,
+        "modelCoverage": {
+          "candidates": 2,
+          "reviewed": 2
+        },
         "modelSuggestions": [
           {
             "id": 2,
@@ -255,7 +291,7 @@
             "kind": "security"
           }
         ],
-        "milliseconds": 905,
+        "milliseconds": 1110,
         "missed": [],
         "unexpected": []
       },
@@ -269,6 +305,10 @@
         "grounded": 6,
         "deadlineWarningCorrect": true,
         "modelRuns": 1,
+        "modelCoverage": {
+          "candidates": 6,
+          "reviewed": 6
+        },
         "modelSuggestions": [
           {
             "id": 2,
@@ -291,7 +331,7 @@
             "kind": "format"
           }
         ],
-        "milliseconds": 2376,
+        "milliseconds": 2222,
         "missed": [],
         "unexpected": []
       }

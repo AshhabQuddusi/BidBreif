@@ -37,3 +37,28 @@ test("analyzes pasted tender text without a connection to a model", async () => 
   assert.equal(result.items.length, 1);
   assert.equal(result.items[0].excerpt, "Registration: Supply your GST certificate.");
 });
+
+test("reports unreadable pages and accepts three amendments, in source order", async () => {
+  const result = await analyze([
+    { name: "Tender", pages: ["Bid submission deadline: 7 December 2026, 13:00 IST.", "", "Registration: Attach the GST certificate."] },
+    { name: "Amendment 1", pages: ["Revised bid submission deadline: 9 December 2026, 13:00 IST."] },
+    { name: "Amendment 2", pages: ["Revised bid submission deadline: 10 December 2026, 13:00 IST."] },
+    { name: "Amendment 3", pages: ["Revised bid submission deadline: 11 December 2026, 13:00 IST."] },
+  ]);
+  assert.deepEqual(result.coverage.map(({ name, unreadable }) => [name, unreadable]), [
+    ["Tender", [2]], ["Amendment 1", []], ["Amendment 2", []], ["Amendment 3", []],
+  ]);
+  assert.equal(result.items.find(item => item.kind === "registration").page, 3);
+  assert.equal(result.deadlineConflict, true);
+});
+
+test("rejects oversized and unreadable PDF uploads with distinct statuses", async () => {
+  const badPdf = new Request("http://localhost/api/pdf", {
+    method: "POST", headers: { "Content-Type": "application/pdf" }, body: "not a PDF",
+  });
+  const oversized = new Request("http://localhost/api/pdf", {
+    method: "POST", headers: { "Content-Type": "application/pdf", "Content-Length": "4194305" }, body: "large",
+  });
+  assert.equal((await handleApi(badPdf)).status, 422);
+  assert.equal((await handleApi(oversized)).status, 413);
+});

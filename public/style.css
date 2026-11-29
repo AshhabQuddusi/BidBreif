@@ -91,9 +91,14 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; line-h
 .upload-panel legend { margin-bottom: var(--space-sm); font-weight: 650; }
 .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
 .field-group { display: grid; min-width: 0; gap: var(--space-xs); }
+.fields > .field-group { align-content: start; border: 1px solid var(--line); padding: var(--space-md); }
+.document-heading { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; }
+.document-heading h3 { font-size: 19px; }
+.document-method { display: grid; gap: var(--space-xs); }
 .field-group label { font-size: 14px; font-weight: 650; }
 .field-group :is(textarea, input) { width: 100%; border: 1px solid var(--control-line); background: var(--sheet); padding: var(--space-xs); }
 .field-group textarea { resize: vertical; }
+.add-corrigendum { margin-top: var(--space-md); }
 .upload-panel p { margin-top: var(--space-sm); }
 .inline-notice { padding: var(--space-sm) var(--space-lg); border-top: 1px solid var(--line); font-size: 14px; }
 .inline-notice[data-error="true"], .warnings { color: var(--warning); background: var(--marked); }
@@ -104,6 +109,25 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; line-h
 .warnings:empty { display: none; }
 .warnings { padding: var(--space-sm) var(--space-md); margin-bottom: var(--space-md); }
 .warnings p + p { margin-top: var(--space-xs); }
+.coverage, .deadline-review { padding: var(--space-md); border: 1px solid var(--line); margin-bottom: var(--space-md); background: var(--sheet); }
+.coverage summary, .deadline-review legend { font-weight: 650; }
+.coverage ul { padding-inline-start: var(--space-lg); margin-block-start: var(--space-xs); }
+.coverage li + li { margin-top: var(--space-xs); }
+.deadline-state { color: var(--warning); background: var(--marked); font-size: 14px; padding: 4px var(--space-xs); }
+.deadline-review[data-resolved="true"] .deadline-state { color: var(--dark); background: var(--quiet); }
+.deadline-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-block: var(--space-sm); }
+.deadline-sources:empty { display: none; }
+.deadline-source { border: 1px solid var(--line); padding: var(--space-sm); min-width: 0; }
+.deadline-source h4 { margin: 0 0 var(--space-xs); font-size: 14px; overflow-wrap: anywhere; }
+.deadline-source ul { list-style: none; padding: 0; }
+.deadline-source li { display: flex; flex-wrap: wrap; row-gap: 4px; column-gap: var(--space-xs); padding-block: 4px; }
+.deadline-source li span { color: var(--muted); }
+.deadline-source blockquote { margin-top: var(--space-xs); padding-top: var(--space-xs); border-top: 1px solid var(--line); color: var(--muted); white-space: pre-wrap; overflow-wrap: anywhere; }
+.deadline-review fieldset { border: 0; padding: 0; margin: var(--space-sm) 0 0; min-width: 0; }
+.deadline-review legend { margin-bottom: var(--space-xs); }
+.deadline-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block-start: var(--space-sm); }
+.deadline-row-state { color: var(--muted); font-size: 14px; padding-block: var(--space-xs); }
+#deadline-no-choice { margin-block-start: var(--space-sm); }
 .review-body { display: grid; align-items: start; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
 .register { border: 1px solid var(--line); background: var(--sheet); min-width: 0; }
 .register-top, .report, .table-label { padding: var(--space-xs) var(--space-md); }
@@ -139,7 +163,7 @@ select { min-height: 44px; width: auto; max-width: 100%; border: 1px solid var(-
   .top-inner { gap: var(--space-sm); }
   .top-title { display: none; }
   .opening h1 { font-size: 38px; }
-  .sample-panel, .fields { grid-template-columns: minmax(0, 1fr); }
+  .sample-panel, .fields, .deadline-sources { grid-template-columns: minmax(0, 1fr); }
   .intake-bar, .intake-actions, .sample-panel, .upload-panel, .source-desk { padding-inline: var(--space-md); }
   .review-top h2 { font-size: 27px; }
   .requirements li { grid-template-columns: minmax(0, 1fr) minmax(0, 8rem); }

@@ -2,7 +2,7 @@ import { analyzeTender } from "../lib/analyze.mjs";
 import { defaultModel, localClassifier } from "../lib/model.mjs";
 import { fixtures } from "./fixtures.mjs";
 
-function score(fixture, { items, deadlineConflict, modelRuns }, milliseconds) {
+function score(fixture, { items, deadlineConflict, modelRuns, modelCoverage }, milliseconds) {
   const gold = new Set(fixture.gold.map(tuple => tuple.join(":")));
   const goldLocations = new Set(fixture.gold.map(tuple => tuple.slice(0, 3).join(":")));
   const predictions = items.map(item => [item.file, item.page, item.line, item.kind].join(":"));
@@ -10,8 +10,9 @@ function score(fixture, { items, deadlineConflict, modelRuns }, milliseconds) {
   const correctLocations = items.filter(item => goldLocations.has([item.file, item.page, item.line].join(":"))).length;
   const grounded = items.filter(item => {
     const file = fixture.documents[item.file];
+    const lines = file?.pages[item.page - 1]?.split(/\r?\n/);
     return file?.name === item.document &&
-      file.pages[item.page - 1]?.split(/\r?\n/)[item.line - 1]?.trim() === item.excerpt;
+      lines?.slice(item.line - 1, item.lineEnd ?? item.line).map(line => line.trim()).join("\n") === item.excerpt;
   }).length;
   return {
     id: fixture.id,
@@ -23,6 +24,7 @@ function score(fixture, { items, deadlineConflict, modelRuns }, milliseconds) {
     grounded,
     deadlineWarningCorrect: deadlineConflict === fixture.deadlineConflict,
     modelRuns,
+    modelCoverage,
     modelSuggestions: items.filter(item => item.origin === "Model suggestion").map(({ id, kind }) => ({ id, kind })),
     milliseconds: Math.round(milliseconds),
     missed: [...gold].filter(key => !predictions.includes(key)),
@@ -63,10 +65,13 @@ const baseline = await run();
 const live = base ? await run(localClassifier(base, model)) : null;
 console.log(JSON.stringify({
   dataset: "synthetic Indian tender development passages",
-  citationMethod: "Exact trimmed text at the claimed document, page and source line",
+  citationMethod: "Exact trimmed text at the claimed document, page and source line range",
   classificationMethod: "Exact file/page/line/category match against authored gold",
   retrievalMethod: "Exact file/page/line match, independent of category",
   baseline,
   ...(live ? { model, live } : { model: null, note: "Set BIDBRIEF_MODEL_URL to evaluate the local model." }),
 }, null, 2));
-if (live && live.allCases.successfulModelBatches === 0) process.exitCode = 1;
+if (live && (live.allCases.successfulModelBatches === 0 ||
+    live.cases.some(({ modelCoverage }) => modelCoverage.reviewed < modelCoverage.candidates))) {
+  process.exitCode = 1;
+}
