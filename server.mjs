@@ -2,19 +2,27 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { handleApi } from "./lib/http.mjs";
+import { languages } from "./public/i18n.mjs";
 
 const assets = {
   "/": ["index.html", "text/html; charset=utf-8"],
   "/style.css": ["style.css", "text/css; charset=utf-8"],
   "/app.mjs": ["app.mjs", "text/javascript; charset=utf-8"],
+  "/i18n.mjs": ["i18n.mjs", "text/javascript; charset=utf-8"],
+  ...Object.fromEntries(Object.keys(languages).map(code => {
+    const name = "locales/" + code + ".mjs";
+    return ["/" + name, [name, "text/javascript; charset=utf-8"]];
+  })),
 };
 
 const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url ?? "/", "http://" + (request.headers.host || "localhost"));
     const path = url.pathname;
-    if (request.method === "GET" && Object.hasOwn(assets, path)) {
-      const [name, mime] = assets[path];
+    const asset = Object.hasOwn(assets, path) ? assets[path] :
+      /^\/fonts\/[a-z-]+\.woff2$/.test(path) ? [path.slice(1), "font/woff2"] : null;
+    if (request.method === "GET" && asset) {
+      const [name, mime] = asset;
       const body = await readFile(new URL("./public/" + name, import.meta.url));
       response.writeHead(200, {
         "Content-Type": mime, "X-Content-Type-Options": "nosniff",

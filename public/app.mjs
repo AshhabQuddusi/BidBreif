@@ -1,12 +1,12 @@
+import { currentLanguage, languages, t, useLanguage } from "./i18n.mjs";
+
 const $ = id => document.getElementById(id);
-const statuses = {
-  unreviewed: "Unreviewed",
-  available: "Evidence available",
-  missing: "Missing evidence",
-  clarification: "Needs clarification",
-};
+const statuses = ["unreviewed", "available", "missing", "clarification"];
+const dateLabels = { Original: "oldDate", Revised: "newDate", Stated: "listedDate" };
+const isolate = value => "\u2068" + value + "\u2069";
 
 let practice;
+let startupFailed = false;
 let mode = "sample";
 let activeRun;
 let review;
@@ -15,6 +15,9 @@ let documents;
 let activeId;
 let deadlineChoices = [];
 let deadlineConfirmation;
+let notice;
+let speech;
+let audioUnavailable = false;
 const checked = new Map();
 
 function el(tag, text, className) {
@@ -24,20 +27,37 @@ function el(tag, text, className) {
   return node;
 }
 
-async function request(url, options) {
-  const response = await fetch(url, options);
-  const data = response.headers.get("content-type")?.includes("application/json") ? await response.json() : null;
-  if (!response.ok || !data) throw new Error(data?.error || (response.status === 413
-    ? "The upload was too large. Choose a smaller file and try again."
-    : "The tender service did not finish the request. Try again."));
-  return data;
+class DeskError extends Error {
+  constructor(key, values) {
+    super(key);
+    this.key = key;
+    this.values = values;
+  }
 }
 
-function message(text, error = false) {
-  const notice = $("notice");
-  notice.dataset.error = String(error);
-  notice.textContent = text;
-  notice.hidden = !text;
+async function request(url, options) {
+  const response = await fetch(url, options);
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+    const key = error?.code === "pageLimit" ? "fileHelp" :
+      error?.code === "textLimit" ? "textLimit" :
+      response.status === 413 ? "tooLarge" :
+      response.status === 422 && url === "/api/pdf" ? "scan" :
+      response.status === 429 ? "retry" : "failed";
+    throw new DeskError(key);
+  }
+  return response.json();
+}
+
+function renderNotice() {
+  if (notice) $("notice").textContent = t(notice.key, notice.values);
+  $("notice").dataset.error = String(Boolean(notice?.error));
+  $("notice").hidden = !notice;
+}
+
+function message(key, error = false, values) {
+  notice = key ? { key, error, values } : undefined;
+  renderNotice();
 }
 
 function updateIntake() {
@@ -47,11 +67,9 @@ function updateIntake() {
   $("sample-mode").setAttribute("aria-pressed", String(mode === "sample"));
   $("upload-mode").setAttribute("aria-pressed", String(mode === "upload"));
   $("analyze").disabled = busy || !practice;
-  $("analyze").textContent = busy ? "Reading tender…" : mode === "sample" ? "Review practice bid" : "Analyze documents";
-  if (practice) {
-    $("configuration").textContent = practice.model ? `Local model configured: ${practice.model}` :
-      mode === "sample" && practice.recordedModel ? `Recorded ${practice.recordedModel} practice run` : "Text checks available";
-  }
+  $("analyze").textContent = t(busy ? "read" : mode === "sample" ? "runPractice" : "runOwn");
+  $("configuration").hidden = Boolean(practice) || startupFailed;
+  $("configuration").textContent = t("loading");
 }
 
 function setMode(next) {
@@ -71,7 +89,7 @@ function invalidateReview() {
   activeRun?.abort();
   activeRun = undefined;
   reviewCurrent = false;
-  message("");
+  message();
   updateIntake();
   updateReviewState();
 }
@@ -91,20 +109,20 @@ function visibleItems() {
 
 function renderCounts() {
   const evidence = review.items.filter(item => item.kind !== "deadline");
-  const confirmed = evidence.filter(item => status(item.id) === "available").length;
-  $("counts").textContent = evidence.length ? `${confirmed} of ${evidence.length} evidence items marked available` : "No evidence items extracted";
+  const done = evidence.filter(item => status(item.id) === "available").length;
+  $("counts").textContent = t("count", { done, total: evidence.length });
 }
 
 function positionLabel(item) {
-  const lines = item.lineEnd > item.line ? `lines ${item.line}–${item.lineEnd}` : `line ${item.line}`;
-  return `${item.document}, page ${item.page}, ${lines}`;
+  const lines = item.lineEnd > item.line ? item.line + "–" + item.lineEnd : item.line;
+  return t("position", { name: isolate(item.document), page: item.page, lines: isolate(lines) });
 }
 
 function showSource(item, navigate = false) {
   activeId = item?.id;
   const page = $("source-page");
   page.replaceChildren();
-  $("source-meta").textContent = item ? positionLabel(item) : "Select a requirement to inspect its source.";
+  $("source-meta").textContent = item ? positionLabel(item) : t("sourceEmpty");
   $("source").hidden = !item;
   for (const row of $("requirements").children) {
     const active = Number(row.dataset.id) === activeId;
@@ -120,15 +138,23 @@ function showSource(item, navigate = false) {
     const row = el("div", undefined, "source-line" + (active ? " highlight" : ""));
     const number = el("span", String(index + 1));
     number.setAttribute("aria-hidden", "true");
-    row.append(number, el("span", text));
+    const quote = el("span", text);
+    quote.dir = "auto";
+    row.append(number, quote);
     page.append(row);
     if (active && !highlight) highlight = row;
   }
-  page.scrollTop = highlight ? Math.max(0, highlight.offsetTop - page.offsetTop - 36) : 0;
+  page.scrollTop = highlight ? Math.max(0, highlight.offsetTop - 24) : 0;
   if (navigate && matchMedia("(max-width: 760px)").matches) {
     $("source-heading").focus({ preventScroll: true });
     $("source").scrollIntoView({ block: "start" });
   }
+}
+
+function deadlineStatus(item) {
+  return deadlineConfirmation?.source.itemId === item.id
+    ? t("confirmed", { date: isolate(deadlineConfirmation.reading.value) })
+    : t(deadlineConfirmation ? "listedDate" : "pending");
 }
 
 function buildList() {
@@ -138,22 +164,18 @@ function buildList() {
     row.dataset.id = String(item.id);
     const button = el("button", undefined, "clause");
     button.type = "button";
-    button.append(el("strong", practice.labels[item.kind]), el("span", positionLabel(item)));
+    const position = positionLabel(item);
+    const label = t(item.kind);
+    button.append(el("strong", label), el("span", position));
     button.setAttribute("aria-controls", "source-page");
     button.addEventListener("click", () => showSource(item, true));
     if (item.kind === "deadline") {
-      const text = deadlineConfirmation?.source.itemId === item.id ? "Confirmed by reviewer" :
-        deadlineConfirmation ? "Other cited date" : "Check date above";
-      row.append(button, el("span", text, "deadline-row-state"));
+      row.append(button, el("span", deadlineStatus(item), "deadline-row-state"));
       return row;
     }
     const select = el("select");
-    select.setAttribute("aria-label", `Evidence status for ${practice.labels[item.kind]}, ${item.document}, line ${item.line}`);
-    for (const [value, label] of Object.entries(statuses)) {
-      const option = el("option", label);
-      option.value = value;
-      select.append(option);
-    }
+    select.setAttribute("aria-label", t("evidenceStatus", { label, position }));
+    select.replaceChildren(...statuses.map(value => new Option(t(value), value)));
     select.value = status(item.id);
     select.addEventListener("change", () => {
       checked.set(item.id, select.value);
@@ -168,27 +190,25 @@ function buildList() {
   });
   $("requirements").replaceChildren(...children);
   $("empty").hidden = Boolean(items.length);
-  $("empty").textContent = review.items.length ? "No items match this filter." : "No requirements were extracted. Check the document text.";
   showSource(items.find(item => item.id === activeId) ?? items[0]);
   updateReviewState();
 }
 
 function coverageLine(file) {
-  const readable = `${file.name} — ${file.readable} of ${file.pages} pages have readable text`;
-  return file.unreadable.length ? `${readable}. Check ${file.unreadable.length === 1 ? "page" : "pages"} ${file.unreadable.join(", ")} manually.` : readable + ".";
+  const readable = t("coverageLine", { name: isolate(file.name), done: file.readable, total: file.pages });
+  return file.unreadable.length ? readable + " " + t("manualPages", { pages: isolate(file.unreadable.join(", ")) }) : readable;
 }
 
 function uncheckedCandidates() {
   const { candidates, reviewed } = review.modelCoverage ?? {};
-  const remaining = Number.isInteger(candidates) && Number.isInteger(reviewed) ? candidates - reviewed : 0;
-  return remaining > 0 ? `${remaining} candidate ${remaining === 1 ? "line needs" : "lines need"} manual review.` : "";
+  return candidates > reviewed ? t("manualLines", { n: candidates - reviewed }) : "";
 }
 
-function renderCoverage() {
+function renderCoverage(reset = false) {
   const files = review.coverage ?? [];
   const unchecked = uncheckedCandidates();
   $("coverage").hidden = !files.length && !unchecked;
-  $("coverage").open = files.some(file => file.unreadable.length) || Boolean(unchecked);
+  if (reset) $("coverage").open = files.some(file => file.unreadable.length);
   $("coverage-files").replaceChildren(
     ...files.map(file => el("li", coverageLine(file))),
     ...(unchecked ? [el("li", unchecked)] : []),
@@ -196,43 +216,75 @@ function renderCoverage() {
 }
 
 function updateDeadlineState() {
-  $("deadline-state").textContent = deadlineConfirmation ? "Confirmed by reviewer — " + deadlineConfirmation.reading.value :
-    review.referenceMismatches?.length ? "Check document references" :
-      review.deadlineNeedsReview || review.deadlineConflict ? "Needs clarification" : "Awaiting confirmation";
+  $("deadline-state").textContent = deadlineConfirmation ?
+    t("confirmed", { date: isolate(deadlineConfirmation.reading.value) }) : t("pending");
   $("deadline-review").dataset.resolved = String(Boolean(deadlineConfirmation));
   $("clear-deadline").hidden = !deadlineConfirmation;
 }
 
-function renderDeadlines() {
+function deadlineNoChoice() {
+  if (review.referenceMismatches?.length) return "wrongNotice";
+  if (review.deadlines?.some(source => source.readings.some(reading => reading.valid && reading.hasTime === false))) return "missingTime";
+  return "missingDate";
+}
+
+function renderDeadlines(reset = false) {
   const sources = review.deadlines ?? [];
-  const referenceMismatch = Boolean(review.referenceMismatches?.length);
-  const dateOnly = sources.some(source => source.readings.some(reading => reading.valid && reading.hasTime === false));
-  deadlineChoices = referenceMismatch ? [] : sources.flatMap(source =>
+  const choiceValue = reset ? "" : $("deadline-choice").value;
+  deadlineChoices = review.referenceMismatches?.length ? [] : sources.flatMap(source =>
     source.readings.filter(reading => reading.valid && reading.hasTime !== false).map(reading => ({ reading, source })));
   $("deadline-review").hidden = !sources.length && !review.deadlineNeedsReview;
   $("deadline-form").hidden = !deadlineChoices.length;
   $("deadline-no-choice").hidden = Boolean(deadlineChoices.length);
-  $("deadline-no-choice").textContent = referenceMismatch ? "Check that each corrigendum belongs to this tender, then analyze the corrected document set." :
-    dateOnly ? "The source gives a date without a closing time. Check the official notice and analyze the confirmed date and time." :
-      "Add a readable submission deadline from the official notice and analyze again.";
+  $("deadline-no-choice").textContent = t(deadlineNoChoice());
   $("deadline-note").setCustomValidity("");
-  $("deadline-note").value = "";
-  $("deadline-choice").replaceChildren(new Option("Select a cited date", ""), ...deadlineChoices.map(({ reading, source }, index) =>
-    new Option(`${reading.label} — ${reading.value} (${positionLabel(source)})`, String(index))));
+  if (reset) $("deadline-note").value = "";
+  $("deadline-choice").replaceChildren(new Option(t("datePick"), ""), ...deadlineChoices.map(({ reading, source }, index) =>
+    new Option(t(dateLabels[reading.label]) + " — " + isolate(reading.value) + " (" + positionLabel(source) + ")", String(index))));
+  $("deadline-choice").value = choiceValue;
   $("deadline-sources").replaceChildren(...sources.map(source => {
     const card = el("article", undefined, "deadline-source");
     card.append(el("h4", positionLabel(source)));
     const readings = el("ul");
     for (const reading of source.readings) {
       const line = el("li");
-      const description = !reading.valid ? " (check this date)" : reading.hasTime === false ? " (closing time missing)" : "";
-      line.append(el("span", reading.label), el("strong", reading.value + description));
+      const description = !reading.valid ? t("badDate") : reading.hasTime === false ? t("missingTime") : "";
+      line.append(el("span", t(dateLabels[reading.label])), el("strong", isolate(reading.value)));
+      if (description) line.append(el("span", description));
       readings.append(line);
     }
-    card.append(readings, el("blockquote", source.excerpt));
+    const quote = el("blockquote", source.excerpt);
+    quote.dir = "auto";
+    card.append(readings, quote);
     return card;
   }));
   updateDeadlineState();
+}
+
+function warnings() {
+  const lines = [...new Set(review.notices ?? [])].map(key => t(key));
+  if (review.referenceMismatches?.length) {
+    const notice = t("wrongNotice");
+    const index = lines.indexOf(notice);
+    const line = notice + " " + isolate(review.referenceMismatches.join(", "));
+    if (index >= 0) lines[index] = line;
+    else lines.unshift(line);
+  }
+  return lines;
+}
+
+function engineLabel() {
+  const key = review.engine.startsWith("Recorded ") ? "recorded" : review.modelRuns ? "live" : "textChecks";
+  return t(key);
+}
+
+function renderResults(reset = false) {
+  $("warnings").replaceChildren(...warnings().map(note => el("p", note)));
+  $("engine").textContent = engineLabel();
+  renderCoverage(reset);
+  renderDeadlines(reset);
+  renderCounts();
+  buildList();
 }
 
 function renderReview(reference) {
@@ -240,30 +292,25 @@ function renderReview(reference) {
   deadlineConfirmation = undefined;
   activeId = undefined;
   $("ref").textContent = reference;
-  $("warnings").replaceChildren(...review.notes.map(note => el("p", note)));
-  $("engine").textContent = review.engine;
   $("filter").value = "all";
   $("review").hidden = false;
-  renderCoverage();
-  renderDeadlines();
-  renderCounts();
-  buildList();
+  renderResults(true);
   $("review-heading").focus();
 }
 
-async function readDocument(card, signal) {
-  const title = card.querySelector("[data-document-title]").textContent;
-  const method = card.querySelector("[data-method]").value;
+async function readDocument(card, index, signal) {
+  const name = index ? t("change", { n: index }) : t("tender");
+  const method = card.querySelector("[data-method]").dataset.method;
   if (method === "paste") {
     const text = card.querySelector("textarea").value;
-    if (!text.trim()) throw new Error(`Paste text for ${title.toLowerCase()} or choose to upload a file.`);
-    return { name: title + " text", pages: [text] };
+    if (!text.trim()) throw new DeskError("textNeeded", { name });
+    return { name: index ? "Change notice " + index : "Main tender notice", pages: [text] };
   }
   const file = card.querySelector("input[type=file]").files?.[0];
-  if (!file) throw new Error(`Choose a file for ${title.toLowerCase()} or switch its input to pasted text.`);
-  if (file.size > 4 * 1024 * 1024) throw new Error("Choose a file of 4 MB or less.");
+  if (!file) throw new DeskError("uploadNeeded", { name });
+  if (file.size > 4 * 1024 * 1024) throw new DeskError("tooLarge");
   if (/\.txt$/i.test(file.name)) return { name: file.name, pages: [await file.text()] };
-  if (!/\.pdf$/i.test(file.name)) throw new Error("Choose a PDF or TXT file.");
+  if (!/\.pdf$/i.test(file.name)) throw new DeskError("fileType");
   const { pages } = await request("/api/pdf", { method: "POST", headers: { "Content-Type": "application/pdf" }, body: file, signal });
   return { name: file.name, pages };
 }
@@ -277,13 +324,14 @@ async function analyze() {
   reviewCurrent = false;
   updateIntake();
   updateReviewState();
-  message("Reading the tender and locating requirement clauses…");
+  message("read");
   try {
     let nextDocs = practice.documents;
     if (sourceMode === "upload") {
       nextDocs = [];
-      for (const card of $("document-list").querySelectorAll("[data-document]")) {
-        nextDocs.push(await readDocument(card, signal));
+      const cards = $("document-list").querySelectorAll("[data-document]");
+      for (const [index, card] of cards.entries()) {
+        nextDocs.push(await readDocument(card, index, signal));
         signal.throwIfAborted();
       }
     }
@@ -294,12 +342,12 @@ async function analyze() {
     documents = nextDocs;
     review = next;
     reviewCurrent = true;
+    message();
     renderReview(sourceMode === "sample" ? practice.reference : nextDocs.map(doc => doc.name).join(" / "));
-    message("");
   } catch (error) {
     if (activeRun !== run) return;
     reviewCurrent = false;
-    message(error instanceof Error ? error.message : "Unable to analyze these documents.", true);
+    message(error instanceof DeskError ? error.key : "failed", true, error.values);
   } finally {
     if (activeRun === run) {
       activeRun = undefined;
@@ -315,39 +363,37 @@ function exportBrief() {
   const open = evidence.filter(item => status(item.id) !== "available");
   const available = evidence.filter(item => status(item.id) === "available");
   const formatItem = item => [
-    `${practice.labels[item.kind]} — ${statuses[status(item.id)]}`,
-    `${positionLabel(item)} (${item.origin})`,
+    t(item.kind) + " — " + t(status(item.id)),
+    positionLabel(item) + " (" + (item.origin === "Text match" ? t("textChecks") : engineLabel()) + ")",
     item.excerpt,
   ].join("\n");
   const deadline = deadlineConfirmation ? [
-    `Confirmed by reviewer — ${deadlineConfirmation.reading.value}`,
+    t("confirmed", { date: isolate(deadlineConfirmation.reading.value) }),
     positionLabel(deadlineConfirmation.source),
     deadlineConfirmation.source.excerpt,
-    "Reviewer note — " + deadlineConfirmation.note,
-  ].join("\n") : "Unresolved submission deadline — verify the official notice before filing.";
+    t("dateNote") + " " + deadlineConfirmation.note,
+  ].join("\n") : t("checkDate");
   const files = review.coverage ?? [];
   const unreadable = files.filter(file => file.unreadable.length);
-  const checkedFiles = files.filter(file => !file.unreadable.length);
+  const readable = files.filter(file => !file.unreadable.length);
   const unchecked = uncheckedCandidates();
-  const mismatches = review.referenceMismatches ?? [];
-  const dateSources = (review.deadlines ?? []).map(source => [positionLabel(source), source.excerpt].join("\n"));
+  const dates = (review.deadlines ?? []).map(source => [positionLabel(source), source.excerpt].join("\n"));
   const text = [
-    "BidBrief review brief",
+    "BidBrief",
     $("ref").textContent,
-    `Review mode — ${review.engine}`,
-    "Open items",
-    ...(!deadlineConfirmation ? [deadline] : []),
-    ...(mismatches.length ? ["Check tender references for " + mismatches.join(", ") + "."] : []),
+    engineLabel(),
+    t("deadline"),
+    deadline,
+    ...dates,
+    ...warnings(),
+    t("open"),
     ...unreadable.map(coverageLine),
     ...(unchecked ? [unchecked] : []),
     ...open.map(formatItem),
-    ...(deadlineConfirmation && !unreadable.length && !unchecked && !open.length ? ["No open evidence items in this brief."] : []),
-    ...review.notes,
-    ...(deadlineConfirmation ? ["Confirmed deadline", deadline] : []),
-    ...(dateSources.length ? ["Deadline sources", ...dateSources] : []),
-    ...(checkedFiles.length ? ["Readable documents", ...checkedFiles.map(coverageLine)] : []),
-    ...(available.length ? ["Evidence marked available", ...available.map(formatItem)] : []),
-    "Confirm the original tender, applicable corrigenda, and evidence before filing.",
+    ...(!open.length && !unreadable.length && !unchecked ? [t("noItems")] : []),
+    ...(readable.length ? [t("coverage"), ...readable.map(coverageLine)] : []),
+    ...(available.length ? [t("available"), ...available.map(formatItem)] : []),
+    t("exportHelp"),
   ].join("\n\n");
   const url = URL.createObjectURL(new Blob([text], { type: "text/plain;charset=utf-8" }));
   const a = el("a");
@@ -357,48 +403,155 @@ function exportBrief() {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-function syncDocument(card) {
-  const mode = card.querySelector("[data-method]").value;
-  card.querySelectorAll("[data-input]").forEach(field => { field.hidden = field.dataset.input !== mode; });
+function applyLabels(root) {
+  root.querySelectorAll("[data-t]").forEach(node => { node.textContent = t(node.dataset.t); });
 }
 
-function syncCorrigenda() {
-  const cards = [...$("document-list").querySelectorAll("[data-document]")].slice(1);
-  cards.forEach((card, index) => {
-    const heading = `Corrigendum ${index + 1}`;
-    card.querySelector("[data-document-title]").textContent = heading;
-    card.querySelector("[data-method-label]").textContent = heading + " input";
-    card.querySelector("[data-file-label]").textContent = heading + " file";
-    card.querySelector("[data-text-label]").textContent = heading + " text";
-    card.querySelector("[data-remove]").setAttribute("aria-label", "Remove " + heading.toLowerCase());
-  });
-  $("add-corrigendum").disabled = cards.length >= 3;
+function syncDocument(card) {
+  const method = card.querySelector("[data-method]");
+  const isFile = method.dataset.method === "file";
+  card.querySelector("[data-input=file]").hidden = !isFile;
+  card.querySelector("[data-input=paste]").hidden = isFile;
+  method.textContent = t(isFile ? "paste" : "choose");
+}
+
+function syncDocuments() {
+  const cards = $("document-list").querySelectorAll("[data-document]");
+  for (const [index, card] of cards.entries()) {
+    const name = index ? t("change", { n: index }) : t("tender");
+    card.querySelector("[data-document-title]").textContent = name;
+    card.setAttribute("role", "group");
+    card.setAttribute("aria-label", name);
+    card.querySelector("[data-remove]")?.setAttribute("aria-label", t("remove") + " " + name);
+    syncDocument(card);
+  }
+  $("add-corrigendum").disabled = cards.length >= 4;
+}
+
+function renderSample() {
+  if (!practice) return;
+  $("file-list").replaceChildren(...practice.documents.map(doc => {
+    const row = el("li");
+    row.append(el("bdi", doc.name), el("span", t("pageCount", { n: doc.pages.length })));
+    return row;
+  }));
+}
+
+function renderAudio() {
+  $("listen").textContent = t(speech ? "stop" : "listen");
+  $("audio-status").textContent = t("noVoice");
+  $("audio-status").hidden = !audioUnavailable;
+}
+
+function stopSpeech() {
+  if (!speech) return;
+  speech = undefined;
+  window.speechSynthesis.cancel();
+}
+
+function readSteps() {
+  if (speech) {
+    stopSpeech();
+    renderAudio();
+    return;
+  }
+  const synth = window.speechSynthesis;
+  const code = currentLanguage();
+  const locale = languages[code][1];
+  const voices = synth?.getVoices() ?? [];
+  const voice = voices.find(voice => voice.lang.replace("_", "-").toLowerCase() === locale.toLowerCase()) ??
+    voices.find(voice => voice.lang.split(/[-_]/)[0] === code);
+  audioUnavailable = !voice;
+  if (voice) {
+    const steps = [t("intro"), t("practice") + ". " + t("runPractice"), t("own") + ". " + t("fileHelp"),
+      t("reviewHelp"), t("checkDate"), t("download") + ". " + t("exportHelp")];
+    const utterance = new SpeechSynthesisUtterance(steps.join(" "));
+    utterance.voice = voice;
+    utterance.lang = locale;
+    utterance.rate = .9;
+    speech = utterance;
+    const complete = event => {
+      if (speech !== utterance) return;
+      speech = undefined;
+      audioUnavailable = event.type === "error";
+      renderAudio();
+    };
+    utterance.onend = complete;
+    utterance.onerror = complete;
+    synth.speak(utterance);
+  }
+  renderAudio();
+}
+
+async function setLanguage(code, updateUrl = false) {
+  try {
+    if (!await useLanguage(code)) return;
+  } catch {
+    if ($("language").value === code) {
+      $("language").value = currentLanguage();
+      message("retry", true);
+    }
+    return;
+  }
+  const [, lang, dir = "ltr"] = languages[code];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = dir;
+  document.title = "BidBrief | " + t("title");
+  $("language").value = code;
+  if (updateUrl && new URLSearchParams(location.search).has("lang")) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", code);
+    history.replaceState(null, "", url);
+  }
+  try { localStorage.setItem("bidbrief-language", code); } catch {}
+  stopSpeech();
+  audioUnavailable = false;
+  applyLabels(document);
+  renderAudio();
+  renderNotice();
+  syncDocuments();
+  updateIntake();
+  renderSample();
+  if (review) renderResults();
 }
 
 $("sample-mode").addEventListener("click", () => setMode("sample"));
 $("upload-mode").addEventListener("click", () => setMode("upload"));
 $("document-list").addEventListener("change", event => {
-  if (event.target.matches("[data-method]")) syncDocument(event.target.closest("[data-document]"));
-  invalidateReview();
+  if (event.target.matches("input[type=file]")) {
+    const name = event.target.closest("label").querySelector("[data-filename]");
+    name.textContent = event.target.files?.[0]?.name ?? "";
+    name.hidden = !name.textContent;
+    invalidateReview();
+  }
 });
 $("document-list").addEventListener("input", event => {
   if (event.target.matches("textarea")) invalidateReview();
 });
 $("document-list").addEventListener("click", event => {
-  const remove = event.target.closest("[data-remove]");
-  if (!remove) return;
-  remove.closest("[data-document]").remove();
-  syncCorrigenda();
-  invalidateReview();
-  $("add-corrigendum").focus();
+  const card = event.target.closest("[data-document]");
+  const method = event.target.closest("[data-method]");
+  if (method) {
+    method.dataset.method = method.dataset.method === "file" ? "paste" : "file";
+    syncDocument(card);
+    invalidateReview();
+    if (method.dataset.method === "paste") card.querySelector("textarea").focus();
+  }
+  if (event.target.closest("[data-remove]")) {
+    card.remove();
+    syncDocuments();
+    invalidateReview();
+    $("add-corrigendum").focus();
+  }
 });
 $("add-corrigendum").addEventListener("click", () => {
   if ($("add-corrigendum").disabled) return;
   const card = $("corrigendum-template").content.firstElementChild.cloneNode(true);
+  applyLabels(card);
   $("document-list").append(card);
-  syncCorrigenda();
+  syncDocuments();
   invalidateReview();
-  card.querySelector("[data-method]").focus();
+  card.querySelector("input").focus();
 });
 $("deadline-form").addEventListener("submit", event => {
   event.preventDefault();
@@ -407,7 +560,7 @@ $("deadline-form").addEventListener("submit", event => {
   if (!reviewCurrent || review.referenceMismatches?.length || !choice) return;
   const note = $("deadline-note").value.trim();
   if (!note) {
-    $("deadline-note").setCustomValidity("Enter a note with the buyer notice you checked.");
+    $("deadline-note").setCustomValidity(t("dateNote"));
     $("deadline-note").reportValidity();
     return;
   }
@@ -432,22 +585,32 @@ $("clear-deadline").addEventListener("click", () => {
   clearDeadline();
   $("deadline-choice").focus();
 });
+$("back-to-item").addEventListener("click", () => $("requirements").querySelector("[data-active=true] button")?.focus());
 $("analyze").addEventListener("click", analyze);
 $("filter").addEventListener("change", buildList);
 $("export").addEventListener("click", exportBrief);
+$("listen").addEventListener("click", readSteps);
+$("language").replaceChildren(...Object.entries(languages).map(([code, [name, lang, dir = "ltr"]]) => {
+  const option = new Option(name, code);
+  option.lang = lang;
+  option.dir = dir;
+  return option;
+}));
+$("language").addEventListener("change", event => setLanguage(event.target.value, true));
+
+let savedLanguage;
+try { savedLanguage = localStorage.getItem("bidbrief-language"); } catch {}
+const localeHint = new URLSearchParams(location.search).get("lang") ?? savedLanguage ?? navigator.language.split("-")[0];
+await setLanguage(Object.hasOwn(languages, localeHint) ? localeHint : "en");
 
 try {
   practice = await request("/api/demo");
-  $("sample-name").textContent = practice.name;
   $("sample-source").href = practice.source;
   $("sample-source").hidden = false;
-  $("file-list").replaceChildren(...practice.documents.map(doc => {
-    const row = el("li");
-    row.append(el("strong", doc.name), el("span", `${doc.pages.length} ${doc.pages.length === 1 ? "page" : "pages"}`));
-    return row;
-  }));
-  updateIntake();
+  $("sample-details").hidden = false;
+  renderSample();
 } catch {
-  $("configuration").textContent = "Document service unavailable";
-  message("Reload the desk to try again.", true);
+  startupFailed = true;
+  message("unavailable", true);
 }
+updateIntake();

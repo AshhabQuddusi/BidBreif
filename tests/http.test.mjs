@@ -52,6 +52,16 @@ test("reports unreadable pages and accepts three amendments, in source order", a
   assert.equal(result.deadlineConflict, true);
 });
 
+test("exposes the combined text limit for a localized retry", async () => {
+  const request = new Request("http://localhost/api/analyze", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ documents: [{ name: "Tender", pages: ["x".repeat(45_001)] }] }),
+  });
+  const response = await handleApi(request);
+  assert.equal(response.status, 400);
+  assert.equal((await response.json()).code, "textLimit");
+});
+
 test("rejects oversized and unreadable PDF uploads with distinct statuses", async () => {
   const badPdf = new Request("http://localhost/api/pdf", {
     method: "POST", headers: { "Content-Type": "application/pdf" }, body: "not a PDF",

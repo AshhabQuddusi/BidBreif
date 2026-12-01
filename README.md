@@ -23,7 +23,11 @@ pnpm install --frozen-lockfile
 pnpm start
 ```
 
-Open [localhost:3260](http://127.0.0.1:3260) and select **Review practice bid**. To review your own documents, upload a selectable PDF or TXT file, or paste the text. The upload limit is 4 MB per file and 12 pages per PDF. For scanned PDFs, paste text from OCR. Use public or synthetic documents during the demo.
+Open [localhost:3260](http://127.0.0.1:3260) and select **Check sample**. To check your own papers, choose **Use my papers**, then add an English PDF or TXT file or paste English text. Each file can be up to 4 MB, each PDF up to 12 pages, and the combined extracted text up to 45,000 characters. For a scanned PDF, paste text from OCR. Use public or synthetic documents during the demo.
+
+### Language and spoken guidance
+
+The interface and downloaded checklist support English and all 22 languages in India’s Eighth Schedule. **Choose language** lists each language in its own script and remembers the choice on the device. **Hear the steps** reads the instructions when the browser has a voice for that language. BidBrief reads English tender notices and cites the original text in the results. The interface translations are drafts pending fluent-speaker review. [National Portal of India](https://www.india.gov.in/category/justice-law-grievances)
 
 ### Enable the local model
 
@@ -48,7 +52,7 @@ In bash or zsh, set the URL for the start command.
 BIDBRIEF_MODEL_URL=http://127.0.0.1:3261 pnpm start
 ```
 
-The hosted preview replays the recorded Qwen result for the exact practice documents and uses text checks for uploaded or pasted documents. You get the same behaviour locally when the model URL is unset. A local run with the model configured shows **Local LLM + text checks** in the result. If a configured call fails, the app keeps the text matches and reports that model review was interrupted. The hosted preview currently requires Vercel sign-in. [BidBrief preview](https://bid-breif.vercel.app/)
+The hosted preview replays the recorded Qwen result for the exact practice documents and uses text checks for uploaded or pasted documents. You get the same behaviour locally when the model URL is unset. A local run with the model configured shows **AI and text checks** in the result. If a configured call fails, the app keeps the text matches and reports that model review was interrupted. The hosted preview currently requires Vercel sign-in. [BidBrief preview](https://bid-breif.vercel.app/)
 
 ## How it works
 
@@ -57,7 +61,7 @@ PDF.js extracts text page by page. The checklist reports pages without selectabl
 When a corrigendum gives both an original and a revised deadline, both readings appear with their citation. The reviewer checks the buyer’s notice, chooses a cited deadline, and records a note for the handoff. The export leads with unresolved dates and open evidence. Changes to the input require reanalysis before exporting.
 
 - **AI tools** — OpenAI Codex supported implementation and testing. Qwen3-0.6B Q4_K_M classifies the candidate clauses via llama.cpp.
-- **Libraries and runtime** — PDF.js (`pdfjs-dist`), Node.js, and browser JavaScript.
+- **Libraries and runtime** — PDF.js (`pdfjs-dist`), Node.js, and browser JavaScript. The [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) reads the steps using device voices. The [Noto font licenses](docs/font-licenses/) cover the self-hosted Indian-script fonts.
 
 ## Reproduce the evaluation
 
@@ -70,4 +74,4 @@ In the bundled HVAC practice case, text checks returned eight items. A local Qwe
 
 Across five synthetic development cases, text checks found **16 of 29** annotated requirements. Text checks plus local Qwen found **29 of 29** with zero extra items, assigned **28 of 29** categories correctly, and reproduced all **29** cited source lines. All five expected deadline outcomes matched. The five model-assisted analyses took **6.4 seconds** total on the test machine. [Recorded benchmark](eval/results.json)
 
-All 27 regression tests passed. Run `pnpm eval` with `BIDBRIEF_MODEL_URL` set to include the local model. A separate development check on selected pages of a public tender and its corrigendum passed seven of eight checks after fixes. The [evaluation notes](eval/README.md) explain the scope and the remaining PDF extraction issue. The judge demo and clerk scorecard are in the [submission notes](docs/SUBMISSION.md).
+Run `pnpm eval` with `BIDBRIEF_MODEL_URL` set to include the local model. A separate development check on selected pages of a public tender and its corrigendum passed seven of eight checks after fixes. The [evaluation notes](eval/README.md) explain the scope and the remaining PDF extraction issue. The judge demo and clerk scorecard are in the [submission notes](docs/SUBMISSION.md).

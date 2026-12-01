@@ -55,6 +55,11 @@ test("keeps page numbers and reports pages without a text layer in a mixed PDF",
   ]);
 });
 
+test("returns a distinct page-limit error for long PDFs", async () => {
+  const stream = "BT /F1 12 Tf (Tender) Tj ET";
+  await assert.rejects(readPdf(makePdf(...Array(13).fill(stream))), { code: "pageLimit" });
+});
+
 test("rejects bytes that are not a PDF", async () => {
   await assert.rejects(readPdf(Buffer.from("Not a PDF")), /selectable text/);
 });
