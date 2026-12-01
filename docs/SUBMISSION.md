@@ -6,7 +6,7 @@
 
 The submission window opens on **4 December 2026** and closes on **6 December 2026 at 11:59 p.m. IST**. Submit from the Homingo dashboard. For team entries the captain submits. [Homingo FAQ](https://hackathon.homingo.co.in/faq)
 
-1. Add the existing public GitHub repository. The README includes setup, what the app does, and the tools and models used. [BidBrief source repository](https://github.com/AshhabQuddusi/counterfile)
+1. Add the existing public GitHub repository. The README includes setup, what the app does, and the tools and models used. [BidBrief source repository](https://github.com/AshhabQuddusi/BidBreif)
 2. Add a short demo video link showing the app working. Test the video link in a signed-out browser before submission.
 3. Optionally add the deployment and a short pitch deck. The current site requires Vercel sign-in. Add a deployment link to the submission once it opens the BidBrief screen for a signed-out viewer. [Current project URL](https://bid-breif.vercel.app/)
 
