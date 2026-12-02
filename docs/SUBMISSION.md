@@ -15,7 +15,7 @@ The organisers list problem fit and impact, technical depth, reliability and eva
 ## Judge demo
 
 1. Introduce the user. A clerk at a fictional air-conditioning maintenance firm has been asked to identify what the firm needs to bid. Show the practice tender and its corrigendum in the app.
-2. Select a language and show **Hear the steps** if the device has a matching voice. Select **Check sample** and show the mode beside the checklist. The hosted preview labels its recorded model run, and the local setup can demonstrate live inference. Compare the tender and corrigendum in the deadline section. Show the two cited dates and how a reviewer records a decision after checking the buyer’s notice.
+2. Select a language and show **Hear the steps**. Select **Check sample** and show the mode beside the checklist. The hosted preview labels its recorded model run, and the local setup can demonstrate live inference. Compare the tender and corrigendum in the deadline section. Show the two cited dates and how a reviewer records a decision after checking the buyer’s notice.
 3. Open the GST and PAN requirement and show the original clause. Then open the model-suggested clause about signing authority. Show how the clerk can check its source and mark a document as available, missing, or needing clarification.
 4. Choose **Still to check** and select **Download the list**. Point out deadline evidence, open items, and pages that need a manual check. Show that changing an input requires reanalysis before export. The manager decides whether to bid and files through the procurement portal.
 5. End with the measured results from the labelled samples. Identify the engine used in the recording. Distinguish extraction measurements from a clerk timing study.

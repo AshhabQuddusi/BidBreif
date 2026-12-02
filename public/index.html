@@ -22,168 +22,168 @@
     </div>
   </header>
 
-  <main id="main" class="wrap">
+  <main id="main" tabindex="-1">
     <section class="opening" aria-labelledby="heading">
-      <div class="opening-copy">
-        <h1 id="heading" data-t="title">Check a government tender</h1>
-        <p data-t="intro">Find the last date and the papers you need to apply.</p>
-      </div>
-      <div class="listen-block">
-        <button id="listen" class="outline audio-button" type="button" data-t="listen">Hear the steps</button>
-        <p id="audio-status" class="muted" role="status" hidden></p>
+      <div class="opening-inner">
+        <div class="opening-copy">
+          <h1 id="heading" data-t="title">Check a government tender</h1>
+          <p data-t="intro">Find the last date and the papers you need to apply.</p>
+        </div>
+        <div class="listen-block">
+          <button id="listen" class="audio-button" type="button" data-t="listen">Hear the steps</button>
+          <p id="audio-status" class="muted" role="status" hidden></p>
+        </div>
       </div>
     </section>
 
-    <section class="intake" aria-labelledby="intake-heading">
-      <div class="section-heading">
-        <span class="step" aria-hidden="true">1</span>
-        <h2 id="intake-heading" data-t="start">Start here</h2>
-      </div>
-      <div class="switch" role="group" aria-labelledby="intake-heading">
-        <button id="sample-mode" type="button" aria-pressed="true" aria-controls="sample-panel" data-t="practice">Try a sample</button>
-        <button id="upload-mode" type="button" aria-pressed="false" aria-controls="upload-panel" data-t="own">Use my papers</button>
-      </div>
-      <div class="intake-paper">
-        <div id="sample-panel" class="sample-panel">
-          <div>
-            <h3 data-t="sample">Practice tender</h3>
-            <p data-t="sampleHelp">Try a made-up tender with its papers already added.</p>
+    <div class="wrap">
+      <ol class="steps" role="list">
+        <li><span class="step" aria-hidden="true">1</span><span data-t="start">Start here</span></li>
+        <li><span class="step" aria-hidden="true">2</span><span data-t="checklist">Check your list</span></li>
+        <li><span class="step" aria-hidden="true">3</span><span data-t="download">Download the list</span></li>
+      </ol>
+      <section class="intake" aria-labelledby="intake-heading">
+        <h2 id="intake-heading" class="visually-hidden" data-t="start">Start here</h2>
+        <div class="intake-paper">
+          <div class="switch" role="group" aria-labelledby="intake-heading">
+            <button id="sample-mode" type="button" aria-pressed="true" aria-controls="sample-panel" data-t="practice">Try a sample</button>
+            <button id="upload-mode" type="button" aria-pressed="false" aria-controls="upload-panel" data-t="own">Use my papers</button>
           </div>
-          <details class="sample-details" id="sample-details" hidden>
-            <summary data-t="sampleFiles">Sample papers</summary>
-            <ul id="file-list" class="file-list"></ul>
-            <a id="sample-source" hidden target="_blank" rel="noopener noreferrer" data-t="sampleSource">View the public notice</a>
-          </details>
-        </div>
-        <div id="upload-panel" class="upload-panel" hidden>
-          <p id="file-help" class="muted" data-t="fileHelp">Use English PDF or TXT files. Each PDF can have up to 12 pages and be up to 4 MB. For scans, paste text you can copy.</p>
-          <div id="document-list" class="fields">
-            <div class="field-group document" data-document>
-              <div class="document-heading">
-                <h3 data-document-title data-t="tender">Main tender notice</h3>
-              </div>
-              <label class="pick-file" data-input="file">
-                <span data-t="choose">Choose a file</span>
-                <input id="tender-file" type="file" accept=".pdf,.txt,application/pdf,text/plain">
-                <bdi data-filename hidden></bdi>
-              </label>
-              <label class="field-group" data-input="paste" hidden>
-                <span data-t="text">Notice text</span>
-                <textarea id="tender-text" rows="5" dir="auto"></textarea>
-              </label>
-              <button class="text-button" type="button" data-method="file" data-t="paste">Paste text instead</button>
+          <div id="sample-panel" class="sample-panel">
+            <div>
+              <h3 data-t="sample">Practice tender</h3>
+              <p data-t="sampleHelp">Try a made-up tender with its papers already added.</p>
             </div>
+            <details class="sample-details" id="sample-details" hidden>
+              <summary data-t="sampleFiles">Sample papers</summary>
+              <ul id="file-list" class="file-list"></ul>
+              <a id="sample-source" hidden target="_blank" rel="noopener noreferrer" data-t="sampleSource">View the public notice</a>
+            </details>
           </div>
-          <template id="corrigendum-template">
-            <div class="field-group document" data-document>
-              <div class="document-heading">
-                <h3 data-document-title></h3>
-                <button class="outline" type="button" data-remove data-t="remove">Remove</button>
+          <div id="upload-panel" class="upload-panel" hidden>
+            <p id="file-help" class="muted" data-t="fileHelp">Use English PDF or TXT files. Each PDF can have up to 12 pages and be up to 4 MB. For scans, paste text you can copy.</p>
+            <div id="document-list" class="fields">
+              <div class="field-group document" data-document>
+                <div class="document-heading">
+                  <h3 data-document-title data-t="tender">Main tender notice</h3>
+                </div>
+                <label class="pick-file" data-input="file">
+                  <span data-t="choose">Choose a file</span>
+                  <input id="tender-file" type="file" accept=".pdf,.txt,application/pdf,text/plain">
+                  <bdi data-filename hidden></bdi>
+                </label>
+                <label class="field-group" data-input="paste" hidden>
+                  <span data-t="text">Notice text</span>
+                  <textarea id="tender-text" rows="5" dir="auto"></textarea>
+                </label>
+                <button class="text-button" type="button" data-method="file" data-t="paste">Paste text instead</button>
               </div>
-              <label class="pick-file" data-input="file">
-                <span data-t="choose">Choose a file</span>
-                <input type="file" accept=".pdf,.txt,application/pdf,text/plain">
-                <bdi data-filename hidden></bdi>
-              </label>
-              <label class="field-group" data-input="paste" hidden>
-                <span data-t="text">Notice text</span>
-                <textarea rows="5" dir="auto"></textarea>
-              </label>
-              <button class="text-button" type="button" data-method="file" data-t="paste">Paste text instead</button>
             </div>
-          </template>
-          <details class="amendments">
-            <summary data-t="add">Add a change notice</summary>
-            <p class="muted" data-t="changesHelp">If the buyer published changes, add them oldest first.</p>
-            <button id="add-corrigendum" class="outline" type="button" data-t="add">Add a change notice</button>
-          </details>
+            <template id="corrigendum-template">
+              <div class="field-group document" data-document>
+                <div class="document-heading">
+                  <h3 data-document-title></h3>
+                  <button class="outline" type="button" data-remove data-t="remove">Remove</button>
+                </div>
+                <label class="pick-file" data-input="file">
+                  <span data-t="choose">Choose a file</span>
+                  <input type="file" accept=".pdf,.txt,application/pdf,text/plain">
+                  <bdi data-filename hidden></bdi>
+                </label>
+                <label class="field-group" data-input="paste" hidden>
+                  <span data-t="text">Notice text</span>
+                  <textarea rows="5" dir="auto"></textarea>
+                </label>
+                <button class="text-button" type="button" data-method="file" data-t="paste">Paste text instead</button>
+              </div>
+            </template>
+            <details class="amendments">
+              <summary data-t="add">Add a change notice</summary>
+              <p class="muted" data-t="changesHelp">If the buyer published changes, add them oldest first.</p>
+              <button id="add-corrigendum" class="outline" type="button" data-t="add">Add a change notice</button>
+            </details>
+          </div>
+          <div class="intake-actions">
+            <button id="analyze" class="primary next" type="button" disabled data-t="runPractice">Check sample</button>
+            <span id="configuration" class="muted" role="status" data-t="loading">Getting the sample ready…</span>
+          </div>
+          <p id="notice" class="inline-notice" role="status" aria-live="polite" hidden></p>
         </div>
-        <div class="intake-actions">
-          <button id="analyze" class="primary next" type="button" disabled data-t="runPractice">Check sample</button>
-          <span id="configuration" class="muted" role="status" data-t="loading">Getting the sample ready…</span>
-        </div>
-        <p id="notice" class="inline-notice" role="status" aria-live="polite" hidden></p>
-      </div>
-    </section>
+      </section>
 
-    <section id="review" class="review" aria-labelledby="review-heading" hidden>
-      <header class="review-top">
-        <div class="section-heading">
-          <span class="step" aria-hidden="true">2</span>
+      <section id="review" class="review" aria-labelledby="review-heading" hidden>
+        <header class="review-top">
           <h2 id="review-heading" tabindex="-1" data-t="checklist">Check your list</h2>
-        </div>
-        <div class="review-intro">
-          <p data-t="reviewHelp">Tap an item to see the original line. Mark whether you have the paper.</p>
-          <p id="ref" class="muted" dir="auto"></p>
-        </div>
-      </header>
-      <p id="stale-review" class="warnings" role="status" hidden data-t="stale">Your papers changed. Check them again to get a new list.</p>
-      <div id="warnings" class="warnings"></div>
-      <section id="deadline-review" class="deadline-review" aria-labelledby="deadline-heading" hidden>
-        <div class="document-heading">
-          <h3 id="deadline-heading" data-t="deadline">Last date to apply</h3>
-          <strong id="deadline-state" class="deadline-state" role="status"></strong>
-        </div>
-        <div id="deadline-sources" class="deadline-sources"></div>
-        <p id="deadline-no-choice" class="muted" hidden></p>
-        <form id="deadline-form">
-          <fieldset id="deadline-controls">
-            <legend data-t="checkDate">Check the last date in the buyer’s latest notice.</legend>
-            <div class="field-group">
-              <label for="deadline-choice" data-t="datePick">Pick a date from the notice</label>
-              <select id="deadline-choice" required></select>
-              <label for="deadline-note" data-t="dateNote">Which notice did you check?</label>
-              <textarea id="deadline-note" rows="2" maxlength="500" dir="auto" required></textarea>
-            </div>
-            <div class="deadline-actions">
-              <button class="outline" type="submit" data-t="confirmDate">Confirm last date</button>
-              <button id="clear-deadline" class="outline" type="button" hidden data-t="clear">Clear confirmation</button>
-            </div>
-          </fieldset>
-        </form>
-      </section>
-      <div class="review-body">
-        <div class="register">
-          <div class="register-top">
-            <h3 id="requirements-heading" data-t="requirements">Papers and rules</h3>
-            <label class="filter" for="filter"><span data-t="filter">Show</span>
-              <select id="filter">
-                <option value="all" data-t="all">Everything</option>
-                <option value="open" data-t="open">Still to check</option>
-                <option value="available" data-t="available">I have it</option>
-              </select>
-            </label>
+          <div class="review-intro">
+            <p data-t="reviewHelp">Tap an item to see the original line. Mark whether you have the paper.</p>
+            <p id="ref" class="muted" dir="auto"></p>
           </div>
-          <div class="report"><span id="counts" aria-live="polite"></span><span id="engine"></span></div>
-          <ul id="requirements" class="requirements"></ul>
-          <p id="empty" class="empty" hidden data-t="noItems">Nothing to show here.</p>
+        </header>
+        <p id="stale-review" class="warnings" role="status" hidden data-t="stale">Your papers changed. Check them again to get a new list.</p>
+        <div id="warnings" class="warnings"></div>
+        <section id="deadline-review" class="deadline-review" aria-labelledby="deadline-heading" hidden>
+          <div class="document-heading">
+            <h3 id="deadline-heading" data-t="deadline">Last date to apply</h3>
+            <strong id="deadline-state" class="deadline-state" role="status"></strong>
+          </div>
+          <div id="deadline-sources" class="deadline-sources"></div>
+          <p id="deadline-no-choice" class="muted" hidden></p>
+          <form id="deadline-form">
+            <fieldset id="deadline-controls">
+              <legend data-t="checkDate">Check the last date in the buyer’s latest notice.</legend>
+              <div class="field-group">
+                <label for="deadline-choice" data-t="datePick">Pick a date from the notice</label>
+                <select id="deadline-choice" required></select>
+                <label for="deadline-note" data-t="dateNote">Which notice did you check?</label>
+                <textarea id="deadline-note" rows="2" maxlength="500" dir="auto" required></textarea>
+              </div>
+              <div class="deadline-actions">
+                <button class="outline" type="submit" data-t="confirmDate">Confirm last date</button>
+                <button id="clear-deadline" class="outline" type="button" hidden data-t="clear">Clear confirmation</button>
+              </div>
+            </fieldset>
+          </form>
+        </section>
+        <div class="review-body">
+          <div class="register">
+            <div class="register-top">
+              <h3 id="requirements-heading" data-t="requirements">Papers and rules</h3>
+              <label class="filter" for="filter"><span data-t="filter">Show</span>
+                <select id="filter">
+                  <option value="all" data-t="all">Everything</option>
+                  <option value="open" data-t="open">Still to check</option>
+                  <option value="available" data-t="available">I have it</option>
+                </select>
+              </label>
+            </div>
+            <div class="report"><span id="counts" aria-live="polite"></span><span id="engine"></span></div>
+            <ul id="requirements" class="requirements"></ul>
+            <p id="empty" class="empty" hidden data-t="noItems">Nothing to show here.</p>
+          </div>
+          <aside id="source" class="source-desk" aria-labelledby="source-heading" hidden>
+            <h3 id="source-heading" tabindex="-1" data-t="source">Original notice text</h3>
+            <p id="source-meta" class="source-meta" dir="auto"></p>
+            <div id="source-page" class="source-page" tabindex="0" aria-labelledby="source-heading"></div>
+            <button id="back-to-item" class="outline back-to-item" type="button" data-t="requirements">Papers and rules</button>
+          </aside>
         </div>
-        <aside id="source" class="source-desk" aria-labelledby="source-heading" hidden>
-          <h3 id="source-heading" tabindex="-1" data-t="source">Original notice text</h3>
-          <p id="source-meta" class="source-meta" dir="auto"></p>
-          <div id="source-page" class="source-page" tabindex="0" aria-labelledby="source-heading"></div>
-          <button id="back-to-item" class="outline back-to-item" type="button" data-t="requirements">Papers and rules</button>
-        </aside>
-      </div>
-      <details id="coverage" class="coverage" hidden>
-        <summary data-t="coverage">Pages we could read</summary>
-        <ul id="coverage-files"></ul>
-      </details>
-      <section class="export" aria-labelledby="export-heading">
-        <div class="section-heading">
-          <span class="step" aria-hidden="true">3</span>
+        <details id="coverage" class="coverage" hidden>
+          <summary data-t="coverage">Pages we could read</summary>
+          <ul id="coverage-files"></ul>
+        </details>
+        <section class="export" aria-labelledby="export-heading">
           <h2 id="export-heading" data-t="download">Download the list</h2>
-        </div>
-        <p data-t="exportHelp">Share the list with someone who can check it before you apply.</p>
-        <button id="export" class="primary" type="button" data-t="download">Download the list</button>
+          <p data-t="exportHelp">Share the list with someone who can check it before you apply.</p>
+          <button id="export" class="primary" type="button" data-t="download">Download the list</button>
+        </section>
       </section>
-    </section>
 
-    <details id="method" class="method">
-      <summary data-t="method">How BidBrief works</summary>
-      <p data-t="methodHelp">BidBrief finds lines in the English notices you add. Check the original notice and any changes before you apply.</p>
-    </details>
-    <noscript><p>Enable JavaScript to use BidBrief.</p></noscript>
+      <details id="method" class="method">
+        <summary data-t="method">How BidBrief works</summary>
+        <p data-t="methodHelp">BidBrief finds lines in the English notices you add. Check the original notice and any changes before you apply.</p>
+      </details>
+      <noscript><p>Enable JavaScript to use BidBrief.</p></noscript>
+    </div>
   </main>
 </body>
 </html>

@@ -25,6 +25,18 @@ test("every supported language has a complete catalogue and preserves the Englis
   }
 });
 
+test("every interface language ships a nonempty MP3 guide", async () => {
+  const audio = new URL("../public/audio/", import.meta.url);
+  const files = (await readdir(audio)).filter(name => name.endsWith(".mp3")).sort();
+  assert.deepEqual(files, supported.map(code => code + ".mp3"));
+  for (const file of files) {
+    const bytes = await readFile(new URL(file, audio));
+    assert.ok(bytes.length > 1024, "Narration is too short: " + file);
+    assert.ok(bytes.toString("ascii", 0, 3) === "ID3" || (bytes[0] === 0xff && (bytes[1] & 0xe0) === 0xe0),
+      "Expected an MP3 header: " + file);
+  }
+});
+
 test("Kashmiri, Sindhi, and Urdu use right-to-left metadata", () => {
   const rightToLeft = new Set(["ks", "sd", "ur"]);
   for (const [code, [, tag, direction = "ltr"]] of Object.entries(languages)) {

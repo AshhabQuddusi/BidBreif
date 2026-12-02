@@ -16,6 +16,7 @@ let activeId;
 let deadlineChoices = [];
 let deadlineConfirmation;
 let notice;
+let narration;
 let speech;
 let audioUnavailable = false;
 const checked = new Map();
@@ -438,23 +439,52 @@ function renderSample() {
 }
 
 function renderAudio() {
-  $("listen").textContent = t(speech ? "stop" : "listen");
+  const playing = Boolean(narration || speech);
+  $("listen").textContent = t(playing ? "stop" : "listen");
+  $("listen").dataset.playing = String(playing);
   $("audio-status").textContent = t("noVoice");
   $("audio-status").hidden = !audioUnavailable;
 }
 
-function stopSpeech() {
-  if (!speech) return;
-  speech = undefined;
-  window.speechSynthesis.cancel();
+function stopNarration() {
+  const track = narration;
+  narration = undefined;
+  if (track) {
+    track.pause();
+    track.removeAttribute("src");
+    track.load();
+  }
+  if (speech) {
+    speech = undefined;
+    window.speechSynthesis.cancel();
+  }
 }
 
 function readSteps() {
-  if (speech) {
-    stopSpeech();
+  audioUnavailable = false;
+  if (narration || speech) {
+    stopNarration();
     renderAudio();
     return;
   }
+  const track = new Audio("/audio/" + currentLanguage() + ".mp3");
+  narration = track;
+  track.addEventListener("ended", () => {
+    if (narration !== track) return;
+    stopNarration();
+    renderAudio();
+  }, { once: true });
+  const failed = () => {
+    if (narration !== track) return;
+    stopNarration();
+    readWithDeviceVoice();
+  };
+  track.addEventListener("error", failed, { once: true });
+  track.play().catch(failed);
+  renderAudio();
+}
+
+function readWithDeviceVoice() {
   const synth = window.speechSynthesis;
   const code = currentLanguage();
   const locale = languages[code][1];
@@ -504,7 +534,7 @@ async function setLanguage(code, updateUrl = false) {
     history.replaceState(null, "", url);
   }
   try { localStorage.setItem("bidbrief-language", code); } catch {}
-  stopSpeech();
+  stopNarration();
   audioUnavailable = false;
   applyLabels(document);
   renderAudio();

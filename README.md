@@ -27,7 +27,7 @@ Open [localhost:3260](http://127.0.0.1:3260) and select **Check sample**. To che
 
 ### Language and spoken guidance
 
-The interface and downloaded checklist support English and all 22 languages in India’s Eighth Schedule. **Choose language** lists each language in its own script and remembers the choice on the device. **Hear the steps** reads the instructions when the browser has a voice for that language. BidBrief reads English tender notices and cites the original text in the results. The interface translations are drafts pending fluent-speaker review. [National Portal of India](https://www.india.gov.in/category/justice-law-grievances)
+The interface and downloaded checklist support English and all 22 languages in India’s Eighth Schedule. **Choose language** lists each language in its own script and remembers the choice on the device. **Hear the steps** plays a bundled spoken guide in the selected language. The guide downloads when tapped and can be stopped with the same button. BidBrief reads English tender notices and cites the original text in the results. The interface translations are drafts pending fluent-speaker review. [National Portal of India](https://www.india.gov.in/category/justice-law-grievances)
 
 ### Enable the local model
 
@@ -61,7 +61,8 @@ PDF.js extracts text page by page. The checklist reports pages without selectabl
 When a corrigendum gives both an original and a revised deadline, both readings appear with their citation. The reviewer checks the buyer’s notice, chooses a cited deadline, and records a note for the handoff. The export leads with unresolved dates and open evidence. Changes to the input require reanalysis before exporting.
 
 - **AI tools** — OpenAI Codex supported implementation and testing. Qwen3-0.6B Q4_K_M classifies the candidate clauses via llama.cpp.
-- **Libraries and runtime** — PDF.js (`pdfjs-dist`), Node.js, and browser JavaScript. The [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) reads the steps using device voices. The [Noto font licenses](docs/font-licenses/) cover the self-hosted Indian-script fonts.
+- **Speech generation** — The bundled guides are synthetic narration of fixed BidBrief instructions. eSpeak NG 1.52 generated the rule-based voices. Bodo, Dogri, and Maithili use Kenpath’s Svara-TTS v1. Kashmiri uses GAASH Lab’s Bolbosh. Sanskrit uses Hemanth HM’s Ninada v5.1.2 with AI4Bharat Rasa training data (CC BY 4.0). Santali uses Ashraf01k’s Santali Piper model. Manipuri uses the Meitei Mayek speech generator. The output is encoded as MP3 using FFmpeg. [eSpeak NG](https://github.com/espeak-ng/espeak-ng) · [Svara-TTS](https://huggingface.co/kenpath/svara-tts-v1) · [Bolbosh](https://github.com/gaash-lab/Bolbosh) · [Ninada](https://huggingface.co/gnumanth/ninada) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · [Santali Piper](https://huggingface.co/Ashraf01k/vernacular-pedagogy-santhali) · [Meitei Mayek](https://www.meiteimayek.com/tts)
+- **Libraries and runtime** — PDF.js (`pdfjs-dist`), Node.js, and browser JavaScript. The browser plays the pre-generated MP3s and can fall back to a matching [device voice](https://developer.mozilla.org/en-US/docs/Web/API/SpeechSynthesis) if playback fails. The [Noto font licenses](docs/font-licenses/) cover the self-hosted Indian-script fonts.
 
 ## Reproduce the evaluation
 
