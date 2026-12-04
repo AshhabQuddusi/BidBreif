@@ -8,7 +8,7 @@ The submission window opens on **4 December 2026** and closes on **6 December 20
 
 1. Add the existing public GitHub repository. The README includes setup, what the app does, and the tools and models used. [BidBrief source repository](https://github.com/AshhabQuddusi/BidBreif)
 2. Add the current demo video. It shows the new interface, a live local Qwen run, and the downloaded checklist. [Submission video](https://raw.githubusercontent.com/AshhabQuddusi/BidBreif/main/docs/submission-demo.mp4)
-3. Optionally add the hosted app link. Use **Check sample** to try the recorded Qwen example. [Live BidBrief](https://bid-breif.vercel.app/)
+3. The live app field is optional. The current Vercel deployment requires sign-in. The public repository and downloadable video are ready to submit. [Hosted BidBrief](https://bid-breif.vercel.app/)
 
 The organisers list problem fit and impact, technical depth, reliability and evaluation, product experience, and demo and communication. [How Homingo judges and what to submit](https://hackathon.homingo.co.in/how-it-works)
 

@@ -4,7 +4,7 @@ BidBrief helps a clerk at a small Indian business turn a government tender and a
 
 Built for Homingo Hack Days, LLM Apps C1, **The $15-an-hour expert**. [Problem statement](https://hackathon.homingo.co.in/problem-statements#c1)
 
-[Watch the submission demo](docs/submission-demo.mp4) to see a live local model run and the checklist export. [Try BidBrief](https://bid-breif.vercel.app/)
+[Watch the submission demo](docs/submission-demo.mp4) to see a live local model run and the checklist export. [Hosted BidBrief · Vercel sign-in](https://bid-breif.vercel.app/)
 
 ## The task
 
@@ -52,7 +52,7 @@ In bash or zsh, set the URL for the start command.
 BIDBRIEF_MODEL_URL=http://127.0.0.1:3261 pnpm start
 ```
 
-The hosted preview replays the recorded Qwen result for the exact practice documents and uses text checks for uploaded or pasted documents. You get the same behaviour locally when the model URL is unset. A local run with the model configured shows **AI and text checks** in the result. If a configured call fails, the app keeps the text matches and reports that model review was interrupted. [Hosted BidBrief](https://bid-breif.vercel.app/)
+The hosted preview replays the recorded Qwen result for the exact practice documents and uses text checks for uploaded or pasted documents. You get the same behaviour locally when the model URL is unset. A local run with the model configured shows **AI and text checks** in the result. If a configured call fails, the app keeps the text matches and reports that model review was interrupted. The hosted app requires Vercel sign-in. [Hosted BidBrief](https://bid-breif.vercel.app/)
 
 ## How it works
 
