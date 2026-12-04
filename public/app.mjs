@@ -67,9 +67,9 @@ function updateIntake() {
   $("upload-panel").hidden = mode !== "upload";
   $("sample-mode").setAttribute("aria-pressed", String(mode === "sample"));
   $("upload-mode").setAttribute("aria-pressed", String(mode === "upload"));
-  $("analyze").disabled = busy || !practice;
+  $("analyze").disabled = busy || (mode === "sample" && !practice);
   $("analyze").textContent = t(busy ? "read" : mode === "sample" ? "runPractice" : "runOwn");
-  $("configuration").hidden = Boolean(practice) || startupFailed;
+  $("configuration").hidden = mode !== "sample" || Boolean(practice) || startupFailed;
   $("configuration").textContent = t("loading");
 }
 
@@ -77,6 +77,7 @@ function setMode(next) {
   if (next === mode) return;
   mode = next;
   invalidateReview();
+  if (mode === "sample" && startupFailed) message("unavailable", true);
 }
 
 function updateReviewState() {
@@ -90,6 +91,7 @@ function invalidateReview() {
   activeRun?.abort();
   activeRun = undefined;
   reviewCurrent = false;
+  clearDeadline();
   message();
   updateIntake();
   updateReviewState();
@@ -305,7 +307,7 @@ async function readDocument(card, index, signal) {
   if (method === "paste") {
     const text = card.querySelector("textarea").value;
     if (!text.trim()) throw new DeskError("textNeeded", { name });
-    return { name: index ? "Change notice " + index : "Main tender notice", pages: [text] };
+    return { name, pages: [text] };
   }
   const file = card.querySelector("input[type=file]").files?.[0];
   if (!file) throw new DeskError("uploadNeeded", { name });
@@ -317,17 +319,18 @@ async function readDocument(card, index, signal) {
 }
 
 async function analyze() {
-  if (activeRun || !practice) return;
+  if (activeRun || (mode === "sample" && !practice)) return;
   const run = new AbortController();
   const { signal } = run;
   const sourceMode = mode;
   activeRun = run;
   reviewCurrent = false;
+  clearDeadline();
   updateIntake();
   updateReviewState();
   message("read");
   try {
-    let nextDocs = practice.documents;
+    let nextDocs = practice?.documents;
     if (sourceMode === "upload") {
       nextDocs = [];
       const cards = $("document-list").querySelectorAll("[data-document]");
@@ -641,6 +644,6 @@ try {
   renderSample();
 } catch {
   startupFailed = true;
-  message("unavailable", true);
+  if (mode === "sample") message("unavailable", true);
 }
 updateIntake();

@@ -7,10 +7,14 @@
 The submission window opens on **4 December 2026** and closes on **6 December 2026 at 11:59 p.m. IST**. Submit from the Homingo dashboard. For team entries the captain submits. [Homingo FAQ](https://hackathon.homingo.co.in/faq)
 
 1. Add the existing public GitHub repository. The README includes setup, what the app does, and the tools and models used. [BidBrief source repository](https://github.com/AshhabQuddusi/BidBreif)
-2. Add a short demo video link showing the app working. Test the video link in a signed-out browser before submission.
-3. Optionally add the deployment and a short pitch deck. The current site requires Vercel sign-in. Add a deployment link to the submission once it opens the BidBrief screen for a signed-out viewer. [Current project URL](https://bid-breif.vercel.app/)
+2. Add the current demo video. It shows the new interface, a live local Qwen run, and the downloaded checklist. [Submission video](https://raw.githubusercontent.com/AshhabQuddusi/BidBreif/main/docs/submission-demo.mp4)
+3. Optionally add the hosted app link. Use **Check sample** to try the recorded Qwen example. [Live BidBrief](https://bid-breif.vercel.app/)
 
 The organisers list problem fit and impact, technical depth, reliability and evaluation, product experience, and demo and communication. [How Homingo judges and what to submit](https://hackathon.homingo.co.in/how-it-works)
+
+## Submission description
+
+**BidBrief** helps first-time tender clerks at small Indian suppliers turn English government tender notices and amendments into a checklist with original source excerpts. It flags conflicting submission dates, tracks which papers are ready, and produces a handoff for a manager. The interface and spoken guide support 23 languages. The hosted sample replays a recorded Qwen run, and the video shows live local inference without an API key.
 
 ## Judge demo
 

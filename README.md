@@ -4,7 +4,7 @@ BidBrief helps a clerk at a small Indian business turn a government tender and a
 
 Built for Homingo Hack Days, LLM Apps C1, **The $15-an-hour expert**. [Problem statement](https://hackathon.homingo.co.in/problem-statements#c1)
 
-[Download the 55-second demo](docs/demo.mp4) to see a live local model run and the review brief export.
+[Watch the submission demo](docs/submission-demo.mp4) to see a live local model run and the checklist export. [Try BidBrief](https://bid-breif.vercel.app/)
 
 ## The task
 
@@ -16,7 +16,7 @@ The practice bid is a fictional HVAC maintenance tender influenced by a public I
 
 ## Run locally
 
-Use Node.js 22.12 or later and pnpm 11.25.
+Use Node.js 24 and pnpm 11.25.0.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -52,7 +52,7 @@ In bash or zsh, set the URL for the start command.
 BIDBRIEF_MODEL_URL=http://127.0.0.1:3261 pnpm start
 ```
 
-The hosted preview replays the recorded Qwen result for the exact practice documents and uses text checks for uploaded or pasted documents. You get the same behaviour locally when the model URL is unset. A local run with the model configured shows **AI and text checks** in the result. If a configured call fails, the app keeps the text matches and reports that model review was interrupted. The hosted preview currently requires Vercel sign-in. [BidBrief preview](https://bid-breif.vercel.app/)
+The hosted preview replays the recorded Qwen result for the exact practice documents and uses text checks for uploaded or pasted documents. You get the same behaviour locally when the model URL is unset. A local run with the model configured shows **AI and text checks** in the result. If a configured call fails, the app keeps the text matches and reports that model review was interrupted. [Hosted BidBrief](https://bid-breif.vercel.app/)
 
 ## How it works
 
@@ -73,6 +73,6 @@ pnpm eval
 
 In the bundled HVAC practice case, text checks returned eight items. A local Qwen run returned nine, including the signing-authority requirement on page 2, line 5 of the practice tender.
 
-Across five synthetic development cases, text checks found **16 of 29** annotated requirements. Text checks plus local Qwen found **29 of 29** with zero extra items, assigned **28 of 29** categories correctly, and reproduced all **29** cited source lines. All five expected deadline outcomes matched. The five model-assisted analyses took **6.4 seconds** total on the test machine. [Recorded benchmark](eval/results.json)
+Across five synthetic development cases, text checks found **16 of 29** annotated source locations. Text checks plus local Qwen found **29 of 29** locations with zero extra rows, assigned **28 of 29** categories correctly, and reproduced all **29** cited excerpts. All five expected deadline outcomes matched. [Recorded benchmark](eval/results.json)
 
-Run `pnpm eval` with `BIDBRIEF_MODEL_URL` set to include the local model. A separate development check on selected pages of a public tender and its corrigendum passed seven of eight checks after fixes. The [evaluation notes](eval/README.md) explain the scope and the remaining PDF extraction issue. The judge demo and clerk scorecard are in the [submission notes](docs/SUBMISSION.md).
+Run `pnpm eval` with `BIDBRIEF_MODEL_URL` set to include the local model. A development check on selected pages of a public tender and its corrigendum passed all eight targeted checks after repairing a split EMD amount. The evaluation notes explain the scope. [Evaluation details](eval/README.md) The judge demo and clerk scorecard are in the [submission notes](docs/SUBMISSION.md).

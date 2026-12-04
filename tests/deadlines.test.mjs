@@ -64,6 +64,47 @@ test("distinguishes submission from opening and clarification dates on the same 
   assert.deepEqual(result.deadlines[0].readings, [{ label: "Stated", value: "7 December 2026, 13:00 IST", valid: true, hasTime: true }]);
 });
 
+test("keeps the submission end date in flattened official critical-date rows", async () => {
+  const result = await analyzeTender([document("Tender", [
+    "Bid Submission Start Date 16-Oct-2026 11:00 AM Bid Submission End Date 21-Oct-2026 05:30 PM",
+    "Bid Opening Date 23-Oct-2026 02:30 PM Bid Submission End Date 21-Oct-2026 05:30 PM",
+    "Start date and time for submission of the Bids: 16-Oct-2026 11:00 AM",
+  ].join("\n"))], async candidates => candidates.map(({ id }) => ({ id, kind: "deadline" })));
+  assert.equal(result.deadlineNeedsReview, false);
+  assert.deepEqual(result.deadlines.map(({ line, readings }) => [line, readings[0].value, readings.length]), [
+    [1, "21-Oct-2026 05:30 PM", 1],
+    [2, "21-Oct-2026 05:30 PM", 1],
+  ]);
+});
+
+test("keeps deposit and download dates out of the submission deadline", async () => {
+  const result = await analyzeTender([document("Tender", [
+    "Tender Closing Date and Time: 20-Dec-2026, 17:00 EMD Submission: 18-Dec-2026, 17:00.",
+    "Closing date: 20-Dec-2026, 17:00; Last date for downloading tender documents: 16-Dec-2026, 17:00.",
+    "Last date for submission of Original DD/BC/FDR etc. towards EMD: 18-Dec-2026, 17:00.",
+  ].join("\n"))], async candidates => candidates.map(({ id }) => ({ id, kind: "deadline" })));
+  assert.equal(result.deadlineNeedsReview, false);
+  assert.deepEqual(result.deadlines.map(({ readings }) => readings.map(({ value }) => value)), [
+    ["20-Dec-2026, 17:00"], ["20-Dec-2026, 17:00"],
+  ]);
+});
+
+test("recognizes ordinal dates and hour-only or compact official closing times", async () => {
+  const result = await analyzeTender([
+    document("Tender", "Tender Closing Date and Time: 27.10.2026 13:00"),
+    document("Corrigendum", "The last date and time for submission of sealed bids has been extended to 27th October, 2026 at 13 Hrs."),
+    document("Schedule", "Last date and time of uploading of Tender will be 27.10.2026 up to 1300 Hrs."),
+    document("Portal", "The last date for submission of Bid is 27-10-2026 at 1 PM."),
+  ]);
+  assert.equal(result.deadlineNeedsReview, false);
+  assert.deepEqual(result.deadlines.map(({ readings }) => readings.map(({ value, valid, hasTime }) => [value, valid, hasTime])), [
+    [["27.10.2026 13:00", true, true]],
+    [["27th October, 2026 at 13 Hrs", true, true]],
+    [["27.10.2026 up to 1300 Hrs", true, true]],
+    [["27-10-2026 at 1 PM.", true, true]],
+  ]);
+});
+
 test("retains a time before a date and asks to verify the time when a second source only gives a day", async () => {
   const result = await analyzeTender([
     document("Tender", "The last date for Bid submission is by 17:00 hrs on 17 October 2026."),

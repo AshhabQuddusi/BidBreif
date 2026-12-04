@@ -35,6 +35,13 @@ test("extracts selectable text as ordered source lines", async () => {
   assert.deepEqual(await readPdf(makePdf(stream)), ["Closing date: 12 December 2026\nEMD: Upload proof of deposit."]);
 });
 
+test("preserves a deposit amount split by PDF font changes", async () => {
+  const stream = "BT /F1 12 Tf 12 272 Td (EMD: Rs 12) Tj /F1 13 Tf (,000) Tj /F1 12 Tf (.00) Tj ET";
+  assert.deepEqual(await readPdf(makePdf(stream)), ["EMD: Rs 12,000.00"]);
+  const spaced = "BT /F1 12 Tf 12 272 Td (EMD: Rs 12 ) Tj /F1 13 Tf (,000) Tj ET";
+  assert.deepEqual(await readPdf(makePdf(spaced)), ["EMD: Rs 12 ,000"]);
+});
+
 test("asks for OCR text when the PDF page has no text layer", async () => {
   await assert.rejects(readPdf(makePdf("0 0 300 300 re f")), /no readable text/);
 });
@@ -58,6 +65,11 @@ test("keeps page numbers and reports pages without a text layer in a mixed PDF",
 test("returns a distinct page-limit error for long PDFs", async () => {
   const stream = "BT /F1 12 Tf (Tender) Tj ET";
   await assert.rejects(readPdf(makePdf(...Array(13).fill(stream))), { code: "pageLimit" });
+});
+
+test("rejects a PDF that exceeds the combined extraction limit", async () => {
+  const stream = "BT /F1 12 Tf 12 272 Td (Tender notice) Tj ET";
+  await assert.rejects(readPdf(makePdf(stream, stream), 14), { code: "textLimit" });
 });
 
 test("rejects bytes that are not a PDF", async () => {

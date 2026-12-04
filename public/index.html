@@ -69,12 +69,12 @@
                 </div>
                 <label class="pick-file" data-input="file">
                   <span data-t="choose">Choose a file</span>
-                  <input id="tender-file" type="file" accept=".pdf,.txt,application/pdf,text/plain">
+                  <input id="tender-file" type="file" accept=".pdf,.txt,application/pdf,text/plain" aria-describedby="file-help">
                   <bdi data-filename hidden></bdi>
                 </label>
                 <label class="field-group" data-input="paste" hidden>
                   <span data-t="text">Notice text</span>
-                  <textarea id="tender-text" rows="5" dir="auto"></textarea>
+                  <textarea id="tender-text" rows="5" dir="auto" aria-describedby="file-help"></textarea>
                 </label>
                 <button class="text-button" type="button" data-method="file" data-t="paste">Paste text instead</button>
               </div>
@@ -87,12 +87,12 @@
                 </div>
                 <label class="pick-file" data-input="file">
                   <span data-t="choose">Choose a file</span>
-                  <input type="file" accept=".pdf,.txt,application/pdf,text/plain">
+                  <input type="file" accept=".pdf,.txt,application/pdf,text/plain" aria-describedby="file-help">
                   <bdi data-filename hidden></bdi>
                 </label>
                 <label class="field-group" data-input="paste" hidden>
                   <span data-t="text">Notice text</span>
-                  <textarea rows="5" dir="auto"></textarea>
+                  <textarea rows="5" dir="auto" aria-describedby="file-help"></textarea>
                 </label>
                 <button class="text-button" type="button" data-method="file" data-t="paste">Paste text instead</button>
               </div>
